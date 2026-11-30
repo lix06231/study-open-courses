@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>纸样档案室 · 自编回归样章</title>
+<style>
+:root{
+  --ink:#18201d; --muted:#64706b; --paper:#fbfaf6; --panel:#f0eee6; --line:#d9ddd6;
+  --accent:#146c5a; --accent-soft:#dff1ea; --warm:#9b5d27; --warm-soft:#f8eadc;
+  --bad:#a63d32; --bad-soft:#f7e3df;
+  --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  --sans:Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans)}
+button{font:inherit;color:inherit}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.1rem 5rem}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(251,250,246,.96);border-bottom:1px solid var(--line)}
+.top-in{max-width:40rem;margin:0 auto;padding:.6rem 1.1rem .55rem}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.brand{font-size:.8rem;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--ink);font-weight:700}
+.bar{height:4px;background:var(--panel);border-radius:2px;margin:.45rem 0 .5rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.1rem}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .8rem;font-size:.85rem;cursor:pointer;position:relative}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.done::after{content:"✓";margin-left:.3rem;color:var(--accent);font-weight:700}
+.tab[aria-selected="true"].done::after{color:#9fe0c9}
+.tab .cnt{display:inline-block;min-width:1.2rem;padding:0 .3rem;margin-left:.3rem;border-radius:999px;background:var(--bad);color:#fff;font-size:.72rem;line-height:1.2rem;text-align:center}
+.tab .cnt:empty{display:none}
+
+/* cover */
+.cover{padding:2.2rem 0 1.4rem;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;font-size:.74rem;margin:0}
+h1{font-family:var(--serif);font-size:1.9rem;line-height:1.3;margin:.5rem 0 .4rem;font-weight:700}
+.sub{color:var(--muted);margin:0 0 1rem;font-size:1rem}
+.how{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;font-size:.93rem}
+.how ol{margin:.3rem 0 0;padding-left:1.2rem}
+.how li{margin:.15rem 0}
+.today{display:block;width:100%;margin-top:1rem;padding:.8rem;border:0;border-radius:.6rem;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+
+/* day */
+.day{padding-top:1.6rem}
+.kicker{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.06em;margin:0}
+h2{font-family:var(--serif);font-size:1.5rem;line-height:1.35;margin:.35rem 0 .7rem}
+.goals{list-style:none;margin:0 0 1.2rem;padding:.75rem 1rem;background:var(--accent-soft);border-radius:.6rem;font-size:.93rem}
+.goals li::before{content:"学完你能 ";color:var(--accent);font-weight:700;font-size:.8rem}
+.goals li+li{margin-top:.2rem}
+.step{margin:1.6rem 0}
+.step-h{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem;margin-bottom:.6rem}
+.step-h .n{display:inline-grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.85rem}
+.step-h .t{margin-left:auto;font-weight:500;color:var(--muted);font-size:.8rem}
+h3{font-family:var(--serif);font-size:1.15rem;margin:1.5rem 0 .4rem;line-height:1.45}
+p{margin:.55rem 0}
+.lesson ul{padding-left:1.2rem;margin:.4rem 0}
+.lesson li{margin:.2rem 0}
+.extra{margin:1rem 0;padding:.75rem 1rem;background:var(--warm-soft);border-radius:.5rem;border:1px solid var(--warm);font-size:.95rem}
+.extra .lab{display:block;font-size:.74rem;font-weight:700;color:var(--warm);letter-spacing:.04em;margin-bottom:.15rem}
+.key{font-weight:700;background:linear-gradient(transparent 62%,#cfeee2 62%)}
+figure{margin:1.1rem -.3rem;padding:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem;background:#fff}
+figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.35rem}
+
+/* recall cards */
+.recall{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.6rem 0}
+.recall .q{font-weight:600;margin:0}
+.recall .tag{font-size:.72rem;color:var(--bad);font-weight:700;display:block;margin-bottom:.15rem}
+.reveal,.rate button,.opt,.copy,.finish,.ghost{cursor:pointer}
+.reveal{margin-top:.5rem;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:.4rem;padding:.3rem .75rem;font-size:.88rem}
+.recall .a{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line);font-size:.95rem}
+.rate{display:flex;gap:.5rem;margin-top:.5rem}
+.rate button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:.4rem;padding:.35rem;font-size:.88rem}
+.rate button.on-ok{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.rate button.on-no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+
+/* quiz */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.85rem 1rem;margin:.7rem 0}
+.quiz .q{font-weight:600;margin:0 0 .5rem}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:.45rem;padding:.55rem .75rem;margin:.35rem 0;font-size:.95rem;line-height:1.5}
+.opt.right{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.explain{margin-top:.5rem;font-size:.93rem;padding:.55rem .75rem;border-radius:.45rem;background:var(--panel)}
+.explain b{display:block}
+
+/* practice */
+textarea{width:100%;min-height:7rem;border:1px solid var(--line);border-radius:.5rem;padding:.7rem;font:inherit;font-size:.95rem;background:#fff;resize:vertical}
+.saved{font-size:.75rem;color:var(--muted);min-height:1.1rem}
+details{border:1px solid var(--line);border-radius:.6rem;background:#fff;margin:.7rem 0}
+details>summary{cursor:pointer;padding:.65rem 1rem;font-weight:700;font-size:.95rem;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"＋";display:inline-block;width:1.2rem;color:var(--accent)}
+details[open]>summary::before{content:"－"}
+details .in{padding:0 1rem .8rem;font-size:.95rem}
+details.deep{background:var(--panel);border-style:dashed}
+details.deep>summary .skip{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:.3rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.internal td:first-child{white-space:nowrap}
+
+/* stuck + finish */
+.stuck{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0;padding:.8rem 1rem;border-radius:.6rem;background:#fff;border:1px solid var(--line);font-size:.92rem}
+.stuck span{flex:1 1 12rem;color:var(--muted)}
+.copy{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:.45rem;padding:.4rem .8rem;font-weight:700;font-size:.88rem}
+.finish{display:block;width:100%;padding:.9rem;border:0;border-radius:.6rem;background:var(--ink);color:#fff;font-weight:800;font-size:1.02rem;margin-top:1.2rem}
+.finish.is-done{background:var(--accent)}
+.next-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.6rem}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:.45rem;padding:.35rem .8rem;font-size:.85rem}
+
+/* mistakes */
+.mist-empty{color:var(--muted);text-align:center;padding:2rem 0}
+.mist{background:#fff;border:1px solid var(--bad);border-radius:.5rem;padding:.7rem 1rem;margin:.6rem 0}
+.mist .from{font-size:.74rem;color:var(--muted)}
+.mist .q{font-weight:600;margin:.15rem 0}
+.mist .a{font-size:.93rem;margin:.25rem 0 .5rem}
+
+.score{font-family:var(--serif);font-size:1.3rem;text-align:center;margin:1rem 0;padding:1rem;background:var(--accent-soft);border-radius:.6rem}
+.internal{margin-top:3rem;border-color:var(--warm)}
+.internal>summary{color:var(--warm)}
+.toast{position:fixed;left:50%;bottom:1.5rem;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(150%);background:var(--ink);color:#fff;padding:.55rem 1rem;border-radius:.5rem;font-size:.9rem;transition:transform .25s;z-index:9}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+.term{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:1.5px dotted var(--accent);cursor:pointer;line-height:inherit}
+.term-note{display:block;list-style:none;font-size:.85rem;color:var(--ink);background:var(--accent-soft);border-radius:.35rem;margin:.3rem 0 .5rem;padding:.35rem .6rem}
+a.src{display:inline-block;background:none;border:0;padding:0 .1rem;margin-left:.35rem;font-size:.75rem;line-height:1.4;color:var(--muted);text-decoration:none;border-bottom:1px dotted #b9c2bd;vertical-align:.12em;overflow-wrap:anywhere;max-width:100%}
+.recap{margin:1.4rem 0 .4rem;padding:.85rem 1rem;border:1.5px solid var(--accent);border-radius:.6rem;background:#fff;font-size:.98rem}
+.recap b{display:block;color:var(--accent);font-size:.8rem;letter-spacing:.06em;margin-bottom:.2rem}
+.lesson ol{padding-left:1.3rem;margin:.4rem 0}
+.lesson ol li{margin:.35rem 0}
+.extra p{margin:0}
+caption{caption-side:bottom}
+.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.brand#prog-text{flex-shrink:0;font-variant-numeric:tabular-nums}
+.wrap{overflow-wrap:anywhere}
+.step-h .n,.step-h .t{flex-shrink:0}
+.tab{min-height:2.75rem}
+.tabs-hint{font-size:.75rem;color:var(--muted);margin:.15rem 0 0}
+.internal:has(.in:empty){display:none}
+@media (max-width:420px){table{table-layout:fixed}.internal td:first-child{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
+[hidden]{display:none!important}
+@media (min-width:720px){body{font-size:17.5px} h1{font-size:2.2rem}}
+@media print{.top,.stuck,.finish,.today,.copy,.reveal,.rate,.internal{display:none!important} [hidden]{display:block!important} .day{break-before:page}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <div class="top-row">
+    <div class="brand"><b>纸样档案室 · 自编回归样章</b></div>
+    <div class="brand" id="prog-text" aria-live="polite"></div>
+  </div>
+  <div class="bar"><i id="prog-bar"></i></div>
+  <div class="tabs" role="tablist" aria-label="学习进度">
+    <button class="tab" role="tab" data-go="home" hidden>开始</button>
+    <button class="tab" role="tab" data-go="1">第 1 天</button>
+    <button class="tab" role="tab" data-go="2">第 2 天</button>
+    <button class="tab" role="tab" data-go="3">第 3 天</button>
+    <button class="tab" role="tab" data-go="4">第 4 天</button>
+    <button class="tab" role="tab" data-go="5">第 5 天</button>
+    <button class="tab" role="tab" data-go="test" hidden>章末小测</button>
+    <button class="tab" role="tab" data-go="mist" hidden>错题本<span class="cnt" id="mist-cnt"></span></button>
+  </div>
+  <p class="tabs-hint" id="tabs-hint" hidden>横滑切换学习日</p>
+</div></div>
+
+<main class="wrap">
+<section class="pane" data-pane="home">
+  <div class="cover">
+    <h1>纸样档案室</h1>
+    <p>虚构的五天样章。出处链接和字幕仅用作测试数据。</p>
+    <button class="today" id="go-today">开始学习</button>
+  </div>
+</section>
+<section class="pane day" data-pane="1" hidden>
+  <h2>认清编号</h2>
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d1w1" data-day="1">
+      <p class="q">纸样归在哪里？</p>
+      <button class="reveal">看答案</button>
+      <div class="a" hidden>按卡上格位归柜。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d1w2" data-day="1">
+      <p class="q">怎样追查一张柜外的纸样？</p>
+      <button class="reveal">看答案</button>
+      <div class="a" hidden>核对纸样号和借用记录。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+
+  </div>
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+    <p>纸样入柜先看编号卡。练习台上有两张几乎一样的灰纸，靠肉眼记位置很容易把它们调换。拿起任何一张以前，先读它的编号，再把卡片搁在纸样左上角。等纸样移到别桌，卡也跟过去，原来的格子只留下空位。<a class="src" href="https://example.org/paper-ledger/01_week-1-introduction" target="_blank" rel="noopener" data-label="Specimen Desk Orientation" data-t="0:44">视频 · Specimen Desk Orientation</a></p>
+    <p>柜号和纸样号各管一件事。柜号贴在柜门，便于找到一组纸样，纸样号写在<button class="term" data-def="与纸样同行的编号卡">随样卡</button>上，走到哪儿都跟着纸样。即使整组纸样换了一座柜子，纸样号也沿用原来的写法，另在位置表里登记新柜号。<a class="src" href="https://example.org/paper-ledger/01_week-1-introduction" target="_blank" rel="noopener" data-label="Specimen Desk Orientation" data-t="1:27">视频 · Specimen Desk Orientation</a></p>
+    <p>前缀取自收件台印在盒上的批次记号，后缀是该批次的收件顺序。雾字盒的第二张记作「雾-02」。下一批也能有一张后缀为 02 的纸样，取用时要同时报出前缀和后缀，两个部分缺一个都无法定位。<a class="src" href="https://example.org/paper-ledger/01_week-1-introduction" target="_blank" rel="noopener" data-label="Specimen Desk Orientation" data-t="1:46">视频 · Specimen Desk Orientation</a></p>
+    <p>编号卡上有三处要当场对照。读卡时先把缺角朝同一个方向，正反面上的字就不会混着抄。发现任意一项对不上，先把卡和样本并排放在<button class="term" data-def="暂放需要进一步确认的纸样或卡片">待查盘</button>，留出位置给下一位同伴重读。<a class="src" href="https://example.org/paper-ledger/01_week-1-introduction" target="_blank" rel="noopener" data-label="Specimen Desk Orientation" data-t="2:26">视频 · Specimen Desk Orientation</a></p>
+    <ul>
+      <li>样本号写在卡的左上方，前缀和后缀之间有一根短横线。</li>
+      <li>收件日期写在右边，照收件章抄当天的日期。</li>
+      <li>来件状态写在下边，只记录此时看得见的折角、缺口和水痕。</li>
+    </ul>
+    <p>收尾时先试着用登记簿找回一张样本。只知道它是灰色，就可能在两个格子里反复翻找。知道完整的「雾-02」，就能先翻到雾批次，再顺着该批次的格位号找到它。<a class="src" href="https://example.org/paper-ledger/01_week-1-introduction" target="_blank" rel="noopener" data-label="Specimen Desk Orientation" data-t="3:40">视频 · Specimen Desk Orientation</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNzIiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIzNTYiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjZGZmMWVhIiBzdHJva2U9IiMxNDZjNWEiLz48dGV4dCB4PSIxODAiIHk9IjQzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyMDFkIj7nvJblj7fljaHlnKjnurjmoLflt6bkuIrmlrk8L3RleHQ+PC9zdmc+" alt="位置和编号分别登记"><figcaption>编号卡在纸样左上方</figcaption></figure>
+    <p><button class="term" data-def="纸样暂时离柜时留在原格位的标记">空位牌</button>留给暂时离柜的那张纸。只要空位牌还在，后来的纸样仍照自己的编号去找地方，原格子不会被占用。看见牌上的借出时间，可以顺着同一条记录找到接手的人。用完的编号需要留下空位说明。样本如果已经报废，保留旧卡，把状态改成「已撤出」，并写明那天整理的是哪一批。这样后来翻到旧照片或旧笔记时，仍能认出当时说的是哪一张。<a class="src" href="https://example.org/paper-ledger/02_specimen-card" target="_blank" rel="noopener" data-label="Specimen Cards" data-t="0:12">视频 · Specimen Cards</a></p>
+    <ul>
+      <li>编号牌可以移到待查盘，让同伴接着核对。</li>
+      <li>整张卡脏了时，可照原卡补写一张，旧卡放到记录袋。</li>
+      <li>登记簿的格位变动留一行历史，方便找回借出前的位置。</li>
+    </ul>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>临时练习可以先用空白卡认识位置，正式的编号由收件人填写。</div>
+    <p>录入位置表时把日期放在动作旁边。上午收到一张纸样，下午替同伴移柜，两次动作各写一行。查编号时两行都能看到，查空位时就看最后一条位置记录。<a class="src" href="https://example.org/paper-ledger/02_specimen-card" target="_blank" rel="noopener" data-label="Specimen Cards" data-t="0:25">视频 · Specimen Cards</a></p>
+    <p>两个人同时报出一个后缀时，请他们各自再读一次前缀。同一批次也出现重复，就留下两个现状照片和各自的格位号。资产表先保持原样，等负责人判断需要修正哪行。<a class="src" href="https://example.org/paper-ledger/02_specimen-card" target="_blank" rel="noopener" data-label="Specimen Cards" data-t="0:38">视频 · Specimen Cards</a></p>
+    <ul>
+      <li>先把同批两张灰纸放在同一桌面上。</li>
+      <li>再把每张纸的号码读给同伴听，让对方从登记簿中反查。</li>
+      <li>收回时先看空位牌，再把带卡纸样放回对应格。</li>
+    </ul>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNzIiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIzNTYiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjZGZmMWVhIiBzdHJva2U9IiMxNDZjNWEiLz48dGV4dCB4PSIxODAiIHk9IjQzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyMDFkIj7ljZXlj7fljaHlkoznqbrkvY3niYznmoTlhbPns7s8L3RleHQ+PC9zdmc+" alt="离柜时保留原格位"><figcaption>单号卡和空位牌的关系</figcaption></figure>
+    <p>卡上还可以写一条颜色备注，不过要先约定描述的环境。当天在窗边看到浅灰，转到暖色台灯下可能显得带米色。把「窗边浅灰」一并写下来，同伴才知道换个光照重看。<a class="src" href="https://example.org/paper-ledger/02_specimen-card" target="_blank" rel="noopener" data-label="Specimen Cards" data-t="0:51">视频 · Specimen Cards</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>在纸被相机裁掉边缘的练习里，编号需要另外随照片保存。</div>
+    <p>这幅图画出了离柜后的记录关系。整批移柜前先清出相邻两格，试放一份已经登记过的纸样。对照卡号、原位置和临时位置，检查两本记录能不能指向同一份纸样。确认路线后，再从最靠门的一格开始挪动。<a class="src" href="https://example.org/paper-ledger/02_specimen-card" target="_blank" rel="noopener" data-label="Specimen Cards" data-t="1:04">视频 · Specimen Cards</a></p>
+    <p>遇到字迹淡的卡片，可以让两个人独立读号。请他们分别写下自己的读法，先别讨论看见了什么，之后并在一列比较。两人的分歧连同拍下的卡面一起交到待查盘。<a class="src" href="https://example.org/paper-ledger/02_specimen-card" target="_blank" rel="noopener" data-label="Specimen Cards" data-t="1:17">视频 · Specimen Cards</a></p>
+    <p>把编号写在单据右上角，会让交接时的朗读更方便。念完完整编号，再请接手者口头说出手上的卡号和格位。如果两边报出的组合相同，记录人写下确认时间。<a class="src" href="https://example.org/paper-ledger/02_specimen-card" target="_blank" rel="noopener" data-label="Specimen Cards" data-t="1:30">视频 · Specimen Cards</a></p>
+    <p>收桌以前核对最后一张纸样的去向。把空盘、登记簿和柜门上的位置表都看一遍，如果还留有待查说明，就给它补一个接手者和复查日期，方便下一班接着做。练习结束可以交换位置表做一次反查。把纸样号写在一张便签上，让同伴从格位找回对应的卡，再由卡上的旧位置找出前一条记录。这可以同时练熟向前追和向后查。<a class="src" href="https://example.org/paper-ledger/02_specimen-card" target="_blank" rel="noopener" data-label="Specimen Cards" data-t="1:43">视频 · Specimen Cards</a></p>
+    <div class="recap"><b>一句话记住</b>纸样号。</div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d1q1" data-day="1" data-answer="a">
+      <p class="q">纸样移柜时，哪个号码跟着它？</p>
+      <button class="opt" data-k="a">纸样号</button>
+      <button class="opt" data-k="b">柜号</button>
+      <div class="explain" hidden>纸样号。</div>
+    </div>
+    <div class="quiz" data-id="d1q2" data-day="1" data-answer="a">
+      <p class="q">哪项操作能帮助下一班复核？</p>
+      <button class="opt" data-k="a">留下当班记录</button>
+      <button class="opt" data-k="b">擦掉原有记录</button>
+      <div class="explain" hidden>留下当班记录。</div>
+    </div>
+    <div class="quiz" data-id="d1q3" data-day="1" data-answer="a">
+      <p class="q">这份纸样的号看不清，应放到哪里？</p>
+      <button class="opt" data-k="a">待查盘</button>
+      <button class="opt" data-k="b">任意空格</button>
+      <div class="explain" hidden>待查盘。</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>选一张手边的纸，试写一张收件卡，再用登记表记录它的位置。</p>
+    <textarea data-note="d1" aria-label="练习记录"></textarea>
+    <div class="saved" data-saved="d1"></div>
+    <details><summary>参考记录</summary><div class="in"><p>雾-02，松柜，第二层第三格。</p></div></details>
+  </div>
+  <details class="deep"><summary>想深入</summary><div class="in"><p>和同伴交换练习记录，核对能否找到对方选的纸。</p></div></details>
+  <div class="stuck"><button class="copy" data-prompt="请给我一道练习题，帮助我复习纸样档案室的第 1 天。">复制练习提问</button></div>
+  <button class="finish" data-day="1">完成第 1 天</button>
+  <p class="next-note" data-next="1" hidden>复查今天留下的记录。</p>
+</section>
+
+<section class="pane day" data-pane="2" hidden>
+  <h2>读懂位置表</h2>
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d2w1" data-day="2">
+      <p class="q">纸样移柜时，哪个号码跟着它？</p>
+      <button class="reveal">看答案</button>
+      <div class="a" hidden>纸样号。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d2w2" data-day="2">
+      <p class="q">怎样追查一张柜外的纸样？</p>
+      <button class="reveal">看答案</button>
+      <div class="a" hidden>核对纸样号和借用记录。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="review-slot" data-day="2"></div>
+  </div>
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+    <p>位置表用柜、层、格三列描述一张纸在哪儿。<a class="src" href="https://example.org/paper-ledger/03_location-grid" target="_blank" rel="noopener" data-label="Location Grid" data-t="0:12">视频 · Location Grid</a></p>
+    <table data-illustrative><caption>位置表示意数据</caption><tr><th>纸样号</th><th>柜</th><th>层</th><th>格</th></tr><tr><td>雾-02</td><td>松</td><td>二</td><td>三</td></tr></table>
+    <p>填表前先读柜门上的单字，再看层架右侧的小牌。<a class="src" href="https://example.org/paper-ledger/03_location-grid" target="_blank" rel="noopener" data-label="Location Grid" data-t="0:25">视频 · Location Grid</a></p>
+    <p>格位按从左到右的顺序编号。<a class="src" href="https://example.org/paper-ledger/03_location-grid" target="_blank" rel="noopener" data-label="Location Grid" data-t="0:38">视频 · Location Grid</a></p>
+    <p><button class="term" data-def="占用两个相邻格位的纸套">双格纸套</button>占两格，位置以左边一格为起点。<a class="src" href="https://example.org/paper-ledger/03_location-grid" target="_blank" rel="noopener" data-label="Location Grid" data-t="0:51">视频 · Location Grid</a></p>
+    <p>每次归位要做三次确认：<a class="src" href="https://example.org/paper-ledger/03_location-grid" target="_blank" rel="noopener" data-label="Location Grid" data-t="1:04">视频 · Location Grid</a></p>
+    <ol>
+      <li>先念完整样本号。</li>
+      <li>再读当前格位的牌。</li>
+      <li>最后在位置表里核对归位记录。</li>
+    </ol>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>空套可以留在桌上练习读号。</div>
+    <p>若层边贴着两张卡，把有本周日期的临时牌记下来并报告。<a class="src" href="https://example.org/paper-ledger/03_location-grid" target="_blank" rel="noopener" data-label="Location Grid" data-t="1:17">视频 · Location Grid</a></p>
+    <p>借出的样本在原格保留空位牌。<a class="src" href="https://example.org/paper-ledger/03_location-grid" target="_blank" rel="noopener" data-label="Location Grid" data-t="1:30">视频 · Location Grid</a></p>
+    <p>周末回看时，先筛出位置表中尚未收回的条目。<a class="src" href="https://example.org/paper-ledger/03_location-grid" target="_blank" rel="noopener" data-label="Location Grid" data-t="1:43">视频 · Location Grid</a></p>
+    <ul>
+      <li>旧位置用划线保留，旁边注明搬动日期。<a class="src" href="https://example.org/paper-ledger/03_location-grid" target="_blank" rel="noopener" data-label="Location Grid" data-t="1:56">视频 · Location Grid</a></li>
+      <li>新位置由接手的人复述一次。</li>
+    </ul>
+    <p>按柜号从小到大扫一遍，找到仍需核对的空格。<a class="src" href="https://example.org/paper-ledger/03_location-grid" target="_blank" rel="noopener" data-label="Location Grid" data-t="2:09">视频 · Location Grid</a></p>
+    <div class="recap"><b>一句话记住</b>左边一格。</div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d2q1" data-day="2" data-answer="a">
+      <p class="q">双格纸套以哪一格为位置起点？</p>
+      <button class="opt" data-k="a">左边一格</button>
+      <button class="opt" data-k="b">右边一格</button>
+      <div class="explain" hidden>左边一格。</div>
+    </div>
+    <div class="quiz" data-id="d2q2" data-day="2" data-answer="a">
+      <p class="q">哪项操作能帮助下一班复核？</p>
+      <button class="opt" data-k="a">留下当班记录</button>
+      <button class="opt" data-k="b">擦掉原有记录</button>
+      <div class="explain" hidden>留下当班记录。</div>
+    </div>
+    <div class="quiz" data-id="d2q3" data-day="2" data-answer="a">
+      <p class="q">这份纸样的号看不清，应放到哪里？</p>
+      <button class="opt" data-k="a">待查盘</button>
+      <button class="opt" data-k="b">任意空格</button>
+      <div class="explain" hidden>待查盘。</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>选一张手边的纸，试写一张收件卡，再用登记表记录它的位置。</p>
+    <textarea data-note="d2" aria-label="练习记录"></textarea>
+    <div class="saved" data-saved="d2"></div>
+    <details><summary>参考记录</summary><div class="in"><p>雾-02，松柜，第二层第三格。</p></div></details>
+  </div>
+  <details class="deep"><summary>想深入</summary><div class="in"><p>和同伴交换练习记录，核对能否找到对方选的纸。</p></div></details>
+  <div class="stuck"><button class="copy" data-prompt="请给我一道练习题，帮助我复习纸样档案室的第 2 天。">复制练习提问</button></div>
+  <button class="finish" data-day="2">完成第 2 天</button>
+  <p class="next-note" data-next="2" hidden>复查今天留下的记录。</p>
+</section>
+
+<section class="pane day" data-pane="3" hidden>
+  <h2>写好状态记录</h2>
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d3w1" data-day="3">
+      <p class="q">双格纸套以哪一格为位置起点？</p>
+      <button class="reveal">看答案</button>
+      <div class="a" hidden>左边一格。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d3w2" data-day="3">
+      <p class="q">怎样追查一张柜外的纸样？</p>
+      <button class="reveal">看答案</button>
+      <div class="a" hidden>核对纸样号和借用记录。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="review-slot" data-day="3"></div>
+  </div>
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+    <p>档案室的状态表记录人手能看见的变化。一份纸样早上有卷边，到了下午换了一个硬套，卷边仍需要留在<button class="term" data-def="记录当时能看到的纸样状态">观察那一栏</button>。下午补上的纸套写入操作栏，两条记录用各自的时间区分。<a class="src" href="https://example.org/paper-ledger/04_condition-notes" target="_blank" rel="noopener" data-label="Condition Notes" data-t="0:12">视频 · Condition Notes</a></p>
+    <ul>
+      <li>边缘情况写出方位和大致范围，如左下角向内折了一小截。</li>
+      <li>色斑描述要带观察时的光线，便于在同样环境里复查。</li>
+      <li>缺口跟着纸样编号走，不写进柜子的维修表。</li>
+    </ul>
+    <p>方位以编号所在的一面来确定。先让编号位于画面的左上角，再说纸边的上、下、左、右。对半透明纸，也要先确认有编号的那面朝上，两位记录人的方位才容易一致。<a class="src" href="https://example.org/paper-ledger/04_condition-notes" target="_blank" rel="noopener" data-label="Condition Notes" data-t="0:25">视频 · Condition Notes</a></p>
+    <p>如果角上有两道痕，第一道靠近编号卡，第二道在它的对角。把它们分别写出来，并给第二道附上一条格位信息。下班前的复查可以按照原来的顺序逐处确认。<a class="src" href="https://example.org/paper-ledger/04_condition-notes" target="_blank" rel="noopener" data-label="Condition Notes" data-t="0:38">视频 · Condition Notes</a></p>
+    <ul>
+      <li>换套前先在旧套上贴一张待归档的便签。</li>
+      <li>在新套上抄入完整的纸样号并标换套当天。</li>
+      <li>把新旧两处信息分别和登记簿核对，再请接手的人复述。</li>
+    </ul>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNzIiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIzNTYiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjZGZmMWVhIiBzdHJva2U9IiMxNDZjNWEiLz48dGV4dCB4PSIxODAiIHk9IjQzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyMDFkIj7nnIvnurjop5LnmoTmlrnkvY3moIforrA8L3RleHQ+PC9zdmc+" alt="编号在左上时读边角方向"><figcaption>看纸角的方位标记</figcaption></figure>
+    <p>前一班只留下「那里有折线」这几个字时，眼前看到的折线未必就是同一条。补写新观察以后，把旧备注保留下来，并添一条说明交代具体位置刚刚复核过。<a class="src" href="https://example.org/paper-ledger/04_condition-notes" target="_blank" rel="noopener" data-label="Condition Notes" data-t="0:51">视频 · Condition Notes</a></p>
+    <p>点状斑痕可以写成靠近哪个边、从边缘往里有多远。用桌上的白格纸垫在纸样下，靠小格数估距离即可。记录上注明「约」和小格单位，后来复查的人就能用同一张垫纸比较。<a class="src" href="https://example.org/paper-ledger/04_condition-notes" target="_blank" rel="noopener" data-label="Condition Notes" data-t="1:04">视频 · Condition Notes</a></p>
+    <p>纸套发生变化时，把变更时间写成哪一天的哪个班次。相邻两班都接触过它，也各自留下记录。接手者发现编号卡已经移到右袋，能从前一班的拆套记录找出原因。<a class="src" href="https://example.org/paper-ledger/04_condition-notes" target="_blank" rel="noopener" data-label="Condition Notes" data-t="1:17">视频 · Condition Notes</a></p>
+    <p>版面上有原先就印着的网格。一道浅线如果在相同位置的另一张样本上也能看到，可以把两张并列复查，备注写出它们各自的编号。单张照片通常看不出这层关系。<a class="src" href="https://example.org/paper-ledger/04_condition-notes" target="_blank" rel="noopener" data-label="Condition Notes" data-t="1:30">视频 · Condition Notes</a></p>
+    <p>拍照前先对好纸样的编号卡和方位。照片里还应看到至少一条边，角上的变化要带到邻边作为参照。取景范围放不下全张时，先拍全貌，再另存一张只对准局部的图。<a class="src" href="https://example.org/paper-ledger/04_condition-notes" target="_blank" rel="noopener" data-label="Condition Notes" data-t="1:43">视频 · Condition Notes</a></p>
+    <p>丢失时间的观察条目要写出补登时间。原先什么时候看见，只知道一个上午就记到上午，留出「具体时刻待核」的提示。记录员可以同时附一张原始便条的照片，把便条存放的位置写在旁边。几天后若找到当天值班表，再追加一条经过核对的时间。这样复查人读到两个时间时，就能看出它们分别指什么。<a class="src" href="https://example.org/paper-ledger/05_photo-log" target="_blank" rel="noopener" data-label="Photo Log" data-t="0:12">视频 · Photo Log</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>用练习纸演示时，可以在垫纸上画箭头帮助同伴找对方向。</div>
+    <p>对照用的旧照片先读它旁边的备注，弄清拍的是正面还是背面。两张照片的纸角相同而光线不同，就把变化记在「待复查」一列，下一班在台灯下重拍一次。<a class="src" href="https://example.org/paper-ledger/05_photo-log" target="_blank" rel="noopener" data-label="Photo Log" data-t="0:25">视频 · Photo Log</a></p>
+    <ul>
+      <li>先取当天最后一次拍摄的<button class="term" data-def="同时拍到完整纸样和编号的照片">全貌照</button>，核对编号和入镜的边缘。</li>
+      <li>找同一处的近照，从左到右描述你看见的两道痕。</li>
+      <li>再翻旧照片确认拍摄方位，抄下这次复查的时间。</li>
+    </ul>
+    <p>旧卡有一行被墨点盖住时，有经验的记录员会把可见的字逐字抄下来。盖住了几个字就记几个空位，并写出是哪张原卡。以后找到同一批的原始登记页时，还有线索可以补正。更正时先说明用了哪页作证，把新读法写到空白处，再请第二个人重新辨认未被遮挡的字。两个人在照片上各自标出所读的范围。<a class="src" href="https://example.org/paper-ledger/05_photo-log" target="_blank" rel="noopener" data-label="Photo Log" data-t="0:38">视频 · Photo Log</a></p>
+    <ul>
+      <li>处理队列先放急着归柜的样本，避免借用人找不到。</li>
+      <li>能等复拍的样本另放一盘，给每张卡留出同伴的名字和复查日期。</li>
+      <li>已经双人核过的样本放在收尾格，等位置表收齐以后再统一归位。</li>
+    </ul>
+    <p>对不能马上归位的纸样写一条独立的待办。先记完整编号和它目前所在的盘，再写当班做了哪一步。接手人完成观察后，在同一张待办上标记处理结果和结束时间。<a class="src" href="https://example.org/paper-ledger/05_photo-log" target="_blank" rel="noopener" data-label="Photo Log" data-t="0:51">视频 · Photo Log</a></p>
+    <ol>
+      <li>核编号，确认手上的纸样和状态表一致。</li>
+      <li>核方位，确保两次拍照时编号都在左上。</li>
+      <li>核时间，把看到的变化和实际操作依时间先后分别写在各自的栏里。</li>
+    </ol>
+    <div class="recap"><b>一句话记住</b>左上角。</div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d3q1" data-day="3" data-answer="a">
+      <p class="q">拍照前把编号放在哪个角？</p>
+      <button class="opt" data-k="a">左上角</button>
+      <button class="opt" data-k="b">右下角</button>
+      <div class="explain" hidden>左上角。</div>
+    </div>
+    <div class="quiz" data-id="d3q2" data-day="3" data-answer="a">
+      <p class="q">哪项操作能帮助下一班复核？</p>
+      <button class="opt" data-k="a">留下当班记录</button>
+      <button class="opt" data-k="b">擦掉原有记录</button>
+      <div class="explain" hidden>留下当班记录。</div>
+    </div>
+    <div class="quiz" data-id="d3q3" data-day="3" data-answer="a">
+      <p class="q">这份纸样的号看不清，应放到哪里？</p>
+      <button class="opt" data-k="a">待查盘</button>
+      <button class="opt" data-k="b">任意空格</button>
+      <div class="explain" hidden>待查盘。</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>选一张手边的纸，试写一张收件卡，再用登记表记录它的位置。</p>
+    <textarea data-note="d3" aria-label="练习记录"></textarea>
+    <div class="saved" data-saved="d3"></div>
+    <details><summary>参考记录</summary><div class="in"><p>雾-02，松柜，第二层第三格。</p></div></details>
+  </div>
+  <details class="deep"><summary>想深入</summary><div class="in"><p>和同伴交换练习记录，核对能否找到对方选的纸。</p></div></details>
+  <div class="stuck"><button class="copy" data-prompt="请给我一道练习题，帮助我复习纸样档案室的第 3 天。">复制练习提问</button></div>
+  <button class="finish" data-day="3">完成第 3 天</button>
+  <p class="next-note" data-next="3" hidden>复查今天留下的记录。</p>
+</section>
+
+<section class="pane day" data-pane="4" hidden>
+  <h2>借还交接</h2>
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d4w1" data-day="4">
+      <p class="q">拍照前把编号放在哪个角？</p>
+      <button class="reveal">看答案</button>
+      <div class="a" hidden>左上角。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d4w2" data-day="4">
+      <p class="q">怎样追查一张柜外的纸样？</p>
+      <button class="reveal">看答案</button>
+      <div class="a" hidden>核对纸样号和借用记录。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="review-slot" data-day="4"></div>
+  </div>
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+    <p><button class="term" data-def="登记谁借走纸样及预计归还日期">借用卡</button>上先写纸样号，再写借用人和回柜日期。<a class="src" href="https://example.org/paper-ledger/06_checkout" target="_blank" rel="noopener" data-label="Checkout" data-t="0:12">视频 · Checkout</a></p>
+    <p>交接台一边收借出单，一边放当日归还的纸套。<a class="src" href="https://example.org/paper-ledger/06_checkout" target="_blank" rel="noopener" data-label="Checkout" data-t="0:25">视频 · Checkout</a></p>
+    <ul>
+      <li>取用时带走随样卡。</li>
+      <li>在原格位摆一张空位牌。</li>
+      <li>借出单留在柜旁的小夹子里。</li>
+    </ul>
+    <p>借用人变更时，由两位先后持有人一起确认。<a class="src" href="https://example.org/paper-ledger/06_checkout" target="_blank" rel="noopener" data-label="Checkout" data-t="0:38">视频 · Checkout</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNzIiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIzNTYiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjZGZmMWVhIiBzdHJva2U9IiMxNDZjNWEiLz48dGV4dCB4PSIxODAiIHk9IjQzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyMDFkIj7lgJ/lh7rljZXlkoznqbrkvY3niYw8L3RleHQ+PC9zdmc+" alt="离柜后仍能从格位找到借用单"><figcaption>借出单和空位牌</figcaption></figure>
+    <p>一份归还单按接收顺序填写：<a class="src" href="https://example.org/paper-ledger/06_checkout" target="_blank" rel="noopener" data-label="Checkout" data-t="0:51">视频 · Checkout</a></p>
+    <ol>
+      <li>先登记送回时间，接收者签名。<a class="src" href="https://example.org/paper-ledger/06_checkout" target="_blank" rel="noopener" data-label="Checkout" data-t="1:04">视频 · Checkout</a></li>
+      <li>再在试摆台确认样本号，写下纸套的到达状态。<a class="src" href="https://example.org/paper-ledger/06_checkout" target="_blank" rel="noopener" data-label="Checkout" data-t="1:17">视频 · Checkout</a></li>
+    </ol>
+    <p>若归还的纸套上没有卡，把纸套先放到待查盘。<a class="src" href="https://example.org/paper-ledger/06_checkout" target="_blank" rel="noopener" data-label="Checkout" data-t="1:30">视频 · Checkout</a></p>
+    <p>四种小差异可以分别登记：<a class="src" href="https://example.org/paper-ledger/07_returns" target="_blank" rel="noopener" data-label="Returns" data-t="0:12">视频 · Returns</a></p>
+    <ul>
+      <li>借出日期漏写，找当天值班人补录。<a class="src" href="https://example.org/paper-ledger/07_returns" target="_blank" rel="noopener" data-label="Returns" data-t="0:25">视频 · Returns</a></li>
+      <li>接收人写成简称，在交接表补上全名。<a class="src" href="https://example.org/paper-ledger/07_returns" target="_blank" rel="noopener" data-label="Returns" data-t="0:38">视频 · Returns</a></li>
+      <li>样本号读到一半，回看随样卡中间的短横线。<a class="src" href="https://example.org/paper-ledger/07_returns" target="_blank" rel="noopener" data-label="Returns" data-t="0:51">视频 · Returns</a></li>
+      <li>空位牌放错格，照原格位表挪回。<a class="src" href="https://example.org/paper-ledger/07_returns" target="_blank" rel="noopener" data-label="Returns" data-t="1:04">视频 · Returns</a></li>
+    </ul>
+    <p>每个当班结束时把已归还的号码逐项勾掉。<a class="src" href="https://example.org/paper-ledger/07_returns" target="_blank" rel="noopener" data-label="Returns" data-t="1:17">视频 · Returns</a></p>
+    <p>下一班根据夹子里剩下的纸条确认尚未归还的纸样。<a class="src" href="https://example.org/paper-ledger/07_returns" target="_blank" rel="noopener" data-label="Returns" data-t="1:30">视频 · Returns</a></p>
+    <div class="recap"><b>一句话记住</b>空位牌。</div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d4q1" data-day="4" data-answer="a">
+      <p class="q">纸样离柜后，原格位放什么？</p>
+      <button class="opt" data-k="a">空位牌</button>
+      <button class="opt" data-k="b">新的纸样</button>
+      <div class="explain" hidden>空位牌。</div>
+    </div>
+    <div class="quiz" data-id="d4q2" data-day="4" data-answer="a">
+      <p class="q">哪项操作能帮助下一班复核？</p>
+      <button class="opt" data-k="a">留下当班记录</button>
+      <button class="opt" data-k="b">擦掉原有记录</button>
+      <div class="explain" hidden>留下当班记录。</div>
+    </div>
+    <div class="quiz" data-id="d4q3" data-day="4" data-answer="a">
+      <p class="q">这份纸样的号看不清，应放到哪里？</p>
+      <button class="opt" data-k="a">待查盘</button>
+      <button class="opt" data-k="b">任意空格</button>
+      <div class="explain" hidden>待查盘。</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>选一张手边的纸，试写一张收件卡，再用登记表记录它的位置。</p>
+    <textarea data-note="d4" aria-label="练习记录"></textarea>
+    <div class="saved" data-saved="d4"></div>
+    <details><summary>参考记录</summary><div class="in"><p>雾-02，松柜，第二层第三格。</p></div></details>
+  </div>
+  <details class="deep"><summary>想深入</summary><div class="in"><p>和同伴交换练习记录，核对能否找到对方选的纸。</p></div></details>
+  <div class="stuck"><button class="copy" data-prompt="请给我一道练习题，帮助我复习纸样档案室的第 4 天。">复制练习提问</button></div>
+  <button class="finish" data-day="4">完成第 4 天</button>
+  <p class="next-note" data-next="4" hidden>复查今天留下的记录。</p>
+</section>
+
+<section class="pane day" data-pane="5" hidden>
+  <h2>清点与复查</h2>
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d5w1" data-day="5">
+      <p class="q">纸样离柜后，原格位放什么？</p>
+      <button class="reveal">看答案</button>
+      <div class="a" hidden>空位牌。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d5w2" data-day="5">
+      <p class="q">怎样追查一张柜外的纸样？</p>
+      <button class="reveal">看答案</button>
+      <div class="a" hidden>核对纸样号和借用记录。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="review-slot" data-day="5"></div>
+  </div>
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+    <p>清点从柜门旁的日期表开始。<a class="src" href="https://example.org/paper-ledger/08_inventory" target="_blank" rel="noopener" data-label="Inventory" data-t="0:12">视频 · Inventory</a></p>
+    <p>每查完一层就在该层记录下写一枚勾。<a class="src" href="https://example.org/paper-ledger/08_inventory" target="_blank" rel="noopener" data-label="Inventory" data-t="0:25">视频 · Inventory</a></p>
+    <p>临时借出和已报废各占一栏。<a class="src" href="https://example.org/paper-ledger/08_inventory" target="_blank" rel="noopener" data-label="Inventory" data-t="0:38">视频 · Inventory</a></p>
+    <p>发现多余的纸套时，先记下这批清点的处理次序：<a class="src" href="https://example.org/paper-ledger/08_inventory" target="_blank" rel="noopener" data-label="Inventory" data-t="0:51">视频 · Inventory</a></p>
+    <ul>
+      <li>把纸套放在待查盘。</li>
+      <li>记录它原先占的格位。</li>
+      <li>请下一班和借出单复核。</li>
+    </ul>
+    <p>登记表上连续两行完全相同，就读一遍前后两张卡。<a class="src" href="https://example.org/paper-ledger/08_inventory" target="_blank" rel="noopener" data-label="Inventory" data-t="1:04">视频 · Inventory</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNzIiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIzNTYiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjZGZmMWVhIiBzdHJva2U9IiMxNDZjNWEiLz48dGV4dCB4PSIxODAiIHk9IjQzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyMDFkIj7mn5zlsYLmuIXngrnpobrluo88L3RleHQ+PC9zdmc+" alt="从靠门一侧逐格查看"><figcaption>柜层清点顺序</figcaption></figure>
+    <p>查缺项时先看<button class="term" data-def="这一轮实际查看格位的日期">清点日期</button>，再看实际变更时间。<a class="src" href="https://example.org/paper-ledger/08_inventory" target="_blank" rel="noopener" data-label="Inventory" data-t="1:17">视频 · Inventory</a></p>
+    <p>复查表上写下每份待查记录的当前负责人。<a class="src" href="https://example.org/paper-ledger/09_closeout" target="_blank" rel="noopener" data-label="Closeout" data-t="0:12">视频 · Closeout</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>两人可以交换已清点的层架，彼此抽两格复看。</div>
+    <p>标错的条目签字更正，旧字保留可读。<a class="src" href="https://example.org/paper-ledger/09_closeout" target="_blank" rel="noopener" data-label="Closeout" data-t="0:25">视频 · Closeout</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNzIiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIzNTYiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSIjZGZmMWVhIiBzdHJva2U9IiMxNDZjNWEiLz48dGV4dCB4PSIxODAiIHk9IjQzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyMDFkIj7muIXngrnooajnmoTlvoXmn6XmoI88L3RleHQ+PC9zdmc+" alt="在一处写齐编号与格位"><figcaption>清点表的待查栏</figcaption></figure>
+    <p>柜门内侧的签收条用来记最后一次完成复查的人。<a class="src" href="https://example.org/paper-ledger/09_closeout" target="_blank" rel="noopener" data-label="Closeout" data-t="0:38">视频 · Closeout</a></p>
+    <p>存档照片按清点日期分文件夹，每个文件名带编号。<a class="src" href="https://example.org/paper-ledger/09_closeout" target="_blank" rel="noopener" data-label="Closeout" data-t="0:51">视频 · Closeout</a></p>
+    <p>签收后把位置表放回柜门内袋，下次可以从最后清点的层接着核对。<a class="src" href="https://example.org/paper-ledger/09_closeout" target="_blank" rel="noopener" data-label="Closeout" data-t="1:04">视频 · Closeout</a></p>
+    <div class="recap"><b>一句话记住</b>当前负责人。</div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d5q1" data-day="5" data-answer="a">
+      <p class="q">复查表要给待查记录写明谁？</p>
+      <button class="opt" data-k="a">当前负责人</button>
+      <button class="opt" data-k="b">上一任借用者</button>
+      <div class="explain" hidden>当前负责人。</div>
+    </div>
+    <div class="quiz" data-id="d5q2" data-day="5" data-answer="a">
+      <p class="q">哪项操作能帮助下一班复核？</p>
+      <button class="opt" data-k="a">留下当班记录</button>
+      <button class="opt" data-k="b">擦掉原有记录</button>
+      <div class="explain" hidden>留下当班记录。</div>
+    </div>
+    <div class="quiz" data-id="d5q3" data-day="5" data-answer="a">
+      <p class="q">这份纸样的号看不清，应放到哪里？</p>
+      <button class="opt" data-k="a">待查盘</button>
+      <button class="opt" data-k="b">任意空格</button>
+      <div class="explain" hidden>待查盘。</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>选一张手边的纸，试写一张收件卡，再用登记表记录它的位置。</p>
+    <textarea data-note="d5" aria-label="练习记录"></textarea>
+    <div class="saved" data-saved="d5"></div>
+    <details><summary>参考记录</summary><div class="in"><p>雾-02，松柜，第二层第三格。</p></div></details>
+  </div>
+  <details class="deep"><summary>想深入</summary><div class="in"><p>和同伴交换练习记录，核对能否找到对方选的纸。</p></div></details>
+  <div class="stuck"><button class="copy" data-prompt="请给我一道练习题，帮助我复习纸样档案室的第 5 天。">复制练习提问</button></div>
+  <button class="finish" data-day="5">完成第 5 天</button>
+  <p class="next-note" data-next="5" hidden>复查今天留下的记录。</p>
+</section>
+<section class="pane day" data-pane="test" hidden>
+  <h2>章末小测</h2>
+    <div class="quiz" data-id="t1" data-day="test" data-answer="a">
+      <p class="q">纸样移柜时，哪个号码跟着它？</p>
+      <button class="opt" data-k="a">纸样号</button>
+      <button class="opt" data-k="b">柜号</button>
+      <div class="explain" hidden>纸样号。</div>
+    </div>
+    <div class="quiz" data-id="t2" data-day="test" data-answer="a">
+      <p class="q">双格纸套以哪一格为位置起点？</p>
+      <button class="opt" data-k="a">左边一格</button>
+      <button class="opt" data-k="b">右边一格</button>
+      <div class="explain" hidden>左边一格。</div>
+    </div>
+    <div class="quiz" data-id="t3" data-day="test" data-answer="a">
+      <p class="q">拍照前把编号放在哪个角？</p>
+      <button class="opt" data-k="a">左上角</button>
+      <button class="opt" data-k="b">右下角</button>
+      <div class="explain" hidden>左上角。</div>
+    </div>
+    <div class="quiz" data-id="t4" data-day="test" data-answer="a">
+      <p class="q">纸样离柜后，原格位放什么？</p>
+      <button class="opt" data-k="a">空位牌</button>
+      <button class="opt" data-k="b">新的纸样</button>
+      <div class="explain" hidden>空位牌。</div>
+    </div>
+    <div class="quiz" data-id="t5" data-day="test" data-answer="a">
+      <p class="q">复查表要给待查记录写明谁？</p>
+      <button class="opt" data-k="a">当前负责人</button>
+      <button class="opt" data-k="b">上一任借用者</button>
+      <div class="explain" hidden>当前负责人。</div>
+    </div>
+    <div class="quiz" data-id="t6" data-day="test" data-answer="a">
+      <p class="q">状态变更时间应写在哪里？</p>
+      <button class="opt" data-k="a">操作栏</button>
+      <button class="opt" data-k="b">柜门编号牌</button>
+      <div class="explain" hidden>操作栏。</div>
+    </div>
+  <div class="score" id="score" hidden></div>
+</section>
+<section class="pane day" data-pane="mist" hidden>
+  <h2>错题本</h2>
+  <div id="mist-list"></div>
+</section>
+<details class="internal">
+  <summary>内部改版说明</summary>
+  <div class="in"></div>
+</details>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const one = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const panes = new Map(all(".pane[data-pane]").map(pane => [pane.dataset.pane, pane]));
+  const tabs = all(".tab[data-go]").filter(tab => {
+    tab.hidden = !panes.has(tab.dataset.go);
+    return !tab.hidden;
+  });
+  const days = all("section.pane.day[data-pane]")
+    .map(pane => pane.dataset.pane)
+    .filter(id => /^\d+$/.test(id));
+  const dayLabel = id => id === "test" ? "章末小测" : "第 " + id + " 天";
+  const storageKey = "study-open-courses:" + document.title;
+  const progress = one("#prog-text");
+  const tabsStrip = one(".tabs");
+  const hint = one("#tabs-hint");
+  const start = one("#go-today");
+  const state = {done: {}, quiz: {}, recall: {}, notes: {}, wrong: {}};
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    for (const key of Object.keys(state)) {
+      if (stored?.[key] && typeof stored[key] === "object") state[key] = stored[key];
+    }
+  } catch {
+    // The course remains usable when browser storage is unavailable.
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  let toastTimer;
+  function toast(text) {
+    const element = one("#toast");
+    element.textContent = text;
+    element.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => element.classList.remove("show"), 1800);
+  }
+
+  function nextPane() {
+    return days.find(day => !state.done[day]) || (panes.has("test") ? "test" : null);
+  }
+
+  function updateOverflowHint() {
+    const overflow = tabsStrip.scrollWidth - tabsStrip.clientWidth;
+    tabsStrip.classList.toggle("more", tabsStrip.scrollLeft < overflow - 4);
+    hint.hidden = overflow <= 4;
+  }
+
+  function show(id) {
+    if (!panes.has(id)) return;
+    for (const [key, pane] of panes) pane.hidden = key !== id;
+    for (const tab of tabs) {
+      const active = tab.dataset.go === id;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active) tab.scrollIntoView({inline: "nearest", block: "nearest"});
+    }
+    if (id === "mist") renderMistakes();
+    if (days.indexOf(id) > 0) renderReview(id);
+    window.scrollTo(0, 0);
+    try {
+      history.replaceState(null, "", "#" + id);
+    } catch {
+      // Some local-file viewers restrict history changes.
+    }
+    updateOverflowHint();
+  }
+
+  function updateProgress() {
+    const count = days.filter(day => state.done[day]).length;
+    progress.textContent = count + " / " + days.length + " 天";
+    one("#prog-bar").style.width = (count / days.length * 100) + "%";
+    for (const tab of tabs) tab.classList.toggle("done", Boolean(state.done[tab.dataset.go]));
+    for (const button of all(".finish[data-day]")) {
+      const day = button.dataset.day;
+      if (!state.done[day]) continue;
+      button.classList.add("is-done");
+      button.textContent = nextPane() ? "已完成，继续学习" : "已完成";
+      button.disabled = !nextPane();
+      const note = all("[data-next]").find(el => el.dataset.next === day);
+      if (note) note.hidden = false;
+    }
+    const wrong = Object.keys(state.wrong).length;
+    one("#mist-cnt").textContent = wrong || "";
+    if (start) {
+      const next = nextPane();
+      start.disabled = !next;
+      start.textContent = !next ? "本章已完成" : next === "test" ? "去做章末小测" :
+        (count ? "继续学习" : "开始") + dayLabel(next);
+    }
+    updateOverflowHint();
+  }
+
+  function addWrong(id, day, label, question, answer) {
+    state.wrong[id] = {day, from: dayLabel(day) + " · " + label, q: question, a: answer, t: Date.now()};
+  }
+
+  function bindRecall(card, reviewId) {
+    const reveal = one(".reveal", card);
+    const answer = one(".a", card);
+    if (!reveal || !answer) return;
+    const id = card.dataset.id;
+    const ratings = all(".rate button", card);
+    const setRating = rating => {
+      for (const button of ratings) {
+        button.classList.toggle("on-ok", button.dataset.r === "ok" && rating === "ok");
+        button.classList.toggle("on-no", button.dataset.r === "no" && rating === "no");
+      }
+    };
+    const showAnswer = () => {
+      reveal.hidden = true;
+      answer.hidden = false;
+    };
+    reveal.addEventListener("click", showAnswer);
+    if (!reviewId && state.recall[id]) {
+      showAnswer();
+      setRating(state.recall[id]);
+    }
+    for (const button of ratings) button.addEventListener("click", () => {
+      const rating = button.dataset.r;
+      setRating(rating);
+      if (reviewId) {
+        if (rating === "ok") delete state.wrong[reviewId];
+        toast(rating === "ok" ? "已从错题本移除" : "已保留在错题本");
+      } else if (id) {
+        state.recall[id] = rating;
+        if (rating === "ok") {
+          delete state.wrong[id];
+        } else {
+          const copy = answer.cloneNode(true);
+          one(".rate", copy)?.remove();
+          addWrong(id, card.dataset.day, "热身", one(".q", card).textContent, copy.textContent.trim());
+        }
+      }
+      save();
+      updateProgress();
+    });
+  }
+
+  function renderReview(day) {
+    const slot = all(".review-slot").find(el => el.dataset.day === day);
+    if (!slot) return;
+    slot.replaceChildren();
+    const cards = Object.entries(state.wrong)
+      .filter(([, item]) => days.includes(item.day) && days.indexOf(item.day) < days.indexOf(day))
+      .sort(([, a], [, b]) => a.t - b.t)
+      .slice(0, 2);
+    for (const [id, item] of cards) {
+      const card = document.createElement("div");
+      card.className = "recall";
+      card.innerHTML = '<span class="tag"></span><p class="q"></p>' +
+        '<button class="reveal">想好了，看答案</button><div class="a" hidden>' +
+        '<span class="txt"></span><div class="rate"><button data-r="ok">这次记得</button>' +
+        '<button data-r="no">还没记住</button></div></div>';
+      one(".tag", card).textContent = "错题本 · 来自" + item.from;
+      one(".q", card).textContent = item.q;
+      one(".txt", card).textContent = item.a;
+      slot.append(card);
+      bindRecall(card, id);
+    }
+  }
+
+  function renderMistakes() {
+    const box = one("#mist-list");
+    if (!box) return;
+    box.replaceChildren();
+    const entries = Object.entries(state.wrong);
+    if (!entries.length) box.innerHTML = '<p class="mist-empty">还没有错题。</p>';
+    for (const [id, item] of entries) {
+      const card = document.createElement("div");
+      card.className = "mist";
+      card.innerHTML = '<div class="from"></div><p class="q"></p><p class="a"></p>' +
+        '<button class="ghost">已掌握</button>';
+      one(".from", card).textContent = item.from;
+      one(".q", card).textContent = item.q;
+      one(".a", card).textContent = item.a;
+      one(".ghost", card).addEventListener("click", () => {
+        delete state.wrong[id];
+        save();
+        updateProgress();
+        renderMistakes();
+      });
+      box.append(card);
+    }
+  }
+
+  function renderScore() {
+    const score = one("#score");
+    if (!score) return;
+    const quizzes = all('.quiz[data-day="test"]');
+    score.hidden = !quizzes.length || quizzes.some(quiz => !state.quiz[quiz.dataset.id]);
+    if (score.hidden) return;
+    const correct = quizzes.filter(quiz => state.quiz[quiz.dataset.id] === quiz.dataset.answer).length;
+    score.textContent = "答对 " + correct + " / " + quizzes.length;
+  }
+
+  for (const card of all(".recall")) bindRecall(card);
+  for (const quiz of all(".quiz[data-id][data-answer]")) {
+    const options = all(".opt[data-k]", quiz);
+    const explanation = one(".explain", quiz);
+    const correct = quiz.dataset.answer;
+    const id = quiz.dataset.id;
+    function showAnswer(picked) {
+      for (const option of options) {
+        option.disabled = true;
+        option.classList.toggle("right", option.dataset.k === correct);
+        option.classList.toggle("wrong", option.dataset.k === picked && picked !== correct);
+      }
+      if (explanation) explanation.hidden = false;
+    }
+    if (state.quiz[id]) showAnswer(state.quiz[id]);
+    for (const option of options) option.addEventListener("click", () => {
+      const picked = option.dataset.k;
+      state.quiz[id] = picked;
+      showAnswer(picked);
+      if (picked !== correct) {
+        const answer = options.find(el => el.dataset.k === correct)?.textContent || "";
+        const question = one(".q", quiz)?.textContent || "";
+        addWrong(id, quiz.dataset.day, "小题", question, explanation?.textContent.trim() || answer);
+      }
+      save();
+      updateProgress();
+      renderScore();
+    });
+  }
+  renderScore();
+
+  for (const field of all("textarea[data-note]")) {
+    const id = field.dataset.note;
+    field.value = state.notes[id] ?? field.value;
+    const message = all("[data-saved]").find(el => el.dataset.saved === id);
+    field.addEventListener("input", () => {
+      state.notes[id] = field.value;
+      const stored = save();
+      if (message) message.textContent = stored ? "已保存在这台设备上" : "此浏览器无法保存到本机";
+    });
+  }
+
+  for (const button of all(".copy[data-prompt]")) {
+    button.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(button.dataset.prompt);
+        toast("已复制");
+      } catch {
+        window.prompt("复制下面这段", button.dataset.prompt);
+      }
+    });
+  }
+
+  for (const source of all("a.src[data-t]")) {
+    if (!source.dataset.t) continue;
+    source.textContent = "视频 · " + (source.dataset.label || "课程") + " · " + source.dataset.t;
+    source.title = "打开后拖到 " + source.dataset.t;
+  }
+
+  for (const term of all(".term[data-def]")) {
+    const host = term.closest("li,p") || term;
+    let note;
+    term.setAttribute("aria-expanded", "false");
+    term.addEventListener("click", () => {
+      if (note) {
+        note.remove();
+        note = null;
+        term.setAttribute("aria-expanded", "false");
+      } else {
+        note = document.createElement(host.tagName === "LI" ? "li" : "div");
+        note.className = "term-note";
+        note.textContent = term.textContent + "：" + term.dataset.def;
+        host.insertAdjacentElement("afterend", note);
+        term.setAttribute("aria-expanded", "true");
+      }
+    });
+  }
+
+  for (const button of all(".finish[data-day]")) {
+    button.addEventListener("click", () => {
+      const day = button.dataset.day;
+      if (!days.includes(day)) return;
+      if (state.done[day]) {
+        show(nextPane());
+        return;
+      }
+      state.done[day] = Date.now();
+      save();
+      updateProgress();
+      toast(days.every(id => state.done[id]) ? "本章正文学完了" : dayLabel(day) + "完成");
+    });
+  }
+
+  for (const [index, tab] of tabs.entries()) {
+    const id = tab.dataset.go;
+    const pane = panes.get(id);
+    tab.id = "tab-" + id;
+    pane.id ||= "pane-" + id;
+    pane.setAttribute("role", "tabpanel");
+    pane.setAttribute("aria-labelledby", tab.id);
+    tab.setAttribute("aria-controls", pane.id);
+    tab.addEventListener("click", () => show(id));
+    tab.addEventListener("keydown", event => {
+      const target = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      tabs[target].focus();
+      show(tabs[target].dataset.go);
+    });
+  }
+  start?.addEventListener("click", () => show(nextPane()));
+  tabsStrip.addEventListener("scroll", updateOverflowHint, {passive: true});
+  window.addEventListener("resize", updateOverflowHint);
+  updateProgress();
+  const initial = location.hash.slice(1);
+  show(panes.has(initial) ? initial : panes.has("home") ? "home" : days[0]);
+})();
+</script>
+</body>
+</html>
