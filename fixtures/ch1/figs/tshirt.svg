@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" font-family="system-ui,-apple-system,'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect width="680" height="400" fill="#ffffff"/>
+<text x="340" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#18201d">预测 T 恤销量的小型神经网络</text>
+<text x="340" y="54" text-anchor="middle" font-size="13" fill="#64706b">吴恩达课上的例子：4 个输入，3 个中间神经元，1 个输出</text>
+<g stroke="#b9c2bd" stroke-width="2" fill="none">
+<line x1="150" y1="110" x2="318" y2="128"/><line x1="150" y1="180" x2="318" y2="134"/>
+<line x1="150" y1="250" x2="318" y2="212"/>
+<line x1="150" y1="110" x2="318" y2="290"/><line x1="150" y1="250" x2="318" y2="294"/><line x1="150" y1="320" x2="318" y2="300"/>
+<line x1="362" y1="130" x2="528" y2="208"/><line x1="362" y1="212" x2="528" y2="212"/><line x1="362" y1="296" x2="528" y2="216"/>
+</g>
+<g font-size="15" fill="#18201d" text-anchor="middle">
+<rect x="40" y="90" width="110" height="40" rx="8" fill="#f0eee6" stroke="#d9ddd6"/><text x="95" y="115">价格</text>
+<rect x="40" y="160" width="110" height="40" rx="8" fill="#f0eee6" stroke="#d9ddd6"/><text x="95" y="185">运费</text>
+<rect x="40" y="230" width="110" height="40" rx="8" fill="#f0eee6" stroke="#d9ddd6"/><text x="95" y="255">营销投入</text>
+<rect x="40" y="300" width="110" height="40" rx="8" fill="#f0eee6" stroke="#d9ddd6"/><text x="95" y="325">面料</text>
+</g>
+<g>
+<circle cx="340" cy="130" r="22" fill="#dff1ea" stroke="#146c5a" stroke-width="2"/>
+<circle cx="340" cy="212" r="22" fill="#dff1ea" stroke="#146c5a" stroke-width="2"/>
+<circle cx="340" cy="296" r="22" fill="#dff1ea" stroke="#146c5a" stroke-width="2"/>
+<circle cx="550" cy="212" r="22" fill="#146c5a"/>
+</g>
+<g font-size="14" fill="#146c5a" font-weight="700" text-anchor="middle">
+<text x="340" y="98">负担得起吗</text><text x="340" y="180">知名度</text><text x="340" y="264">感知质量</text>
+</g>
+<text x="550" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="#18201d">估计销量</text>
+<text x="95" y="76" text-anchor="middle" font-size="12" fill="#64706b">输入 A</text>
+<text x="550" y="256" text-anchor="middle" font-size="12" fill="#64706b">输出 B</text>
+<rect x="196" y="352" width="288" height="32" rx="6" fill="#f8eadc"/>
+<text x="340" y="373" text-anchor="middle" font-size="13" fill="#9b5d27">中间三个概念不用你告诉它，网络会自己学</text>
+</svg>

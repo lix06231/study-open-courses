@@ -1,0 +1,115 @@
+# What machine learning can and cannot do · 6:13
+# https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do
+0:03 In this video and the next video, I hope to help you
+0:07 develop intuition about what AI can and cannot do.
+0:10 In practice, before I commit to a specific AI project, I'll usually
+0:14 have either myself or engineers do technical diligence on the project to
+0:18 make sure that it is feasible.
+0:20 This means looking at the data, looking at the input and output
+0:23 A and B and just thinking through if this is something AI
+0:26 can really do.
+0:27 What I've seen unfortunately is that some CEOs
+0:30 is to never have an overinflated expectation of AI,
+0:33 and convince engineers to do things that today's AI just cannot do.
+0:37 One of the challenges is that the media, as well as the
+0:41 academic literature, tends to only reports on positive results
+0:44 or success stories using AI, and we see a string of success
+0:48 stories and no failure stories,
+0:49 people sometimes think AI can do everything.
+0:52 And unfortunately, that's just not true.
+0:54 So, what I want to do in this and the next video
+0:57 is to show you a few examples of what today's AI technology
+1:00 can do and cannot do.
+1:01 also, what it cannot do. And I hope that this will help
+1:05 you hone your intuition about what might be more or less promising
+1:08 projects to select for your company.
+1:10 Previously, you saw this list of AI applications from spam filtering to
+1:14 speech recognition, to machine translation and so on.
+1:17 One imperfect rule of thumb you can use to decide what supervised
+1:21 learning may or may not be able to do is that pretty
+1:24 much anything you could do with a second of thought,
+1:27 we can probably now or soon automate using supervised learning, using this input
+1:32 output mapping.
+1:34 So, for example,
+1:35 in order to determine the position of other cars, you know, that's something that
+1:39 you can do with less than a second.
+1:42 In order to tell if a phone is scratched,
+1:46 you can look at it and you can kind of tell in
+1:49 less than a second.
+1:49 In order to understand or at least transcribe what was said,
+1:53 you know, doesn't take that many seconds of thought.
+1:56 And while this is an imperfect rule of thumb, it maybe gives
+2:00 you a way to quickly think of some examples.
+2:03 that AI systems can do.
+2:06 Whereas in contrast, something that AI today cannot do would be
+2:10 accurately predicting the stock market.
+2:12 Say predict the future price of some company stock given only the
+2:16 historical price of that stock.
+2:18 This is something that a person probably can't do in one second
+2:22 or even longer than a second,
+2:24 and it's probably not possible to get machine learning to do this accurately either.
+2:28 Let's look in greater detail at this.
+2:30 Say the task we want to tackle is,
+2:32 given the recent price of a stock, that's
+2:35 see the input A, predict the price at a future point in
+2:38 time, say a month into the future, that's the output B.
+2:41 What would happen if you were to apply machine learning to this?
+2:45 Well, a simpler algorithm might try to fit a straight line to the data.
+2:51 But depending on what period of time you fit the data to,
+2:54 you might get a red line like this,
+2:57 or if you fit it to this narrow window, you might get
+3:01 this blue line.
+3:03 So, depending on the details of the implementation,
+3:06 this particular algorithm might give wildly varying output values.
+3:11 And the main problem with this application is that the past history
+3:15 of a stock price is just not very predictive of the future
+3:19 stock price, which is why attempts to use machine learning this way
+3:23 haven't been successful.
+3:24 Future stock prices are so random that it's just hard for AI
+3:28 to predict it accurately.
+3:30 By the way, for completeness, I should say that predicting stock price
+3:34 based only on the historical price of the same stock
+3:37 seems to be impossible, but there are stock traders that sometimes find other inputs.
+3:42 For example, if they managed to legally obtain some web traffic or
+3:47 foot traffic data that helps them estimate what the company's sales were,
+3:51 then that in combination with the historical price data might make it
+3:56 possible for the algorithm to have some predictive power.
+3:59 However, these other inputs are typically complex or costly to acquire and
+4:04 still can't overcome the intrinsically somewhat random nature.
+4:08 of the stock market.
+4:09 To help your intuition about how to quickly filter feasible or not feasible projects,
+4:16 here are a couple of other rules of thumb about what makes
+4:20 a machine learning problem easier or more likely to be feasible.
+4:23 One, learning a simple concept is more likely to be feasible.
+4:27 But what does it mean for something to be a simple concept?
+4:30 There's no formal definition of it,
+4:33 but if it is something that takes you less than a second
+4:36 of mental thought or maybe just a very small number of seconds.
+4:39 of mental thought to come up with a conclusion, then that would
+4:43 be suggestive of it being a simple concept.
+4:46 So, if you're looking outside the window of a self-driving car to
+4:50 spot the other cars, well, that would seem like a relatively simple concept.
+4:54 Whereas in contrast, trying to come up with clever signals to predict
+4:58 a given company's sales, well, that seems like less of a simple concept.
+5:02 Second, a machine learning problem is more likely to be feasible if
+5:07 you have lots of data available.
+5:09 Here,
+5:10 data means both the input A and the output B that you
+5:14 want the AI system to have in your A to B or
+5:18 input output mapping.
+5:19 So for example, in trying to determine whether a phone is scratched or not,
+5:24 the input A would be a set of images of phones, and
+5:27 the output B could be a label identifying the phone as being
+5:31 scratched or not scratched.
+5:32 Then if you have thousands of pictures of phones with both A and B,
+5:37 the odds of you building a machine learning system to detect scratches accurately is
+5:41 would be much higher.
+5:43 AI is the new electricity and is transforming every industry.
+5:46 But there's also not magic and it can't do everything under the sun.
+5:50 I hope that this video started to help you hone your intuitions
+5:53 about what it can and cannot do
+5:55 and increase the odds of your selecting feasible and valuable projects for
+6:00 maybe your teams to try working on.
+6:02 In order to help you continue developing your intuition, I would like
+6:06 to show you more examples of what AI can and cannot do.
+6:10 Let's go on to the next video.

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="640" height="240" rx="12" fill="#f8fafc"/>
+  <!-- Working Memory -->
+  <rect x="20" y="20" width="275" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="157" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">工作记忆（黑板）</text>
+  <text x="157" y="70" text-anchor="middle" font-size="12" fill="#475569">中心位于前额叶皮层</text>
+  <!-- 4 chunks -->
+  <rect x="47" y="92" width="46" height="38" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <rect x="105" y="92" width="46" height="38" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <rect x="163" y="92" width="46" height="38" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <rect x="221" y="92" width="46" height="38" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="70" y="116" text-anchor="middle" font-size="12" fill="#1e40af">组块1</text>
+  <text x="128" y="116" text-anchor="middle" font-size="12" fill="#1e40af">组块2</text>
+  <text x="186" y="116" text-anchor="middle" font-size="12" fill="#1e40af">组块3</text>
+  <text x="244" y="116" text-anchor="middle" font-size="12" fill="#1e40af">组块4</text>
+  <text x="157" y="160" text-anchor="middle" font-size="13" fill="#0f172a">容量有限：约 4 个组块</text>
+  <text x="157" y="184" text-anchor="middle" font-size="12" fill="#64748b">需不断重复，防自然消散</text>
+
+  <!-- Arrow -->
+  <path d="M 302 120 L 338 120" stroke="#475569" stroke-width="2.5"/>
+  <text x="320" y="106" text-anchor="middle" font-size="11" fill="#475569">间隔重复</text>
+
+  <!-- Long-term Memory -->
+  <rect x="345" y="20" width="275" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="482" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">长期记忆（存储仓库）</text>
+  <text x="482" y="70" text-anchor="middle" font-size="12" fill="#475569">分布在大脑多个区域</text>
+  <rect x="380" y="92" width="205" height="46" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="482" y="120" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">可容纳数十亿项内容</text>
+  <text x="482" y="162" text-anchor="middle" font-size="13" fill="#0f172a">存基本概念与技巧</text>
+  <text x="482" y="184" text-anchor="middle" font-size="12" fill="#64748b">需分几天重复以巩固并方便检索</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="100%" role="img" aria-label="单神经元网络最后一层计算图与链式法则路径">
+  <rect width="640" height="200" rx="12" fill="#f8fafc"/>
+  <!-- Nodes -->
+  <circle cx="85" cy="52" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="85" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">w(L)</text>
+
+  <circle cx="85" cy="108" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="85" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">a(L-1)</text>
+
+  <circle cx="85" cy="162" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="85" y="167" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">b(L)</text>
+
+  <circle cx="245" cy="108" r="26" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="245" y="113" text-anchor="middle" font-size="16" font-weight="700" fill="#4c1d95">z(L)</text>
+
+  <circle cx="395" cy="108" r="26" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="395" y="113" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">a(L)</text>
+
+  <circle cx="395" cy="168" r="20" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="395" y="173" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">y</text>
+
+  <circle cx="550" cy="108" r="26" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="550" y="113" text-anchor="middle" font-size="16" font-weight="700" fill="#7f1d1d">C0</text>
+
+  <!-- Edges -->
+  <line x1="107" y1="56" x2="218" y2="100" stroke="#475569" stroke-width="1.8"/>
+  <line x1="107" y1="108" x2="218" y2="108" stroke="#475569" stroke-width="1.8"/>
+  <line x1="107" y1="158" x2="218" y2="116" stroke="#475569" stroke-width="1.8"/>
+  <line x1="271" y1="108" x2="368" y2="108" stroke="#475569" stroke-width="1.8"/>
+  <line x1="421" y1="108" x2="523" y2="108" stroke="#475569" stroke-width="1.8"/>
+  <line x1="414" y1="160" x2="526" y2="118" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Ratio labels -->
+  <text x="160" y="64" text-anchor="middle" font-size="12" fill="#334155">∂z/∂w = a(L-1)</text>
+  <text x="320" y="96" text-anchor="middle" font-size="12" fill="#334155">∂a/∂z = σ'(z)</text>
+  <text x="472" y="96" text-anchor="middle" font-size="12" fill="#334155">∂C0/∂a = 2(a-y)</text>
+</svg>

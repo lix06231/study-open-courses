@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" role="img" aria-label="四层神经网络结构示意图：784个输入神经元、两层各16个隐藏神经元、10个输出神经元">
+  <rect width="640" height="240" rx="12" fill="#f8fafc"/>
+  <g stroke="#94a3b8" stroke-width="1.2" opacity="0.6">
+    <line x1="95" y1="55" x2="235" y2="65"/>
+    <line x1="95" y1="55" x2="235" y2="120"/>
+    <line x1="95" y1="120" x2="235" y2="65"/>
+    <line x1="95" y1="120" x2="235" y2="120"/>
+    <line x1="95" y1="120" x2="235" y2="175"/>
+    <line x1="95" y1="185" x2="235" y2="120"/>
+    <line x1="95" y1="185" x2="235" y2="175"/>
+
+    <line x1="255" y1="65" x2="385" y2="65"/>
+    <line x1="255" y1="65" x2="385" y2="120"/>
+    <line x1="255" y1="120" x2="385" y2="65"/>
+    <line x1="255" y1="120" x2="385" y2="120"/>
+    <line x1="255" y1="120" x2="385" y2="175"/>
+    <line x1="255" y1="175" x2="385" y2="120"/>
+    <line x1="255" y1="175" x2="385" y2="175"/>
+
+    <line x1="405" y1="65" x2="535" y2="75"/>
+    <line x1="405" y1="120" x2="535" y2="120"/>
+    <line x1="405" y1="175" x2="535" y2="165"/>
+    <line x1="405" y1="65" x2="535" y2="120"/>
+    <line x1="405" y1="175" x2="535" y2="120"/>
+  </g>
+
+  <!-- Input layer -->
+  <rect x="45" y="34" width="80" height="172" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <circle cx="85" cy="55" r="10" fill="#0ea5e9"/>
+  <circle cx="85" cy="120" r="10" fill="#38bdf8"/>
+  <circle cx="85" cy="185" r="10" fill="#bae6fd" stroke="#0284c7"/>
+  <text x="85" y="92" text-anchor="middle" font-size="14" fill="#0369a1">⋮</text>
+  <text x="85" y="157" text-anchor="middle" font-size="14" fill="#0369a1">⋮</text>
+  <text x="85" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">输入层</text>
+  <text x="85" y="224" text-anchor="middle" font-size="13" fill="#334155">784 个像素</text>
+
+  <!-- Hidden layer 1 -->
+  <rect x="205" y="42" width="80" height="156" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <circle cx="245" cy="65" r="10" fill="#818cf8"/>
+  <circle cx="245" cy="120" r="10" fill="#6366f1"/>
+  <circle cx="245" cy="175" r="10" fill="#c7d2fe" stroke="#4f46e5"/>
+  <text x="245" y="97" text-anchor="middle" font-size="14" fill="#4338ca">⋮</text>
+  <text x="245" y="152" text-anchor="middle" font-size="14" fill="#4338ca">⋮</text>
+  <text x="245" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">隐藏层 1</text>
+  <text x="245" y="224" text-anchor="middle" font-size="13" fill="#334155">16 个神经元</text>
+
+  <!-- Hidden layer 2 -->
+  <rect x="355" y="42" width="80" height="156" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <circle cx="395" cy="65" r="10" fill="#c7d2fe" stroke="#4f46e5"/>
+  <circle cx="395" cy="120" r="10" fill="#6366f1"/>
+  <circle cx="395" cy="175" r="10" fill="#818cf8"/>
+  <text x="395" y="97" text-anchor="middle" font-size="14" fill="#4338ca">⋮</text>
+  <text x="395" y="152" text-anchor="middle" font-size="14" fill="#4338ca">⋮</text>
+  <text x="395" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">隐藏层 2</text>
+  <text x="395" y="224" text-anchor="middle" font-size="13" fill="#334155">16 个神经元</text>
+
+  <!-- Output layer -->
+  <rect x="505" y="48" width="85" height="144" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <circle cx="547" cy="75" r="10" fill="#a7f3d0" stroke="#059669"/>
+  <circle cx="547" cy="120" r="11" fill="#10b981"/>
+  <circle cx="547" cy="165" r="10" fill="#a7f3d0" stroke="#059669"/>
+  <text x="547" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">输出层</text>
+  <text x="547" y="224" text-anchor="middle" font-size="13" fill="#334155">10 个数字 (0–9)</text>
+
+  <!-- Arrow label -->
+  <text x="320" y="236" text-anchor="middle" font-size="12" fill="#475569">总共将近 13,000 个权重和偏置</text>
+</svg>

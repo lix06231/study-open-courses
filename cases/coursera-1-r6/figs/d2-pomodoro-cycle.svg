@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="100%" role="img" aria-label="番茄工作法的专注与两阶段恢复循环">
+  <rect width="640" height="210" rx="14" fill="#f8fafc"/>
+  <!-- Box 1 -->
+  <rect x="20" y="35" width="175" height="135" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="107" y="65" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1d4ed8">1. 高强度专注</text>
+  <text x="107" y="92" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e293b">25 分钟</text>
+  <text x="107" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">关掉一切打扰</text>
+  <text x="107" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">外部专注模式工作</text>
+
+  <!-- Arrow 1 -->
+  <path d="M 200 102 L 228 102" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Box 2 -->
+  <rect x="233" y="35" width="175" height="135" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="320" y="65" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#047857">2. 主动提取回忆</text>
+  <text x="320" y="92" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e293b">2–5 分钟</text>
+  <text x="320" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">尽量自己回忆要点</text>
+  <text x="320" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">必要时才偷看笔记</text>
+
+  <!-- Arrow 2 -->
+  <path d="M 413 102 L 441 102" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Box 3 -->
+  <rect x="446" y="35" width="175" height="135" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="533" y="65" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#b45309">3. 静息清醒</text>
+  <text x="533" y="92" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e293b">2–3 分钟</text>
+  <text x="533" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#92400e">不要看手机！</text>
+  <text x="533" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">让大脑自发重放巩固</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+</svg>

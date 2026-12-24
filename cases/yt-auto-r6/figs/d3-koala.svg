@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" font-family="sans-serif">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c33"/></marker>
+  </defs>
+  <rect width="360" height="330" fill="#fff"/>
+  <text x="55" y="20" font-size="13" text-anchor="middle" fill="#555">输入层</text>
+  <text x="180" y="20" font-size="13" text-anchor="middle" fill="#555">隐藏层</text>
+  <text x="305" y="20" font-size="13" text-anchor="middle" fill="#555">输出层</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="5" y="32" width="100" height="36" rx="6" fill="#eef3fb" stroke="#1a5fb4"/><text x="55" y="55">Mike 眼睛</text>
+    <rect x="5" y="76" width="100" height="36" rx="6" fill="#eef3fb" stroke="#1a5fb4"/><text x="55" y="99">Mohan 鼻子</text>
+    <rect x="5" y="120" width="100" height="36" rx="6" fill="#eef3fb" stroke="#1a5fb4"/><text x="55" y="143">Shakib 耳朵</text>
+    <rect x="5" y="176" width="100" height="36" rx="6" fill="#eef3fb" stroke="#1a5fb4"/><text x="55" y="199">Jyoti 腿</text>
+    <rect x="5" y="220" width="100" height="36" rx="6" fill="#eef3fb" stroke="#1a5fb4"/><text x="55" y="243">同学 尾巴</text>
+    <rect x="135" y="76" width="90" height="36" rx="6" fill="#fdf6e3" stroke="#b58900"/><text x="180" y="99">Serena 脸</text>
+    <rect x="135" y="198" width="90" height="36" rx="6" fill="#fdf6e3" stroke="#b58900"/><text x="180" y="221">Nidhi 身体</text>
+    <rect x="255" y="128" width="100" height="52" rx="6" fill="#e8f5e8" stroke="#2a7d2a"/><text x="305" y="150">Sergey</text><text x="305" y="169">是不是考拉</text>
+  </g>
+  <g stroke="#555" stroke-width="1.2" marker-end="url(#f)">
+    <line x1="105" y1="50" x2="134" y2="88"/>
+    <line x1="105" y1="94" x2="134" y2="94"/>
+    <line x1="105" y1="138" x2="134" y2="100"/>
+    <line x1="105" y1="194" x2="134" y2="212"/>
+    <line x1="105" y1="238" x2="134" y2="220"/>
+    <line x1="225" y1="94" x2="254" y2="145"/>
+    <line x1="225" y1="216" x2="254" y2="165"/>
+  </g>
+  <path d="M305,184 C305,268 160,272 108,248" fill="none" stroke="#c33" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#r)"/>
+  <text x="200" y="300" font-size="13" text-anchor="middle" fill="#c33">训练时：主管指出错误，</text>
+  <text x="200" y="318" font-size="13" text-anchor="middle" fill="#c33">误差从 Sergey 往回传，大家调整权重</text>
+</svg>

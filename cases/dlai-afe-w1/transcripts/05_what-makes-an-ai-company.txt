@@ -1,0 +1,139 @@
+---
+platform: deeplearning-ai
+course: AI for Everyone
+video: What makes an AI company?
+url: https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F
+duration: 7:21
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:03] What makes a company good at AI, and perhaps even more importantly,
+[0:07] what will it take for your company to become great at using AI.
+[0:12] I had previously led the Google Brain team and Baidu's AI group,
+[0:17] which respectively helped Google and Baidu become great AI companies.
+[0:21] So, what can you do for your company?
+[0:24] There's a lesson I had learned watching the rise of the internet
+[0:28] that I think will be relevant to how all of us navigate
+[0:31] the rise of AI.
+[0:32] Let's take a look.
+[0:33] A lesson we learned from the rise of the internet was
+[0:36] was that if you take your favorite shopping mall, so, you know,
+[0:39] my wife and I sometimes shop at Stanford Shopping Center,
+[0:42] and you build a website for the shopping mall, maybe sell things
+[0:45] on the website,
+[0:46] that by itself does not turn the shopping mall into an internet company.
+[0:50] In fact, a few years ago, I was speaking with the CEO
+[0:54] of a large retail company who said to me,
+[0:57] Hey Andrew, I have a website, I sell things on the website,
+[1:00] Amazon has a website, Amazon sells things on the website, it's the same thing.
+[1:04] But of course it wasn't, and the shopping mall with a website
+[1:08] isn't the same thing as a first class internet company.
+[1:11] So what is it that defines an internet company?
+[1:13] company if it isn't just whether or not you sell things on the website.
+[1:17] I think an internet company is a company that does the things
+[1:20] the internet lets you do really well.
+[1:23] For example, we engage in pervasive AB testing, meaning we routinely throw
+[1:26] up two different versions of a website and see which one works
+[1:30] better because we can, and so we learn much faster.
+[1:33] Whereas in a traditional shopping mall, you know, it's very difficult to
+[1:37] have two shopping malls in two parallel universes and you can only
+[1:41] maybe change things around every quarter or every six months.
+[1:44] Internet companies tend to have very short iteration time.
+[1:47] You can ship a new product every week or maybe even every day.
+[1:50] because you can.
+[1:52] Whereas a shopping mall can be redesigned and re-architected only every several months.
+[1:57] Internet companies also tend to push decision making down from the CEO
+[2:01] to the engineers and to other specialized roles, such as the product managers.
+[2:06] This is in contrast to a traditional shopping mall where you can
+[2:10] maybe have the CEO just decide all the key decisions and then
+[2:13] just everyone does what the CEO says.
+[2:15] And it turns out that traditional model doesn't work in the internet
+[2:20] era because only the engineers and other specialized roles like product managers
+[2:24] know enough about the technology and the product.
+[2:27] and the users to make great decisions.
+[2:29] So, these are some of the things that internet companies do
+[2:33] in order to make sure they do the things that the internet
+[2:37] lets them do really well.
+[2:38] This is a lesson we learned from the Internet era.
+[2:42] How about the AI era?
+[2:44] I think that today, you can take any company and have it
+[2:48] use a few neural networks, a few deep learning algorithms, that by
+[2:52] itself does not turn the company into an AI company.
+[2:55] Instead, what makes a great AI company, sometimes an AI first company
+[2:59] is, are you doing the things that AI lets you do really well?
+[3:04] For example, AI companies are very good at strategic data acquisition.
+[3:09] This is why many of the large consumer tech companies may have
+[3:13] free products that do not monetize, and it allows them to acquire
+[3:17] data that they can monetize elsewhere.
+[3:19] So I've led strategy teams where we would deliberately launch products that
+[3:24] do not make any money just for the sake of data acquisition.
+[3:28] And thinking through how to get data is a key part of
+[3:33] the great AI companies.
+[3:35] AI companies tend to have unified data warehouses.
+[3:38] If you have 50 different databases,
+[3:41] 50 different data warehouses under the control of 50 different vice presidents,
+[3:45] then it'll be impossible for an engineer to get the data into
+[3:49] one place so that they can connect the dots and spot the patterns.
+[3:53] So many great AI companies have preemptively invested in bringing the data
+[3:57] together into a single data warehouse to increase the odds that the
+[4:02] teams can connect the dots.
+[4:04] Subject of course to privacy guarantees and also to data regulations such
+[4:09] as GDPR in Europe.
+[4:11] AI companies are very good at spotting automation opportunities. We're very good
+[4:15] at seeing, oh, let's insert a supervised learning
+[4:18] algorithm and have a A to B mapping here so that we
+[4:21] don't have to have people do these tasks instead we can automate it.
+[4:25] AI companies also have many new roles such as the MLE or
+[4:30] machine learning engineer and new ways of dividing up tasks among different
+[4:34] members of a team.
+[4:36] So, for a company to become good at AI means architecting a
+[4:40] company to do the things that AI makes it possible to do really well.
+[4:45] Now, for a company to become good at AI does require a process.
+[4:50] In fact, 10 years ago, Google and Baidu as well as companies
+[4:53] like Facebook and Microsoft that was not a part of it.
+[4:55] were not great AI companies the way that they are today.
+[4:59] So, how can a company become good at AI?
+[5:03] It turns out that becoming good at AI is not a mysterious
+[5:08] magical process. Instead, there is a systematic process through which many companies,
+[5:12] almost any big company can become good at AI.
+[5:15] This is the five-step AI transformation playbook that I recommend to companies
+[5:20] that want to become effective at using AI.
+[5:23] I'll give a brief overview of the playbook here and then go
+[5:26] into detail in a later week.
+[5:28] Step one is to execute pilot projects to gain momentum.
+[5:32] just do a few small projects to get a better sense of
+[5:35] what AI can and cannot do and get a better sense of
+[5:38] what doing an AI project feels like.
+[5:40] And this you could do in house or you can also do
+[5:43] with an outsource team.
+[5:44] But eventually you then need to do step two, which is to
+[5:47] build an inhouse AI team.
+[5:49] and provide broad AI training, not just to the engineers, but also
+[5:53] to the managers, division leaders and executives and how to think about AI.
+[5:58] After doing this or as you're doing this, you have a better
+[6:02] sense of what AI is and then is important for many companies
+[6:05] to develop an AI strategy.
+[6:07] And finally to
+[6:09] align internal and external communications
+[6:12] so that all your stakeholders from employees, customers and investors are aligned
+[6:17] with how your company is navigating the rise of AI.
+[6:21] AI has created tremendous value in the software industry and will continue
+[6:25] to do so.
+[6:26] It will also create tremendous value outside the software industry. If you
+[6:29] can help your company become good at AI, I hope you can
+[6:33] play a leading role in creating a lot of this value.
+[6:37] In this video, you saw what is it that makes a company
+[6:41] a good AI company, and also briefly, the AI transformation playbook, which
+[6:44] are going to much greater detail.
+[6:46] detail on in a later week as a roadmap for helping companies
+[6:50] become great at AI.
+[6:51] If you're interested, there is also published online an AI transformation playbook
+[6:55] that goes into these five steps in greater detail, but you'll see
+[6:59] more of these in the later week as well.
+[7:02] Now, one of the challenges of doing AI projects, such as the
+[7:06] pilot projects in step one is understanding what AI can and cannot do.
+[7:11] In the next video I want to show you and give you
+[7:14] some examples of what AI can and cannot do to help you
+[7:17] better select projects for AI that may be effective for your company.
+[7:21] Let's go on to the next video.

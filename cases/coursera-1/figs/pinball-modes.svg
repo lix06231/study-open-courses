@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="225" viewBox="0 0 480 225">
+  <defs>
+    <circle id="bumper" r="10" fill="#cce6e2" stroke="#286d66" stroke-width="2"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#a34f1d"/>
+    </marker>
+  </defs>
+  <rect width="480" height="225" rx="12" fill="#fbfaf6"/>
+  <g fill="#18201d" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <text x="122" y="34" font-size="25" font-weight="700">专注模式</text>
+    <text x="358" y="34" font-size="25" font-weight="700">发散模式</text>
+    <text x="122" y="202" font-size="22">挡块密集</text>
+    <text x="358" y="202" font-size="22">挡块较疏</text>
+  </g>
+  <g fill="#fff" stroke="#d9ddd6" stroke-width="2">
+    <rect x="17" y="49" width="210" height="122" rx="10"/>
+    <rect x="253" y="49" width="210" height="122" rx="10"/>
+  </g>
+  <g>
+    <use href="#bumper" x="62" y="72"/><use href="#bumper" x="102" y="72"/>
+    <use href="#bumper" x="142" y="72"/><use href="#bumper" x="182" y="72"/>
+    <use href="#bumper" x="42" y="111"/><use href="#bumper" x="82" y="111"/>
+    <use href="#bumper" x="122" y="111"/><use href="#bumper" x="162" y="111"/>
+    <use href="#bumper" x="202" y="111"/>
+    <use href="#bumper" x="62" y="149"/><use href="#bumper" x="102" y="149"/>
+    <use href="#bumper" x="142" y="149"/><use href="#bumper" x="182" y="149"/>
+    <use href="#bumper" x="277" y="77"/><use href="#bumper" x="364" y="71"/>
+    <use href="#bumper" x="441" y="143"/><use href="#bumper" x="317" y="150"/>
+  </g>
+  <g fill="none" stroke="#a34f1d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M47 83 73 105 96 80 113 105 135 80 150 98"/>
+    <path d="M271 140 360 81 431 138 362 152"/>
+  </g>
+  <g fill="#a34f1d">
+    <circle cx="47" cy="83" r="4.8"/>
+    <circle cx="271" cy="140" r="4.8"/>
+  </g>
+</svg>

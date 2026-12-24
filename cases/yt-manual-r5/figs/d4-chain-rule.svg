@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="360" height="200" fill="#ffffff"/>
+  <g fill="#e6efe9" stroke="#146c5a" stroke-width="2">
+    <rect x="18" y="25" width="60" height="34" rx="6"/>
+    <rect x="18" y="80" width="60" height="34" rx="6"/>
+    <rect x="18" y="135" width="60" height="34" rx="6"/>
+    <rect x="122" y="80" width="58" height="34" rx="6"/>
+    <rect x="214" y="80" width="58" height="34" rx="6"/>
+    <rect x="296" y="80" width="46" height="34" rx="6" fill="#f7e6a8" stroke="#b08a1e"/>
+  </g>
+  <rect x="214" y="135" width="58" height="34" rx="6" fill="#f0eee6" stroke="#64706b" stroke-width="1.5"/>
+  <g stroke="#18201d" stroke-width="1.8">
+    <line x1="78" y1="42" x2="122" y2="90"/>
+    <line x1="78" y1="97" x2="122" y2="97"/>
+    <line x1="78" y1="152" x2="122" y2="104"/>
+    <line x1="180" y1="97" x2="214" y2="97"/>
+    <line x1="272" y1="97" x2="296" y2="97"/>
+    <line x1="272" y1="152" x2="296" y2="105"/>
+  </g>
+  <g font-size="13" fill="#18201d" text-anchor="middle">
+    <text x="48" y="47">w^(L)</text>
+    <text x="48" y="102">a^(L-1)</text>
+    <text x="48" y="157">b^(L)</text>
+    <text x="151" y="102">z^(L)</text>
+    <text x="243" y="102">a^(L)</text>
+    <text x="243" y="157">y</text>
+    <text x="319" y="102" font-weight="700">C0</text>
+  </g>
+</svg>

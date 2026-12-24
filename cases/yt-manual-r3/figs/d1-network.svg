@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" width="100%" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="360" height="190" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <!-- 连接线（示意） -->
+  <g stroke="#cbd5e1" stroke-width="1">
+    <line x1="55" y1="45" x2="140" y2="55"/><line x1="55" y1="45" x2="140" y2="95"/>
+    <line x1="55" y1="95" x2="140" y2="55"/><line x1="55" y1="95" x2="140" y2="95"/>
+    <line x1="55" y1="145" x2="140" y2="95"/><line x1="55" y1="145" x2="140" y2="135"/>
+    <line x1="140" y1="55" x2="220" y2="55"/><line x1="140" y1="95" x2="220" y2="95"/>
+    <line x1="140" y1="135" x2="220" y2="135"/><line x1="140" y1="55" x2="220" y2="95"/>
+    <line x1="220" y1="55" x2="305" y2="65"/><line x1="220" y1="95" x2="305" y2="65"/>
+    <line x1="220" y1="95" x2="305" y2="125"/><line x1="220" y1="135" x2="305" y2="125"/>
+  </g>
+  <!-- 输入层 -->
+  <circle cx="55" cy="45" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <circle cx="55" cy="95" r="10" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+  <circle cx="55" cy="145" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <!-- 隐藏层 1 -->
+  <circle cx="140" cy="55" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="140" cy="95" r="10" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="140" cy="135" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <!-- 隐藏层 2 -->
+  <circle cx="220" cy="55" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="220" cy="95" r="10" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="220" cy="135" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <!-- 输出层 -->
+  <circle cx="305" cy="65" r="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <circle cx="305" cy="125" r="10" fill="#22c55e" stroke="#16a34a" stroke-width="1.5"/>
+  <!-- 省略号 -->
+  <text x="55" y="125" text-anchor="middle" font-size="12" fill="#64748b">⋮</text>
+  <text x="140" y="119" text-anchor="middle" font-size="12" fill="#64748b">⋮</text>
+  <text x="220" y="119" text-anchor="middle" font-size="12" fill="#64748b">⋮</text>
+  <text x="305" y="100" text-anchor="middle" font-size="12" fill="#64748b">⋮</text>
+  <!-- 底部标签 -->
+  <text x="55" y="175" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">输入层 784</text>
+  <text x="140" y="175" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">隐藏层 16</text>
+  <text x="220" y="175" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">隐藏层 16</text>
+  <text x="305" y="175" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">输出层 10</text>
+</svg>

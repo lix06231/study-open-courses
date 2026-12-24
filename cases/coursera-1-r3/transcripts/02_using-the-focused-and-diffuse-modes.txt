@@ -1,0 +1,58 @@
+---
+platform: coursera
+course: Learning How to Learn
+video: Using the Focused and Diffuse Modes, or a Little Dali Will Do You
+url: https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes
+duration: 3:55
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:00] So let's take a look at some famous people from history who used their different thinking
+[0:10] modes to help them with their problem solving.
+[0:13] If you look at that guy right there, he was Salvador Dali, a very well-known surrealist
+[0:20] painter of the 20th century.
+[0:22] He was the very definition of a wild and crazy guy.
+[0:27] You can see him here with his pet ocelot, Babu.
+[0:31] Dali used to have an interesting technique to help him come up with his fantastically
+[0:36] creative surrealist paintings.
+[0:38] He'd relax in a chair and let his mind go free, often still vaguely thinking about what
+[0:46] he had previously been focusing on.
+[0:48] He'd have a key in his hand, dangling it just above the floor, and as he would slip
+[0:55] into his dreams, falling asleep, the key would fall from his hand and the clatter would
+[1:00] wake him up just in time so he could gather up those diffuse mode connections and ideas
+[1:07] in his mind and off he'd go, back into the focus mode, bringing with him the new connections
+[1:14] he'd made while in the diffuse mode.
+[1:17] Now you might think, well, you know, that's okay for an artist, but what does it have
+[1:23] to do with more scientific or mathematical kinds of thinking?
+[1:27] Well, if you look down here, this guy was Thomas Edison, one of the most brilliant inventors
+[1:35] ever.
+[1:36] According to legend, what Edison used to do was he'd sit and relax in his chair, holding
+[1:43] ball bearings in his hand.
+[1:45] He'd relax away, letting his mind run free, although it would often noodle back in a much
+[1:52] more relaxed way to what he'd been focusing on previously.
+[1:57] When Edison would fall asleep, the ball bearings would drop and clatter to the ground, just
+[2:03] as with Thalle, and it would wake Edison up and off he'd go, with his ideas from the
+[2:10] diffuse mode, ready to take them into the focus mode and build on them.
+[2:15] So the bottom line is, when you're learning something new, especially something that's
+[2:20] a little more difficult, your mind needs to be able to go back and forth between the
+[2:27] two different learning modes.
+[2:30] That's what helps you learn effectively.
+[2:33] You might think of it as a bit analogous to building your strength by lifting weights.
+[2:39] You would never plan to compete in a weightlifting competition by waiting until the very day
+[2:44] before a meet and then spending that entire day working out like a fiend.
+[2:50] I mean, it just doesn't happen that way.
+[2:53] To gain muscular structure, you need to do a little work every day, gradually allowing
+[3:01] your muscles to grow.
+[3:03] Similarly, to build neural structure, you need to do a little work every day, gradually
+[3:11] allowing yourself to grow a neural scaffold to hang your thinking on, a little bit every
+[3:19] day.
+[3:20] And that's the trick.
+[3:22] In summary then, we also learned that analogies provide powerful techniques for learning.
+[3:28] We learned about how the brain's two different thinking modes, focused and diffuse, each
+[3:34] helps us learn, but in very different ways.
+[3:38] And finally, we learned that learning something difficult can take time.
+[3:43] The brain needs to alternate its ways of learning as it grapples with and assimilates
+[3:49] the new material.
+[3:52] Thanks for learning about learning.
+[3:54] I'm Barbara Oakley.

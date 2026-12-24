@@ -1,0 +1,62 @@
+{
+  "videos": {
+    "01_but-what-is-a-neural-network-deep-learning-chapter": {
+      "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "label": "Ch1 · What is a neural network?"
+    },
+    "02_gradient-descent-how-neural-networks-learn-deep-le": {
+      "url": "https://www.youtube.com/watch?v=IHZwWFHWa-w",
+      "label": "Ch2 · Gradient descent"
+    },
+    "03_backpropagation-intuitively-deep-learning-chapter-": {
+      "url": "https://www.youtube.com/watch?v=Ilg3gGewQ5U",
+      "label": "Ch3 · Backprop, intuitively"
+    },
+    "04_backpropagation-calculus-deep-learning-chapter-4": {
+      "url": "https://www.youtube.com/watch?v=tIeHLnjs5U8",
+      "label": "Ch4 · Backprop calculus"
+    }
+  },
+  "map": [
+    ["课程从一个手写的“3”开始：画面分辨率只有", "01_but-what-is-a-neural-network-deep-learning-chapter", "0:04"],
+    ["前两集用最基础、不加花哨变体的“香草版”", "01_but-what-is-a-neural-network-deep-learning-chapter", "1:35"],
+    ["在视频的语境里，暂时把神经元想成“一个装着", "01_but-what-is-a-neural-network-deep-learning-chapter", "2:52"],
+    ["在理想设想中，我们希望这几层是在做“分层抽", "01_but-what-is-a-neural-network-deep-learning-chapter", "5:32"],
+    ["上一层的激活值怎样决定下一层的激活值？课程", "01_but-what-is-a-neural-network-deep-learning-chapter", "9:08"],
+    ["仅输入层（784）到第一隐藏层（16）就有", "01_but-what-is-a-neural-network-deep-learning-chapter", "11:51"],
+    ["为了写起来紧凑、跑起来更快，可以把一层的激", "01_but-what-is-a-neural-network-deep-learning-chapter", "13:37"],
+    ["归根结底，整张神经网络就是一个巨大的数学函", "01_but-what-is-a-neural-network-deep-learning-chapter", "15:17"],
+    ["视频结尾，讲者提到早期网络常用 sigmo", "01_but-what-is-a-neural-network-deep-learning-chapter", "17:03"],
+
+    ["要让网络学会认数字，需要大量带标准答案的训", "02_gradient-descent-how-neural-networks-learn-deep-le", "2:17"],
+    ["一开始，我们把约 13,000 个权重和偏", "02_gradient-descent-how-neural-networks-learn-deep-le", "3:19"],
+    ["网络越自信地答对，这个平方和就越小；胡乱猜", "02_gradient-descent-how-neural-networks-learn-deep-le", "4:05"],
+    ["直接用微积分公式解出 13,000 个变量", "02_gradient-descent-how-neural-networks-learn-deep-le", "5:20"],
+    ["把输入扩展到两个甚至 13,000 个变量", "02_gradient-descent-how-neural-networks-learn-deep-le", "6:55"],
+    ["这里也能看出为什么人工神经元要用连续变化的", "02_gradient-descent-how-neural-networks-learn-deep-le", "9:59"],
+    ["人类无法想象 13,000 维空间里的箭头", "02_gradient-descent-how-neural-networks-learn-deep-le", "10:45"],
+    ["举个两变量的例子：如果某点梯度算出来是 (", "02_gradient-descent-how-neural-networks-learn-deep-le", "11:37"],
+    ["用梯度下降反复训练后，这个只有两个 16 ", "02_gradient-descent-how-neural-networks-learn-deep-le", "13:02"],
+    ["但当我们把第一层连向第二层的权重画出来时，", "02_gradient-descent-how-neural-networks-learn-deep-le", "14:02"],
+    ["更明显的是：如果你往网络里喂一张纯随机噪点", "02_gradient-descent-how-neural-networks-learn-deep-le", "15:09"],
+    ["结尾 Lisha Li 提到了三篇论文的发现", "02_gradient-descent-how-neural-networks-learn-deep-le", "17:38"],
+
+    ["反向传播就是用来高效计算第 2 天那个 1", "03_backpropagation-intuitively-deep-learning-chapter-", "1:43"],
+    ["为了不被满屏下标绕晕，这一集先完全抛开公式", "03_backpropagation-intuitively-deep-learning-chapter-", "3:07"],
+    ["只盯着那个我们希望变亮的“2”号输出神经元", "03_backpropagation-intuitively-deep-learning-chapter-", "4:42"],
+    ["关键限制在于：我们同样不能直接修改上一层的", "03_backpropagation-intuitively-deep-learning-chapter-", "7:12"],
+    ["把所有 10 个输出神经元对倒数第二层的愿望", "03_backpropagation-intuitively-deep-learning-chapter-", "7:42"],
+    ["如果只听那一张“2”的话，网络最后只会把所", "03_backpropagation-intuitively-deep-learning-chapter-", "8:28"],
+    ["但每一小步都要遍历几万张图太慢了。实际工程", "03_backpropagation-intuitively-deep-learning-chapter-", "9:33"],
+    ["课程最后再次强调：这套算法能跑通的前提是", "03_backpropagation-intuitively-deep-learning-chapter-", "11:57"],
+
+    ["为了看清链式法则在神经网络里的写法，课程先", "04_backpropagation-calculus-deep-learning-chapter-4", "0:39"],
+    ["记号约定如下：用上标 (L) 表示第 L 层", "04_backpropagation-calculus-deep-learning-chapter-4", "1:05"],
+    ["我们想知道代价 C_0 对权重 w^(L) ", "04_backpropagation-calculus-deep-learning-chapter-4", "2:41"],
+    ["∂C_0 / ∂a^(L) = 2(a^", "04_backpropagation-calculus-deep-learning-chapter-4", "4:07"],
+    ["别忘了，以上只是一个训练样本 C_0 的导数", "04_backpropagation-calculus-deep-learning-chapter-4", "5:09"],
+    ["算出这一串就已经完成了大半工作。求代价对偏", "04_backpropagation-calculus-deep-learning-chapter-4", "5:40"],
+    ["从单神经元推广到真实的多神经元网络，公式骨", "04_backpropagation-calculus-deep-learning-chapter-4", "6:43"],
+    ["多神经元下唯一真正的变化出现在“对前一层某", "04_backpropagation-calculus-deep-learning-chapter-4", "8:28"]
+  ]
+}

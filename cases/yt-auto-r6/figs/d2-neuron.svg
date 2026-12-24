@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" font-family="sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <rect width="360" height="330" fill="#fff"/>
+  <rect x="110" y="10" width="140" height="40" rx="8" fill="#eef3fb" stroke="#1a5fb4"/>
+  <text x="180" y="36" font-size="15" text-anchor="middle">输入：年龄 x</text>
+  <line x1="180" y1="50" x2="180" y2="72" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="40" y="76" width="280" height="148" rx="70" fill="#fdf6e3" stroke="#b58900" stroke-width="1.5"/>
+  <text x="180" y="98" font-size="13" text-anchor="middle" fill="#8a6d00">一个神经元（＝逻辑回归）</text>
+  <rect x="80" y="108" width="200" height="40" rx="6" fill="#fff" stroke="#555"/>
+  <text x="180" y="133" font-size="15" text-anchor="middle">第 1 步：y = mx + b</text>
+  <line x1="180" y1="148" x2="180" y2="166" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="80" y="170" width="200" height="40" rx="6" fill="#fff" stroke="#555"/>
+  <text x="180" y="195" font-size="15" text-anchor="middle">第 2 步：sigmoid</text>
+  <line x1="180" y1="224" x2="180" y2="246" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="100" y="250" width="160" height="36" rx="8" fill="#eef3fb" stroke="#1a5fb4"/>
+  <text x="180" y="273" font-size="15" text-anchor="middle">输出：0 到 1 之间</text>
+  <text x="90" y="315" font-size="14" text-anchor="middle" fill="#2a7d2a">≥ 0.5：买</text>
+  <text x="270" y="315" font-size="14" text-anchor="middle" fill="#c33">&lt; 0.5：不买</text>
+  <line x1="160" y1="286" x2="110" y2="300" stroke="#555" stroke-width="1.2"/>
+  <line x1="200" y1="286" x2="250" y2="300" stroke="#555" stroke-width="1.2"/>
+</svg>

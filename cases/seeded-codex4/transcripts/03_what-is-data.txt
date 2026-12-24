@@ -1,0 +1,211 @@
+---
+platform: deeplearning-ai
+course: AI for Everyone
+video: What is data?
+url: https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F
+duration: 11:13
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:03] You may have heard that data is really important for building AI systems.
+[0:07] But what is data really? Let's take a look.
+[0:11] Let's look at an example of a table of data, which we
+[0:15] also call a data set.
+[0:16] If you're trying to figure out how to price houses that you're
+[0:20] trying to buy or sell,
+[0:21] you might collect a data set like this, and this can be
+[0:26] just a spreadsheet, like an Excel spreadsheet of data.
+[0:29] where one column is the size of the house, say in square
+[0:33] feet or square meters, and the second column is the price of the house.
+[0:37] And so if you're trying to build a AI system or a
+[0:40] machine learning system to help you set prices for houses or figure
+[0:44] out if a house is priced appropriately,
+[0:45] you might decide that the size of the house is A and
+[0:48] the price of the house is B
+[0:50] and have an AI system learn this input to output or A to B.
+[0:55] mapping.
+[0:57] Now, rather than just pricing a house based on the size, you
+[1:00] might say, well, let's also collect data on the number of bedrooms
+[1:04] of this house.
+[1:05] In that case, A can be both of these first two columns.
+[1:11] And B can be just the price of the house.
+[1:14] So, given a table of data, given the data set, is actually
+[1:18] up to you, up to your business use case to decide what
+[1:22] is A and what is B.
+[1:24] Data is often unique to your business.
+[1:27] And this is an example of a data set that a real
+[1:32] estate agency might have if they're trying to help price houses.
+[1:35] And it's up to you to decide what is A and what
+[1:39] is B and how to choose these definitions of A and B
+[1:42] to make it valuable for your business.
+[1:44] As another example, if you have a certain budget and you want
+[1:48] to decide what is the size of house you can afford,
+[1:52] then you might decide that the inputs A is how much does
+[1:57] someone spend and B is just the size of the house in square feet.
+[2:02] And that would be a totally different choice of A and B
+[2:06] that tells you, given a certain budget, what's the size of a
+[2:09] house you should be maybe looking at.
+[2:11] Here's another example of a data set.
+[2:14] Let's say that you want to build a AI system to recognize
+[2:18] cats in pictures.
+[2:19] I'm not sure why you might want to do that, but maybe
+[2:22] with a fun mobile app and you want to tag all the
+[2:25] pictures of cats.
+[2:26] So you might collect a data set where the input A is
+[2:31] a set of different images and the output B are labels that says
+[2:37] first picture is a cat, that's not a cat, that's a cat,
+[2:40] that's not a cat.
+[2:41] And have an AI, input a picture A and output B, is
+[2:45] it a cat or not, so you can tag all the cats.
+[2:48] pictures on your photo feed on your mobile app.
+[2:52] In machine learning tradition, there's actually a lot of cats in machine learning.
+[2:57] I think some of this started when I was leading the Google
+[3:02] Brain team and we published the results with a somewhat infamous Google cat,
+[3:06] where an AI system learned to detect cats from watching YouTube videos.
+[3:10] But since then, there's been a tradition of using cats as a
+[3:14] running example when talking about machine learning.
+[3:16] with apologies to all the dog lovers out there. I love dogs too.
+[3:20] So, data is important, but how do you get data? How do
+[3:25] you acquire data?
+[3:26] Well, one way to get data is manual labeling.
+[3:29] For example, you might collect a set of pictures like these over here.
+[3:34] And then you might either yourself or have someone else go through
+[3:38] these pictures and label each of them.
+[3:40] So the first one is a cat, second one is not a
+[3:42] cat, third one is a cat, fourth one is not cat.
+[3:44] or the cat. And by manually labeling each of these images, you
+[3:49] now have a data set for building a cat detector.
+[3:53] To do that, you actually need more than four pictures.
+[3:55] You might need hundreds or thousands of pictures, but manual labeling is
+[3:59] a tried and true way of getting a data set where you
+[4:03] have both A and B.
+[4:05] Another way to get the data set is from observing user behaviors
+[4:09] or other types of behaviors.
+[4:11] So, for example, let's say you run a website that sells things online.
+[4:14] So an e-commerce or an electronic commerce website where you offer things
+[4:18] to users at different prices and you can just observe if they
+[4:22] buy your product or not.
+[4:24] So, just through the act of either buying or not buying your
+[4:27] product, you may be able to collect a data set like this.
+[4:29] We can store the user ID, the time the user visited your
+[4:33] website, the price you offer the product to the users, as well
+[4:36] as whether or not they purchased it.
+[4:39] And so, just by using
+[4:41] your website, users can generate this data from you.
+[4:44] This was an example of observing user behaviors.
+[4:49] We can also observe behaviors of other things such as machines.
+[4:53] If you run a large machine in a factory and you want
+[4:57] to predict if a machine is about to fail or have a fault,
+[5:01] then just by observing the behavior of a machine, you can then
+[5:05] record a data set like this.
+[5:07] This is a machine ID, there's a temperature of the machine, there's
+[5:10] a pressure within the machine, and then did the machine fail or not.
+[5:14] And if your application is preventive maintenance, say you want to figure
+[5:17] out if a machine is about to fail,
+[5:19] then you could, for example, choose this as the input A,
+[5:25] and choose that as the output B to try to figure out
+[5:28] if a machine is about to fail,
+[5:30] in which case you might do maintenance, preventative maintenance on the machine.
+[5:34] The third and very common way of acquiring data is to
+[5:37] download it from a website or to get it from a partner.
+[5:41] Thanks to the open internet, there are just so many data sets
+[5:45] that you can download freely,
+[5:46] ranging from computer vision or image data sets, to self-driving car data
+[5:51] sets, to speech recognition data sets, to medical imaging data sets, to
+[5:54] many, many more.
+[5:55] And so if your application needs a type of data you just
+[5:59] download off the web, keeping in mind licensing and copyright, then that
+[6:03] could be a great way to get started on an application.
+[6:06] And finally, if you work with a partner, say you're working with
+[6:10] a factory, then they may already have collected a big data set
+[6:14] of machines and temperatures and pressure and do the machines fail or
+[6:17] not, that they could give to you.
+[6:20] Data is important, but it's also a little bit overhyped and sometimes misused.
+[6:24] Let me describe to you two of the most common misuses or
+[6:28] the bad ways of thinking about data.
+[6:30] When I speak with CEOs of large companies, a few of them have actually
+[6:34] said to me, Hey, Andrew, give me three years to build up
+[6:37] my IT team where collecting so much data.
+[6:40] And then after three years, I'll have this perfect data set, and
+[6:43] then we'll do AI then.
+[6:45] It turns out that's a really bad strategy.
+[6:47] Instead, what I recommend to every company is once you started collecting some data,
+[6:52] go ahead and start showing it or feeding it to an AI
+[6:57] team, because often the AI team can give feedback to your IT
+[7:01] team on what types of data to collect
+[7:04] and what types of IT infrastructure to keep on building. For example,
+[7:08] maybe an AI team can look at your factory data and say,
+[7:11] hey, you know what?
+[7:12] If you can collect data from this big manufacturing machine not just
+[7:16] once every 10 minutes, but instead once every one minute,
+[7:20] then we could do a much better job building a preventative maintenance
+[7:24] systems for you.
+[7:25] So there's often this interplay or this back and forth between IT
+[7:28] and AI teams and
+[7:30] my advice is usually, try to get feedback from AI earlier because
+[7:34] it can help you guide the development of your IT infrastructure.
+[7:38] Second, misuse of data.
+[7:41] Unfortunately, I've seen some CEOs read about the importance of data in
+[7:45] the news and then say, hey, I have so much data, surely
+[7:49] an AI team can make it valuable.
+[7:51] And unfortunately, this doesn't always work out.
+[7:54] More data is usually better than less data, but I wouldn't take
+[7:58] it for granted just because you have many terabytes or gigabytes of
+[8:02] data that an AI team can magically make that valuable.
+[8:05] So, my advice is, don't throw data in an AI team and
+[8:09] assume it will be valuable.
+[8:10] In fact, in one extreme case, I saw one company go and
+[8:15] acquire a whole string of other companies in medicine on the thesis
+[8:19] or the hypothesis that their data would be very valuable.
+[8:22] And now, a couple of years later, as far as I know,
+[8:25] the engineers have not yet figured
+[8:26] about how to take all this data and actually create value out of it.
+[8:31] So, sometimes it works and sometimes it doesn't, but I would not
+[8:34] overinvest in just acquiring data for the sake of data,
+[8:37] until and unless you're also getting an AI team to take a
+[8:41] look at it because they can help guide you to think through
+[8:44] what is the data that is actually the most valuable.
+[8:47] Finally, data is messy.
+[8:49] You may have heard the phrase garbage in, garbage out. And if
+[8:53] you have bad data, then the AI will learn inaccurate things.
+[8:57] Here are some examples of data problems.
+[9:00] Let's say you have this data set of size of houses, number
+[9:04] of bedrooms and the price.
+[9:05] You can have incorrect labels or just incorrect data.
+[9:09] For example, this house is probably not going to sell for 0.001,000,
+[9:15] just for $1.
+[9:17] Or data can also have missing values such as we have here,
+[9:22] a whole bunch of unknown.
+[9:23] values. And so your AI team will need to figure out how
+[9:26] to clean up the data or how to deal with these incorrect
+[9:29] labels and or missing values.
+[9:31] And there are also multiple types of data.
+[9:35] For example, sometimes you hear about images, audio, and text.
+[9:39] These are types of data that humans find it very easy to interpret.
+[9:44] There's a term for this. This is called unstructured data.
+[9:48] And there's a certain types of AI techniques that could work with
+[9:52] images to recognize cats, or audio to recognize speech, or text to
+[9:56] understand if an email is spam.
+[9:59] And then there are also data sets like the one on the right.
+[10:02] This is an example of structured data and that basically means data
+[10:06] that lives in a giant spreadsheet.
+[10:08] And the techniques for dealing with unstructured data are a little bit
+[10:12] different than the techniques for dealing with structured data.
+[10:15] Generative AI today is used primarily to generate unstructured data.
+[10:19] such as text, images, and audio, rather than structured data.
+[10:24] In contrast, supervised learning can work very well for both of these
+[10:28] types of data, unstructured data and structured data.
+[10:32] In this video, you learned what is data, and you also saw
+[10:36] how not to misuse data. For example, by overinvesting in an IT
+[10:39] infrastructure in the hope that it will be useful for AI in
+[10:43] the future, uh but we've actually checking that it really will be
+[10:47] useful for the AI applications you want to build.
+[10:49] And finally, you saw data is messy, but a good AI team
+[10:53] will be able to help you deal with all of these problems.
+[10:56] Now, AI has a complicated terminology where people throw around terms like
+[11:02] AI, machine learning, data science.
+[11:04] What I want to do in the next video is share with
+[11:08] you what these terms actually mean so that you be able to
+[11:11] confidently and accurately talk about these concepts with others.
+[11:13] Let's go on to the next video.

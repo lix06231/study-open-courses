@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" font-family="Noto Sans CJK SC,PingFang SC,Microsoft YaHei,sans-serif">
+<rect width="360" height="200" fill="#fff"/>
+<text x="180" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#18201d">一个番茄钟（长度不按比例）</text>
+<rect x="10" y="40" width="170" height="56" rx="8" fill="#146c5a"/>
+<text x="95.0" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">专注</text>
+<text x="95.0" y="85" text-anchor="middle" font-size="13" fill="#fff">25 分钟</text>
+<text x="95.0" y="116" text-anchor="middle" font-size="12" fill="#18201d">关掉所有干扰</text>
+<rect x="184" y="40" width="82" height="56" rx="8" fill="#9b5d27"/>
+<text x="225.0" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">提取</text>
+<text x="225.0" y="85" text-anchor="middle" font-size="13" fill="#fff">2–5 分钟</text>
+<text x="225.0" y="116" text-anchor="middle" font-size="12" fill="#18201d">凭自己回想要点</text>
+<rect x="270" y="40" width="80" height="56" rx="8" fill="#64706b"/>
+<text x="310.0" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">清醒休息</text>
+<text x="310.0" y="85" text-anchor="middle" font-size="13" fill="#fff">2 或 3 分钟</text>
+<text x="310.0" y="116" text-anchor="middle" font-size="12" fill="#18201d">别拿手机</text>
+<path d="M184 134 H350" stroke="#18201d" stroke-width="1.5" fill="none"/>
+<path d="M184 128 V140 M350 128 V140" stroke="#18201d" stroke-width="1.5"/>
+<text x="267" y="158" text-anchor="middle" font-size="12" fill="#18201d">内置的两部分恢复阶段</text>
+<text x="267" y="176" text-anchor="middle" font-size="12" fill="#64706b">各用发散模式系统的一部分</text>
+</svg>

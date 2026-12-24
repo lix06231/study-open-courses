@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3Blue1Brown · 神经网络第 1–4 章 · 每日学习版</title>
+<style>
+:root{
+  --ink:#18201d; --muted:#64706b; --paper:#fbfaf6; --panel:#f0eee6; --line:#d9ddd6;
+  --accent:#146c5a; --accent-soft:#dff1ea; --warm:#9b5d27; --warm-soft:#f8eadc;
+  --bad:#a63d32; --bad-soft:#f7e3df;
+  --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  --sans:Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans)}
+button{font:inherit;color:inherit}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.1rem 5rem}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(251,250,246,.96);border-bottom:1px solid var(--line)}
+.top-in{max-width:40rem;margin:0 auto;padding:.6rem 1.1rem .55rem}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.brand{font-size:.8rem;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--ink);font-weight:700}
+.bar{height:4px;background:var(--panel);border-radius:2px;margin:.45rem 0 .5rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.1rem}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .8rem;font-size:.85rem;cursor:pointer;position:relative}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.done::after{content:"✓";margin-left:.3rem;color:var(--accent);font-weight:700}
+.tab[aria-selected="true"].done::after{color:#9fe0c9}
+.tab .cnt{display:inline-block;min-width:1.2rem;padding:0 .3rem;margin-left:.3rem;border-radius:999px;background:var(--bad);color:#fff;font-size:.72rem;line-height:1.2rem;text-align:center}
+.tab .cnt:empty{display:none}
+
+/* cover */
+.cover{padding:2.2rem 0 1.4rem;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;font-size:.74rem;margin:0}
+h1{font-family:var(--serif);font-size:1.9rem;line-height:1.3;margin:.5rem 0 .4rem;font-weight:700}
+.sub{color:var(--muted);margin:0 0 1rem;font-size:1rem}
+.how{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;font-size:.93rem}
+.how ol{margin:.3rem 0 0;padding-left:1.2rem}
+.how li{margin:.15rem 0}
+.today{display:block;width:100%;margin-top:1rem;padding:.8rem;border:0;border-radius:.6rem;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+
+/* day */
+.day{padding-top:1.6rem}
+.kicker{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.06em;margin:0}
+h2{font-family:var(--serif);font-size:1.5rem;line-height:1.35;margin:.35rem 0 .7rem}
+.goals{list-style:none;margin:0 0 1.2rem;padding:.75rem 1rem;background:var(--accent-soft);border-radius:.6rem;font-size:.93rem}
+.goals li::before{content:"学完你能 ";color:var(--accent);font-weight:700;font-size:.8rem}
+.goals li+li{margin-top:.2rem}
+.step{margin:1.6rem 0}
+.step-h{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem;margin-bottom:.6rem}
+.step-h .n{display:inline-grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.85rem}
+.step-h .t{margin-left:auto;font-weight:500;color:var(--muted);font-size:.8rem}
+h3{font-family:var(--serif);font-size:1.15rem;margin:1.5rem 0 .4rem;line-height:1.45}
+p{margin:.55rem 0}
+.lesson ul{padding-left:1.2rem;margin:.4rem 0}
+.lesson li{margin:.2rem 0}
+.extra{margin:1rem 0;padding:.75rem 1rem;background:var(--warm-soft);border-radius:.5rem;border:1px solid var(--warm);font-size:.95rem}
+.extra .lab{display:block;font-size:.74rem;font-weight:700;color:var(--warm);letter-spacing:.04em;margin-bottom:.15rem}
+.key{font-weight:700;background:linear-gradient(transparent 62%,#cfeee2 62%)}
+figure{margin:1.1rem -.3rem;padding:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem;background:#fff}
+figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.35rem}
+
+/* recall cards */
+.recall{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.6rem 0}
+.recall .q{font-weight:600;margin:0}
+.recall .tag{font-size:.72rem;color:var(--bad);font-weight:700;display:block;margin-bottom:.15rem}
+.reveal,.rate button,.opt,.copy,.finish,.ghost{cursor:pointer}
+.reveal{margin-top:.5rem;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:.4rem;padding:.3rem .75rem;font-size:.88rem}
+.recall .a{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line);font-size:.95rem}
+.rate{display:flex;gap:.5rem;margin-top:.5rem}
+.rate button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:.4rem;padding:.35rem;font-size:.88rem}
+.rate button.on-ok{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.rate button.on-no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+
+/* quiz */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.85rem 1rem;margin:.7rem 0}
+.quiz .q{font-weight:600;margin:0 0 .5rem}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:.45rem;padding:.55rem .75rem;margin:.35rem 0;font-size:.95rem;line-height:1.5}
+.opt.right{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.explain{margin-top:.5rem;font-size:.93rem;padding:.55rem .75rem;border-radius:.45rem;background:var(--panel)}
+.explain b{display:block}
+
+/* practice */
+textarea{width:100%;min-height:7rem;border:1px solid var(--line);border-radius:.5rem;padding:.7rem;font:inherit;font-size:.95rem;background:#fff;resize:vertical}
+.saved{font-size:.75rem;color:var(--muted);min-height:1.1rem}
+details{border:1px solid var(--line);border-radius:.6rem;background:#fff;margin:.7rem 0}
+details>summary{cursor:pointer;padding:.65rem 1rem;font-weight:700;font-size:.95rem;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"＋";display:inline-block;width:1.2rem;color:var(--accent)}
+details[open]>summary::before{content:"－"}
+details .in{padding:0 1rem .8rem;font-size:.95rem}
+details.deep{background:var(--panel);border-style:dashed}
+details.deep>summary .skip{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:.3rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.internal td:first-child{white-space:nowrap}
+
+/* stuck + finish */
+.stuck{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0;padding:.8rem 1rem;border-radius:.6rem;background:#fff;border:1px solid var(--line);font-size:.92rem}
+.stuck span{flex:1 1 12rem;color:var(--muted)}
+.copy{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:.45rem;padding:.4rem .8rem;font-weight:700;font-size:.88rem}
+.finish{display:block;width:100%;padding:.9rem;border:0;border-radius:.6rem;background:var(--ink);color:#fff;font-weight:800;font-size:1.02rem;margin-top:1.2rem}
+.finish.is-done{background:var(--accent)}
+.next-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.6rem}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:.45rem;padding:.35rem .8rem;font-size:.85rem}
+
+/* mistakes */
+.mist-empty{color:var(--muted);text-align:center;padding:2rem 0}
+.mist{background:#fff;border:1px solid var(--bad);border-radius:.5rem;padding:.7rem 1rem;margin:.6rem 0}
+.mist .from{font-size:.74rem;color:var(--muted)}
+.mist .q{font-weight:600;margin:.15rem 0}
+.mist .a{font-size:.93rem;margin:.25rem 0 .5rem}
+
+.score{font-family:var(--serif);font-size:1.3rem;text-align:center;margin:1rem 0;padding:1rem;background:var(--accent-soft);border-radius:.6rem}
+.internal{margin-top:3rem;border-color:var(--warm)}
+.internal>summary{color:var(--warm)}
+.toast{position:fixed;left:50%;bottom:1.5rem;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(150%);background:var(--ink);color:#fff;padding:.55rem 1rem;border-radius:.5rem;font-size:.9rem;transition:transform .25s;z-index:9}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+.term{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:1.5px dotted var(--accent);cursor:pointer;line-height:inherit}
+.term-note{display:block;list-style:none;font-size:.85rem;color:var(--ink);background:var(--accent-soft);border-radius:.35rem;margin:.3rem 0 .5rem;padding:.35rem .6rem}
+a.src{display:inline-block;background:none;border:0;padding:0 .1rem;margin-left:.35rem;font-size:.75rem;line-height:1.4;color:var(--muted);text-decoration:none;border-bottom:1px dotted #b9c2bd;vertical-align:.12em;overflow-wrap:anywhere;max-width:100%}
+.recap{margin:1.4rem 0 .4rem;padding:.85rem 1rem;border:1.5px solid var(--accent);border-radius:.6rem;background:#fff;font-size:.98rem}
+.recap b{display:block;color:var(--accent);font-size:.8rem;letter-spacing:.06em;margin-bottom:.2rem}
+.lesson ol{padding-left:1.3rem;margin:.4rem 0}
+.lesson ol li{margin:.35rem 0}
+.extra p{margin:0}
+caption{caption-side:bottom}
+.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.brand#prog-text{flex-shrink:0;font-variant-numeric:tabular-nums}
+.wrap{overflow-wrap:anywhere}
+.step-h .n,.step-h .t{flex-shrink:0}
+.tab{min-height:2.75rem}
+.tabs-hint{font-size:.75rem;color:var(--muted);margin:.15rem 0 0}
+.internal:has(.in:empty){display:none}
+@media (max-width:420px){table{table-layout:fixed}.internal td:first-child{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
+[hidden]{display:none!important}
+@media (min-width:720px){body{font-size:17.5px} h1{font-size:2.2rem}}
+@media print{.top,.stuck,.finish,.today,.copy,.reveal,.rate,.internal{display:none!important} [hidden]{display:block!important} .day{break-before:page}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <div class="top-row">
+    <div class="brand"><b>3Blue1Brown · 神经网络第 1–4 章 · 每日学习版</b></div>
+    <div class="brand" id="prog-text" aria-live="polite"></div>
+  </div>
+  <div class="bar"><i id="prog-bar"></i></div>
+  <div class="tabs" role="tablist" aria-label="学习进度">
+    <button class="tab" role="tab" data-go="home" hidden>开始</button>
+    <button class="tab" role="tab" data-go="1">第 1 天</button>
+    <button class="tab" role="tab" data-go="2">第 2 天</button>
+    <button class="tab" role="tab" data-go="3">第 3 天</button>
+    <button class="tab" role="tab" data-go="4">第 4 天</button>
+    <button class="tab" role="tab" data-go="test" hidden>章末小测</button>
+    <button class="tab" role="tab" data-go="mist" hidden>错题本<span class="cnt" id="mist-cnt"></span></button>
+  </div>
+  <p class="tabs-hint" id="tabs-hint" hidden>横滑切换学习日</p>
+</div></div>
+
+<main class="wrap">
+<section class="pane" data-pane="home">
+  <div class="cover">
+    <p class="eyebrow">3Blue1Brown · Neural Networks · 中文学习版</p>
+    <h1>神经网络如何工作：从结构、梯度下降到反向传播</h1>
+    <p class="sub">4 天学完，每天 19–20 分钟。对应 3Blue1Brown《Neural Networks》系列第 1–4 章共 4 段视频，以手写数字识别为例，讲清神经网络的结构、学习方式与背后的微积分。</p>
+    <div class="how"><b>每天这样学</b><ol>
+      <li>热身 2 分钟：先猜一猜，或回忆前一天的一个要点。</li>
+      <li>今天学 8–9 分钟：按视频顺序读讲解，每段末尾的“出处”能打开原视频，并显示对应时间。</li>
+      <li>马上试 3 分钟：做 2 道选择题，选完立刻看解释。</li>
+      <li>用到你身上 5–6 分钟：做一个和自己工作或生活有关的小练习，写下来保存。</li>
+    </ol></div>
+    <button class="today" id="go-today">开始今天的学习</button>
+  </div>
+</section>
+
+<!-- ============ 第 1 天 ============ -->
+<section class="pane day" data-pane="1" hidden>
+  <p class="kicker">第 1 天 · 约 20 分钟</p>
+  <h2>神经网络是什么：神经元、权重、偏置与层级结构</h2>
+  <ul class="goals">
+    <li>说清神经元、激活值、权重和偏置各自表示什么</li>
+    <li>看懂 784 → 16 → 16 → 10 网络的层级分工设想</li>
+    <li>知道为什么整个神经网络本质上是一个函数</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：先猜一猜<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d1w1" data-day="1">
+      <p class="q">把一张 28×28 像素的手写数字黑白图片输进神经网络，输入层需要多少个神经元？每个神经元里存的又是什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>需要 784 个神经元（28×28）。每个神经元里存的是一个 0 到 1 之间的数字，代表对应像素的灰度值，这个数字叫作激活值。</div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>从认出数字 3 说起</h3>
+    <p>即使把数字 3 写得潦草、渲染在只有 28×28 像素的低分辨率网格里，人脑也能毫不费力地认出它是 3，哪怕不同图片里每个像素的具体数值差别很大。但如果让你写一个传统程序，输入 28×28 的像素网格，输出 0 到 10 之间的一个数来表示它是几，这件事就会从轻松变得极其困难。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="0:04" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="0:49" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a></p>
+    <p>这节课要搭建一个能学会识别手写数字的神经网络，而且先看最朴素、不加额外花哨变体的基础形式。虽然形式最简单，它依然能学会识别手写数字，同时也会让你看到它在哪些地方还达不到我们的一些期望。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="1:40" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="2:12" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a></p>
+
+    <h3>神经元就是装了一个数字的容器</h3>
+    <p>顾名思义，神经网络受大脑启发，但先把概念拆简单：此时你可以把<button class="term" data-def="neuron：在本章开篇被简化为“保存一个 0 到 1 之间数字的东西”，后文进一步说明更准确地看是一个接收上一层输出并算出 0 到 1 之间数字的函数。">神经元</button>想成一个装着数字的东西，具体来说是一个 0 到 1 之间的数。网络从对应输入图像 28×28 个像素的一组神经元开始，总共 784 个神经元，每个保存对应像素的灰度值（从 0 表示黑到 1 表示白）。神经元里的这个数叫作<button class="term" data-def="activation：神经元内部保存的数值，范围在 0 到 1 之间；数值越大，你可以想象成这个神经元越亮。">激活值</button>（activation），激活值高时就像神经元被点亮了。这 784 个神经元组成网络的第一层。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="2:37" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="2:52" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a></p>
+    <p>跳到最后一层，它有 10 个神经元，各自代表 0 到 9 中的一个数字。它们的激活值同样在 0 到 1 之间，表示系统认为输入图片有多大可能对应那个数字。中间还有两层叫作<button class="term" data-def="hidden layers：位于输入层和输出层之间的中间层；本例选了两层、每层 16 个神经元，讲者坦言这是为了配合后续讲解和屏幕排版而做的任意选择。">隐藏层</button>（hidden layers）。在这套网络里，讲者选了两层、每层 16 个神经元，并坦言这有点随意：选两层是为了马上引出分层结构，选 16 个只是为了屏幕放得下，实践中具体结构还有很大实验空间。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="3:46" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="4:03" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a></p>
+    <p>网络工作的方式是：前一层的激活值决定下一层的激活值。如果你把一张图片输进去，按像素亮度点亮输入层的 784 个神经元，这种激活模式会依次引发下一层、再下一层的特定模式，最后在输出层呈现一种激活模式，其中最亮的那个神经元就是网络对这张图所代表数字的选择。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="4:33" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="4:58" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a></p>
+    <figure>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjIwIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMjAiIGZpbGw9IiNmZmZmZmYiLz4KICA8ZyBzdHJva2U9IiNiNmMyYmMiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC43Ij4KICAgIDxsaW5lIHgxPSI2NSIgeTE9IjUwIiB4Mj0iMTQ1IiB5Mj0iNjUiLz48bGluZSB4MT0iNjUiIHkxPSI1MCIgeDI9IjE0NSIgeTI9IjEwNSIvPjxsaW5lIHgxPSI2NSIgeTE9IjUwIiB4Mj0iMTQ1IiB5Mj0iMTQ1Ii8+CiAgICA8bGluZSB4MT0iNjUiIHkxPSI5MCIgeDI9IjE0NSIgeTI9IjY1Ii8+PGxpbmUgeDE9IjY1IiB5MT0iOTAiIHgyPSIxNDUiIHkyPSIxMDUiLz48bGluZSB4MT0iNjUiIHkxPSI5MCIgeDI9IjE0NSIgeTI9IjE0NSIvPgogICAgPGxpbmUgeDE9IjY1IiB5MT0iMTMwIiB4Mj0iMTQ1IiB5Mj0iNjUiLz48bGluZSB4MT0iNjUiIHkxPSIxMzAiIHgyPSIxNDUiIHkyPSIxMDUiLz48bGluZSB4MT0iNjUiIHkxPSIxMzAiIHgyPSIxNDUiIHkyPSIxNDUiLz4KICAgIDxsaW5lIHgxPSI2NSIgeTE9IjE2NSIgeDI9IjE0NSIgeTI9IjEwNSIvPjxsaW5lIHgxPSI2NSIgeTE9IjE2NSIgeDI9IjE0NSIgeTI9IjE0NSIvPgogICAgPGxpbmUgeDE9IjE0NSIgeTE9IjY1IiB4Mj0iMjIwIiB5Mj0iNjUiLz48bGluZSB4MT0iMTQ1IiB5MT0iNjUiIHgyPSIyMjAiIHkyPSIxMDUiLz48bGluZSB4MT0iMTQ1IiB5MT0iNjUiIHgyPSIyMjAiIHkyPSIxNDUiLz4KICAgIDxsaW5lIHgxPSIxNDUiIHkxPSIxMDUiIHgyPSIyMjAiIHkyPSI2NSIvPjxsaW5lIHgxPSIxNDUiIHkxPSIxMDUiIHgyPSIyMjAiIHkyPSIxMDUiLz48bGluZSB4MT0iMTQ1IiB5MT0iMTA1IiB4Mj0iMjIwIiB5Mj0iMTQ1Ii8+CiAgICA8bGluZSB4MT0iMTQ1IiB5MT0iMTQ1IiB4Mj0iMjIwIiB5Mj0iNjUiLz48bGluZSB4MT0iMTQ1IiB5MT0iMTQ1IiB4Mj0iMjIwIiB5Mj0iMTA1Ii8+PGxpbmUgeDE9IjE0NSIgeTE9IjE0NSIgeDI9IjIyMCIgeTI9IjE0NSIvPgogICAgPGxpbmUgeDE9IjIyMCIgeTE9IjY1IiB4Mj0iMjk1IiB5Mj0iNjAiLz48bGluZSB4MT0iMjIwIiB5MT0iNjUiIHgyPSIyOTUiIHkyPSIxMDUiLz48bGluZSB4MT0iMjIwIiB5MT0iNjUiIHgyPSIyOTUiIHkyPSIxNTAiLz4KICAgIDxsaW5lIHgxPSIyMjAiIHkxPSIxMDUiIHgyPSIyOTUiIHkyPSI2MCIvPjxsaW5lIHgxPSIyMjAiIHkxPSIxMDUiIHgyPSIyOTUiIHkyPSIxMDUiLz48bGluZSB4MT0iMjIwIiB5MT0iMTA1IiB4Mj0iMjk1IiB5Mj0iMTUwIi8+CiAgICA8bGluZSB4MT0iMjIwIiB5MT0iMTQ1IiB4Mj0iMjk1IiB5Mj0iNjAiLz48bGluZSB4MT0iMjIwIiB5MT0iMTQ1IiB4Mj0iMjk1IiB5Mj0iMTA1Ii8+PGxpbmUgeDE9IjIyMCIgeTE9IjE0NSIgeDI9IjI5NSIgeTI9IjE1MCIvPgogIDwvZz4KICA8ZyBmaWxsPSIjZTZlZmU5IiBzdHJva2U9IiMxNDZjNWEiIHN0cm9rZS13aWR0aD0iMiI+CiAgICA8Y2lyY2xlIGN4PSI2NSIgY3k9IjUwIiByPSIxMCIvPjxjaXJjbGUgY3g9IjY1IiBjeT0iOTAiIHI9IjEwIiBmaWxsPSIjMTQ2YzVhIi8+PGNpcmNsZSBjeD0iNjUiIGN5PSIxMzAiIHI9IjEwIi8+PGNpcmNsZSBjeD0iNjUiIGN5PSIxNjUiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIxNDUiIGN5PSI2NSIgcj0iMTAiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSIxMDUiIHI9IjEwIiBmaWxsPSIjN2ZhOTlhIi8+PGNpcmNsZSBjeD0iMTQ1IiBjeT0iMTQ1IiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMjIwIiBjeT0iNjUiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMjIwIiBjeT0iMTA1IiByPSIxMCIvPjxjaXJjbGUgY3g9IjIyMCIgY3k9IjE0NSIgcj0iMTAiIGZpbGw9IiM3ZmE5OWEiLz4KICAgIDxjaXJjbGUgY3g9IjI5NSIgY3k9IjYwIiByPSIxMCIvPjxjaXJjbGUgY3g9IjI5NSIgY3k9IjEwNSIgcj0iMTAiIGZpbGw9IiNmN2U2YTgiIHN0cm9rZT0iI2IwOGExZSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIyOTUiIGN5PSIxNTAiIHI9IjEwIi8+CiAgPC9nPgogIDxnIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxODIwMWQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPgogICAgPHRleHQgeD0iNjUiIHk9IjI1IiBmb250LXdlaWdodD0iNzAwIj7ovpPlhaXlsYI8L3RleHQ+CiAgICA8dGV4dCB4PSI2NSIgeT0iMTk1IiBmaWxsPSIjNGY1ZDU3Ij43ODQg5Liq56We57uP5YWDPC90ZXh0PgogICAgPHRleHQgeD0iMTQ1IiB5PSIyNSIgZm9udC13ZWlnaHQ9IjcwMCI+6ZqQ6JeP5bGCIDE8L3RleHQ+CiAgICA8dGV4dCB4PSIxNDUiIHk9IjE5NSIgZmlsbD0iIzRmNWQ1NyI+MTYg5LiqPC90ZXh0PgogICAgPHRleHQgeD0iMjIwIiB5PSIyNSIgZm9udC13ZWlnaHQ9IjcwMCI+6ZqQ6JeP5bGCIDI8L3RleHQ+CiAgICA8dGV4dCB4PSIyMjAiIHk9IjE5NSIgZmlsbD0iIzRmNWQ1NyI+MTYg5LiqPC90ZXh0PgogICAgPHRleHQgeD0iMjk1IiB5PSIyNSIgZm9udC13ZWlnaHQ9IjcwMCI+6L6T5Ye65bGCPC90ZXh0PgogICAgPHRleHQgeD0iMjk1IiB5PSIxOTUiIGZpbGw9IiM0ZjVkNTciPjEwIOS4qiAoMOKAkzkpPC90ZXh0PgogICAgPHRleHQgeD0iMzIyIiB5PSIxMDkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzliNWQyNyI+5pyA5LquPC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==" alt="四层神经网络结构示意图：输入层 784 个神经元，经过两个各 16 个神经元的隐藏层，连接到输出层 10 个代表数字 0 到 9 的神经元，其中最亮的神经元表示识别结果。">
+      <figcaption>依据视频 01 3:08–5:32 的讲述绘制。</figcaption>
+    </figure>
+
+    <h3>为什么要分层：从边缘到局部再到数字</h3>
+    <p>为什么会期望这样的分层结构表现得像有智能？讲者先给出一种“理想中的设想”：人认数字时会把部件拼起来，比如 9 上面有个圆环、右边有条竖线，8 上面有个圆环、下面也有个圆环，4 大致拆成三条线。在理想情况下，倒数第二层的每个神经元或许对应一种子部件，只要图片上方出现圆环（比如 9 或 8），特定神经元的激活值就接近 1。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="5:32" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="6:07" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a></p>
+    <p>而识别圆环或长线段又可以继续拆解成识别各个小边缘，所以或许第二层的每个神经元对应不同的小边缘。在这个设想里，当输入一张数字 9 的图片时，可能先点亮约 8 到 10 个特定小边缘对应的神经元，接着点亮上方圆环和长竖线对应的神经元，最后点亮代表 9 的神经元。讲者也提醒，最终训练好的网络到底是不是这样工作，要等看到训练方法后再回来检验。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="6:48" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="7:23" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a></p>
+
+    <h3>权重、偏置与 Sigmoid 压缩函数</h3>
+    <p>上一层怎样具体算出下一层的激活值？假设我们希望第二层的某个神经元检测图片某一小块区域有没有边缘。做法是给它与第一层每个神经元之间的连线分配一个<button class="term" data-def="weight：连接上一层神经元与当前神经元的数值，用来计算上一层激活值的加权和；正权重关注亮像素，负权重可抑制周围像素。">权重</button>（weight，也就是一个数），然后按这些权重计算第一层所有激活值的加权和。如果想让这个神经元只在特定区域很亮、而周围像素较暗时才明显响应，可以把关心的区域设为正权重、周围像素设为负权重，其余权重设为零。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="8:30" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="9:08" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a></p>
+    <p>算出的加权和可能是任意实数，但我们希望激活值落在 0 到 1 之间。常见做法是把加权和送进一个把实数轴压缩到 0 与 1 之间的函数，常用的是 <button class="term" data-def="sigmoid function（也称逻辑斯蒂曲线 logistic curve）：把任意实数压缩到 0 到 1 之间的函数，极负输入接近 0，极正输入接近 1，在 0 附近稳步上升。">Sigmoid 函数</button>（也叫逻辑斯蒂曲线）：很负的输入结果接近 0，很正的输入结果接近 1，在输入 0 附近稳步上升。如果你不希望加权和一超过 0 就被激活，而是希望超过比如 10 才开始明显激活，就在送进 Sigmoid 之前先加上一个像 -10 这样的数，这个额外的数叫作<button class="term" data-def="bias：加在加权和之后、送入 Sigmoid 等函数之前的额外数值，用来决定加权和需要有多大，神经元才开始明显激活。">偏置</button>（bias）。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="10:14" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="10:57" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a></p>
+    <p>权重告诉你这个神经元在关注什么像素模式，偏置告诉你加权和需要达到多高它才开始有意义地激活。第二层的 16 个神经元每个都连着第一层的全部 784 个神经元，光第一层到第二层就有 784×16 个权重加上 16 个偏置。把后面层之间的连线也算上，这个网络几乎正好有 13,000 个权重和偏置——也就是 13,000 个可以调节的“旋钮”。我们常说的“学习”，指的就是让计算机为这成千上万个参数找到一组合适的数值，从而真正解决手头的问题。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="11:23" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aircAruvnKk" data-label="But what is a neural network? | Deep learning chapter 1" data-t="12:18" data-v="01_but-what-is-a-neural-network-deep-learning-chapter">出处</a></p>
+
+    <details class="deep"><summary>想深入：矩阵向量记法与现代网络常用的 ReLU<span class="skip">可跳过 · 约 2 分钟</span></summary><div class="in">
+      <p><strong>紧凑记法</strong>（视频 01 13:26–16:03）：把一层的激活值排成列向量，把权重排成矩阵（每一行对应上一层连向下一层某个神经元的权重），偏置也排成向量，那么一层到下一层的计算就可以写成“权重矩阵乘以激活向量，加上偏置向量，再对每个分量套用 Sigmoid”。这样代码更简洁，也能利用矩阵乘法优化大幅提速。更准确地说，每个神经元其实是一个函数，整个网络本身也就是一个输入 784 个数、输出 10 个数、包含 13,000 个参数的复杂函数。</p>
+      <p><strong>与嘉宾 Lisha Li 聊 ReLU</strong>（视频 01 17:03–18:25）：主持人先提到早期网络受生物神经元“激活或不激活”的类比启发而使用 Sigmoid，深度学习理论博士 Lisha Li（当时在风投 Amplify Partners）回应说如今相对很少有现代网络还在用 Sigmoid 了，并谈到作为替代的 <button class="term" data-def="ReLU（Rectified Linear Unit，线性整流单元）：取 max(0, a) 的函数，低于 0 输出 0，高于 0 按恒等函数输出；访谈中说 ReLU 似乎让很深的网络更容易训练。">ReLU</button>（线性整流单元，即取 0 和 <i>a</i> 的最大值：低于 0 取 0、高于 0 原样输出）；她表示对于非常深的神经网络，Sigmoid 很难训练，而 ReLU 似乎更容易训练、效果也很好。</p>
+    </div></details>
+
+    <div class="recap"><b>一句话记住</b>本例的手写数字网络本质上是一个多层函数：输入层 784 个像素激活值通过约 13,000 个权重和偏置逐层加权压缩，最后用输出层 10 个神经元里最亮的那一个给出识别结果。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d1q1" data-day="1" data-answer="b">
+      <p class="q">在“神经元 = 权重加权和 + 偏置，再经过 Sigmoid”的公式里，偏置（bias）的作用是什么？</p>
+      <button class="opt" data-k="a">决定这个神经元关注图片的哪一块像素模式</button>
+      <button class="opt" data-k="b">决定加权和需要有多大，这个神经元才开始明显激活</button>
+      <button class="opt" data-k="c">把输入层的 784 个神经元压缩成 10 个输出</button>
+      <div class="explain" hidden><b>答案：b。</b>视频 01 11:23 明确总结：权重告诉你神经元在捕捉什么像素模式，偏置告诉你加权和需要达到多高，它才开始有意义地激活。</div>
+    </div>
+    <div class="quiz" data-id="d1q2" data-day="1" data-answer="c">
+      <p class="q">关于这个 784 → 16 → 16 → 10 网络里的“13,000”，下面哪项说法符合讲者的描述？</p>
+      <button class="opt" data-k="a">网络里一共有 13,000 个神经元</button>
+      <button class="opt" data-k="b">光第一层到第二层就有 13,000 个权重</button>
+      <button class="opt" data-k="c">整个网络几乎正好有 13,000 个权重和偏置（可调参数）</button>
+      <div class="explain" hidden><b>答案：c。</b>神经元总数只有 784+16+16+10 = 826 个；第一层到第二层有 784×16 个权重和 16 个偏置；整个网络合计几乎正好有 13,000 个权重和偏置。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>想一个你日常接触的判断场景（例如判断一封邮件是不是紧急工单、一张报销单照片是否合格）。试着把它拆成“输入层（有哪些信息条目）→ 中间层（可能需要先识别哪些小线索）→ 输出层（有哪几个结果选项）”。</p>
+    <textarea data-note="d1" placeholder="例：判断客服工单是否紧急。输入：关键词、客户等级、历史投诉次数；中间层：情绪急切程度、问题影响面；输出：高/中/低优先级。"></textarea>
+    <div class="saved" data-saved="d1"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我在学 3Blue1Brown《Neural Networks》第 1 章。今天学了输入层、隐藏层、输出层、激活值、权重和偏置。请帮我把我工作中的一个分类判断任务，拆成类似的“输入特征 → 中间线索 → 输出类别”三层结构。我的背景是：____">复制提问</button></div>
+  </div>
+
+  <button class="finish" data-day="1">完成第 1 天</button>
+  <p class="next-note" data-next="1" hidden>明天学：神经网络怎样通过“代价函数”和“梯度下降”自己调好这 13,000 个旋钮。</p>
+</section>
+
+<!-- ============ 第 2 天 ============ -->
+<section class="pane day" data-pane="2" hidden>
+  <p class="kicker">第 2 天 · 约 20 分钟</p>
+  <h2>梯度下降：神经网络如何通过“下山”来学习</h2>
+  <ul class="goals">
+    <li>说清代价函数如何衡量网络当前有多“糟糕”</li>
+    <li>理解为什么朝负梯度方向迈小步能让代价下降最快</li>
+    <li>知道实际训练出的隐藏层和最初设想有何不同</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆昨天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="2"></div>
+    <div class="recall" data-id="d2w1" data-day="2">
+      <p class="q">昨天讲的 784 → 16 → 16 → 10 网络里，当我们说神经网络在“学习”时，计算机具体是在找什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>是在为网络里大约 13,000 个权重和偏置找到一组合适的数值，使网络能正确识别手写数字。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>用代价函数告诉计算机“你做得有多糟”</h3>
+    <p>手写数字识别被称为神经网络的“Hello World”。之所以适合入门，是因为 MNIST 数据库已经收集了数万张带有人工标签的手写数字图片。训练时我们给网络看大量训练数据，让它调整那约 13,000 个权重和偏置；训练完再用它从未见过的新带标签图片测试准确率，检验它是否真正具备泛化能力。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="0:28" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="1:52" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="2:17" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a></p>
+    <p>一开始，我们把所有权重和偏置完全随机地初始化，网络的表现自然一塌糊涂——输入一张 3 的图片，输出层像一团乱麻。于是我们需要定义一个<button class="term" data-def="cost function：衡量网络输出有多糟糕的函数。单个样本的代价是各输出激活值与目标值之差的平方和，总代价是所有训练样本代价的平均值。">代价函数</button>（cost function）：把网络实际输出的 10 个数字与你希望它输出的目标值（目标数字为 1，其余为 0）逐一相减、求平方再加起来，这就是单个训练样本的代价。网络自信且答对时，这个平方和很小；胡乱输出时，它就很大。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="3:19" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="3:36" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a></p>
+    <p>把数万个训练样本的代价求平均，就得到整个网络的平均代价。请对比两层函数：网络本身输入 784 个像素值、输出 10 个数，以权重和偏置为参数；而代价函数叠在它上面，输入那约 13,000 个权重和偏置，只输出一个数字，用来衡量这组参数在全部训练数据上总体表现有多糟。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="4:18" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="4:49" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a></p>
+
+    <h3>沿着负梯度下山：梯度下降</h3>
+    <p>光告诉计算机它做得很差还不够，还得告诉它怎样修改权重和偏置才能变好。面对 13,000 个输入太难想象，先看只有一个输入数字的简单函数：我们想找使函数值最小的输入，但对于复杂的神经网络代价函数，没法直接用微积分公式把最小值解出来。更灵活的办法是像小球滚下山一样：从任意位置出发，看当前斜率是正就向左移、是负就向右移，每走一步重新看斜率并让步长与斜率成正比，就会逐渐逼近一个局部极小值（local minimum）。注意，从不同随机起点出发可能落进不同的山谷，并不保证找到全盘最小的值。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="5:16" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="5:51" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="6:24" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a></p>
+    <figure>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjIwIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMjAiIGZpbGw9IiNmZmZmZmYiLz4KICA8bGluZSB4MT0iNDAiIHkxPSIxODUiIHgyPSIzNDAiIHkyPSIxODUiIHN0cm9rZT0iIzE4MjAxZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjQwIiB5MT0iMTg1IiB4Mj0iNDAiIHkyPSIyNSIgc3Ryb2tlPSIjMTgyMDFkIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIzNDAiIHk9IjIwNSIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCIgZmlsbD0iIzE4MjAxZCI+5LiA5Liq5Y+v6LCD5Y+C5pWwIOKGkjwvdGV4dD4KICA8dGV4dCB4PSIyMCIgeT0iMTA1IiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTgyMDFkIiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgMjAgMTA1KSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5Luj5Lu35YC8IOKGkjwvdGV4dD4KICA8cGF0aCBkPSJNIDU1IDU1IEMgODUgNTUsIDk1IDE0NSwgMTMwIDE0NSBDIDE2NSAxNDUsIDE3NSA4NSwgMjA1IDg1IEMgMjM1IDg1LCAyNTAgMTY1LCAyODUgMTY1IEMgMzE1IDE2NSwgMzI1IDc1LCAzMzggNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0NmM1YSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iOTgiIGN5PSIxMDUiIHI9IjciIGZpbGw9IiNmN2U2YTgiIHN0cm9rZT0iI2IwOGExZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTSAxMDQgMTE0IEwgMTIwIDEzNSIgc3Ryb2tlPSIjOWI1ZDI3IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIxMjMsMTM5IDExNCwxMzUgMTIxLDEyOSIgZmlsbD0iIzliNWQyNyIvPgogIDx0ZXh0IHg9IjEzMCIgeT0iMTY1IiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNGY1ZDU3Ij7lsYDpg6jmnoHlsI/lgLwgMTwvdGV4dD4KICA8dGV4dCB4PSIyODUiIHk9IjE4MCIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE0NmM1YSIgZm9udC13ZWlnaHQ9IjcwMCI+5bGA6YOo5p6B5bCP5YC8IDI8L3RleHQ+CiAgPHRleHQgeD0iMTM1IiB5PSIxMDgiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM5YjVkMjciPuayv+i0n+air+W6puS4i+WxsTwvdGV4dD4KPC9zdmc+Cg==" alt="单变量代价函数曲线示意图：横轴是参数，纵轴是代价值，曲线上有两个山谷代表不同的局部极小值，小球沿着斜率向下滚入山谷。">
+      <figcaption>依据视频 02 5:51–6:55 的讲述绘制。只画走势，坐标没有数值。</figcaption>
+    </figure>
+    <p>推广到两个输入时，可以把代价函数看成平面上方的曲面。在多变量微积分里，函数的<button class="term" data-def="gradient：由代价函数对各个参数（权重和偏置）的偏导数组成的向量，指向函数值上升最快的方向；取负梯度即指向下降最快的方向，其长度代表陡峭程度。">梯度</button>（gradient）指向让函数值上升最快的方向，因此把梯度取负（负梯度），就得到让代价下降最快的“下山”方向；而梯度向量的长度则表示最陡的那条斜坡有多陡。把 13,000 个权重和偏置排成一个巨大的列向量，代价函数的负梯度同样是一个方向，告诉你怎样微调这一大堆数能让代价降得最快。这种反复按负梯度倍数微调参数、向局部极小值逼近的过程，就叫<button class="term" data-def="gradient descent：反复计算代价函数的负梯度并朝该方向迈出小步，从而逐步降低代价、向局部极小值逼近的优化过程。">梯度下降</button>（gradient descent）。顺便一提，为了让代价函数平滑、方便一步步下山，人工神经元才采用连续变化的激活值，而不是生物神经元那种非开即关的二元状态。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="6:55" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="8:33" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="9:59" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a></p>
+    <p>除了空间里的“下山方向”，还有一种非空间的直觉更好用：负梯度向量的每个分量同时告诉你两件事——正负号决定对应的权重或偏置该调大还是调小，而各个分量的相对大小则编码了谁的影响更大（哪个改动最划算）。例如一个两输入函数在某点算出的梯度是 (3, 1)，既代表最陡上坡方向，也意味着在这个点附近，改动第一个变量的重要性是第二个变量的 3 倍。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="10:33" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="11:37" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>上文将生物神经元类比为“非开即关的二元状态”，是讲者在本段为对比连续激活值与平滑代价函数而做的教学简化。</div>
+
+    <h3>实战表现与隐藏层的真相</h3>
+    <p>把前面那个主要为呈现效果而选的两层各 16 个神经元的网络，用随机初始化加梯度下降训练后，它在从未见过的新图片上大约能答对 96%；稍微调整隐藏层结构还能提升到 98%。考虑到我们从未手动告诉它该找什么规律，这个成绩相当惊人。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="13:02" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="13:36" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a></p>
+    <p>但第 1 天我们曾设想“第二层认小边缘、第三层拼圆环和线段”，实际训练出来的网络真是这样吗？至少在这个网络里，完全不是。把第一层连向第二层某个神经元的权重画成像素图，看起来几乎是随机的，只在中间有一点松散的图案——看起来网络在 13,000 维空间里找到了一个虽然能把大多数数字分对、却并不符合我们希望它学出的结构的局部极小值。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="14:02" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="14:24" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a></p>
+    <p>更有意思的是，讲者输入一张随机噪点图，一个真正“聪明”的系统或许会感到不确定，但这一次网络却像确信它是 5 一样，极其自信地给出了一个毫无道理的答案。讲者指出，这很大程度上是因为它的训练环境极其受限：在它眼里整个宇宙只有居中的静止数字，代价函数也从未鼓励它在面对未知时保持谦虚。说到底，这种基础全连接网络只是八九十年代的老技术，理解它是为了迈向更强大的现代架构。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="15:09" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" data-label="Gradient descent, how neural networks learn | Deep Learning Chapter 2" data-t="16:09" data-v="02_gradient-descent-how-neural-networks-learn-deep-le">出处</a></p>
+
+    <details class="deep"><summary>想深入：随机打乱标签还能“记住”吗？（Lisha Li 访谈）<span class="skip">可跳过 · 约 1 分钟</span></summary><div class="in">
+      <p>视频结尾（17:38–19:58）先由讲者介绍第一篇论文的背景，随后接入 Lisha Li 的访谈：第一篇论文把一个很强的图像识别深度网络的训练标签全部随机打乱再训练，测试准确率当然不比随机猜测好，但网络依靠数百万个权重依然能在训练集上达到和正常标签一样的训练准确率——仿佛只是死记硬背。</p>
+      <p>半年后 ICML 上另一篇论文进一步对比了训练曲线：嘉宾说在随机标签下拟合较慢、几乎呈线性，说明网络很难找到合适的极小值；而在有结构的正常标签数据下，起初摸索一下，随后就较快达到相应准确率。此外，另有研究在简化设置下指出，这类网络在结构化数据下更容易找到质量相近的局部极小值。</p>
+    </div></details>
+
+    <div class="recap"><b>一句话记住</b>神经网络“学习”本质上是沿着代价函数的负梯度不断下山、寻找局部极小值，但本例的第一层到第二层的权重图看起来近乎随机，中间只有松散图案，并不是人类设想的清晰边缘。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d2q1" data-day="2" data-answer="a">
+      <p class="q">为什么梯度下降要沿着“负梯度”而不是“梯度”方向走？</p>
+      <button class="opt" data-k="a">梯度指向函数上升最快的方向，负梯度才指向代价下降最快的方向</button>
+      <button class="opt" data-k="b">因为神经网络的权重只能是负数</button>
+      <button class="opt" data-k="c">因为负梯度一定能避开所有局部极小值、直达全局最小</button>
+      <div class="explain" hidden><b>答案：a。</b>视频 02 7:26 指出，梯度给出的是最陡上升方向，取负后才是降低代价最快的下山方向；而且梯度下降仍可能停在不同的局部极小值山谷里。</div>
+    </div>
+    <div class="quiz" data-id="d2q2" data-day="2" data-answer="b">
+      <p class="q">把本节训练好的 784 → 16 → 16 → 10 网络第一层到第二层的权重可视化后，实际看到了什么？</p>
+      <button class="opt" data-k="a">清晰整齐的小边缘和圆环检测器</button>
+      <button class="opt" data-k="b">几乎像随机噪点，只在中间有松散的图案</button>
+      <button class="opt" data-k="c">所有权重都自动变成了 0</button>
+      <div class="explain" hidden><b>答案：b。</b>虽然这一两层各 16 个神经元的网络正确率约 96%，但视频 02 14:24 展示实际权重几乎呈随机状；在 15:09–15:23 的演示中，讲者输入一张随机噪点图时网络也自信地给出了一个数字。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>回忆你工作中需要反复调优的一件事（如广告投放预算分配、排班表或菜单定价）。如果让你为它定义一个“代价函数”（用来打分衡量现在有多糟），你会把哪几个指标的偏差算进去？其中哪个“旋钮”改动一下对总分影响最大？</p>
+    <textarea data-note="d2" placeholder="例：排班表代价＝缺人时段罚分² + 员工超时罚分²。调整高峰期主班人数这个旋钮影响最大。"></textarea>
+    <div class="saved" data-saved="d2"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我在学 3Blue1Brown《Neural Networks》第 2 章。今天学了代价函数、梯度下降和负梯度分量代表相对重要性。请帮我为我工作中的一个调优问题设计一个简化的“代价指标”，并指出哪个参数最敏感。我的背景是：____">复制提问</button></div>
+  </div>
+
+  <button class="finish" data-day="2">完成第 2 天</button>
+  <p class="next-note" data-next="2" hidden>明天学：反向传播的直觉——怎样高效算出 13,000 个参数的负梯度。</p>
+</section>
+
+<!-- ============ 第 3 天 ============ -->
+<section class="pane day" data-pane="3" hidden>
+  <p class="kicker">第 3 天 · 约 19 分钟</p>
+  <h2>反向传播（直觉篇）：把“愿望”从输出层一层层传回去</h2>
+  <ul class="goals">
+    <li>说出想提高某个输出神经元激活值的三条途径</li>
+    <li>理解为什么叫“反向传播”，以及为什么要对所有样本求平均</li>
+    <li>分清标准梯度下降和随机梯度下降（mini-batch）的区别</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆昨天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="3"></div>
+    <div class="recall" data-id="d3w1" data-day="3">
+      <p class="q">除了表示空间中的方向，负梯度向量里每个分量的大小还告诉我们什么信息？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>告诉我们代价函数对各个权重和偏置的相对敏感程度——改动哪个参数能带来最大的代价下降（最划算）。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">8 分钟</span></div>
+
+    <h3>反向传播到底在算什么</h3>
+    <p>前两章已经搭好了舞台：输入层 784 个像素值、两层各 16 个隐藏神经元、输出层 10 个数字，以及用单个样本输出与目标值之差的平方和在数万个样本上求平均得到的总代价函数。我们要找的正是这个代价函数的负梯度，它能告诉我们怎样调整全部权重和偏置，从而最有效地降低代价。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="0:31" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="1:02" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="1:22" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a></p>
+    <p><button class="term" data-def="backpropagation：高效计算代价函数负梯度的核心算法，告诉我们每个权重和偏置该怎么微调、以及各自对降低代价有多敏感。">反向传播</button>（backpropagation）就是用来高效计算这个极其复杂的负梯度的算法。再次记住：负梯度每个分量的大小，反映的是代价函数对对应权重或偏置有多敏感——比如一条边上的分量是 3.2、另一条边上是 0.1，就说明代价对第一个权重的敏感度是第二个的 32 倍：把第一个权重轻轻拨动一点点，引起的代价变化是同样拨动第二个权重的 32 倍。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="1:43" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="2:04" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="2:20" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a></p>
+    <p>讲者坦言，自己当年初学反向传播时觉得最让人犯迷糊的是记号和下标追踪，但一旦把每一步拆开，每一小部分的作用其实都很直观，只是许多微调层层叠加在了一起。所以现在先暂时抛开繁琐的符号，只看单个训练样本（比如一张数字 2 的图片）会对权重和偏置产生什么影响。在网络还没训好时，输出层 10 个激活值可能乱七八糟，比如 0.5、0.8、0.2 之类。我们无法直接修改激活值，只能调整权重和偏置；但可以先记下我们希望输出层怎么变：让代表 2 的那个神经元激活值调高，其余 9 个调低，而且期望调整的幅度与它们离目标值的差距成正比（例如已经接近目标的“8”号神经元，改动需求就比“2”号小些）。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="2:48" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="3:39" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="4:13" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a></p>
+
+    <h3>提高一个神经元激活值的三条途径</h3>
+    <p>放大聚焦到“数字 2”这一个需要调高的输出神经元。它的激活值是由上一层激活值的加权和加上偏置、再套进 Sigmoid 或 ReLU 算出来的，因此有三条途径可以合力提高它的激活值：<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="4:42" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="5:01" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a></p>
+    <ul>
+      <li><strong>途径一：增加偏置</strong>（bias）。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="5:07" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a></li>
+      <li><strong>途径二：增加权重</strong>（weights）。并且各条权重的影响力不同：连接上一层“最亮”神经元的权重乘上了更大的激活值，因此至少对当前这个训练样本的代价而言，调大它比调大连接暗神经元的权重影响更显著。讲者顺带指出，这有些类似神经科学里的赫布理论“一起激发的神经元连在一起”（neurons that fire together, wire together），不过只作为非常松散的类比。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="5:07" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="5:14" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="5:55" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a></li>
+      <li><strong>途径三：改变上一层的激活值</strong>。凡是用正权重连向“2”的上一层神经元变得更亮、用负权重连向它的变得更暗，“2”就会更亮；同样，改变幅度的需求与对应权重大小成正比。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="6:41" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a></li>
+    </ul>
+    <figure>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjEwIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMTAiIGZpbGw9IiNmZmZmZmYiLz4KICA8cmVjdCB4PSIyMCIgeT0iMjUiIHdpZHRoPSIxMTAiIGhlaWdodD0iNDQiIHJ4PSI4IiBmaWxsPSIjZTZlZmU5IiBzdHJva2U9IiMxNDZjNWEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9Ijc1IiB5PSI1MSIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE4MjAxZCI+MS4g5aKe5Yqg5YGP572uIGI8L3RleHQ+CiAgPHJlY3QgeD0iMjAiIHk9IjgzIiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjQ0IiByeD0iOCIgZmlsbD0iI2U2ZWZlOSIgc3Ryb2tlPSIjMTQ2YzVhIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI3NSIgeT0iMTA5IiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyMDFkIj4yLiDlop7liqDmnYPph40gdzwvdGV4dD4KICA8cmVjdCB4PSIyMCIgeT0iMTQxIiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjQ0IiByeD0iOCIgZmlsbD0iI2U2ZWZlOSIgc3Ryb2tlPSIjMTQ2YzVhIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI3NSIgeT0iMTY3IiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyMDFkIj4zLiDmlLnkuIrlsYLmv4DmtLvlgLw8L3RleHQ+CiAgPGcgc3Ryb2tlPSIjMTQ2YzVhIiBzdHJva2Utd2lkdGg9IjIiPgogICAgPGxpbmUgeDE9IjEzMCIgeTE9IjQ3IiB4Mj0iMjE1IiB5Mj0iOTciLz4KICAgIDxsaW5lIHgxPSIxMzAiIHkxPSIxMDUiIHgyPSIyMTUiIHkyPSIxMDUiLz4KICAgIDxsaW5lIHgxPSIxMzAiIHkxPSIxNjMiIHgyPSIyMTUiIHkyPSIxMTMiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMjU1IiBjeT0iMTA1IiByPSIzNiIgZmlsbD0iI2Y3ZTZhOCIgc3Ryb2tlPSIjYjA4YTFlIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDx0ZXh0IHg9IjI1NSIgeT0iMTAxIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyMDFkIj7nm67moIfnpZ7nu4/lhYM8L3RleHQ+CiAgPHRleHQgeD0iMjU1IiB5PSIxMTkiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM5YjVkMjciPua/gOa0u+WAvCDihpE8L3RleHQ+Cjwvc3ZnPgo=" alt="提高目标神经元激活值的三条途径：1 增加偏置 b，2 增加权重 w，3 改变上一层激活值。">
+      <figcaption>依据视频 03 4:42–5:14 的讲述绘制。</figcaption>
+    </figure>
+
+    <h3>为什么叫“反向”传播</h3>
+    <p>我们虽然不能直接改上一层的激活值，但记下这组“愿望清单”很关键。而且不只是“2”对倒数第二层有愿望，另外 9 个希望变暗的输出神经元也各自对倒数第二层有不同的调整愿望。把所有输出神经元对倒数第二层的愿望按权重大小和各自需要改变的幅度加总起来，就得到倒数第二层每个神经元总体希望怎么变。拿到这份清单后，就可以递归地用完全相同的步骤，继续往倒数第三层、再往前一层推进——这就是“反向传播”名字的由来。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="7:12" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="7:42" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="8:01" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a></p>
+    <p>不过，这还只是一张“2”的图片想要的结果。如果只看这一张图，训练就会鼓励网络把所有图都判成 2。因此若要计算全训练集的精确梯度，就必须对所有训练样本都走一遍这个反向传播流程，把每个样本对每个权重和偏置的期望调整量全部记录下来求平均，得到的这组平均微调量（粗略地说）就与代价函数的负梯度成正比。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="8:28" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="8:44" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="9:01" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a></p>
+
+    <h3>工程加速：随机梯度下降（mini-batch）</h3>
+    <p>在实际计算中，每迈出一步梯度下降都要把数万个样本的影响全部加起来实在太慢。常用的办法是先把训练数据随机打乱，再分成许多<button class="term" data-def="mini-batch：将随机打乱后的训练数据切分成的小批次（如每批 100 个样本），用单批数据近似计算一步梯度下降以大幅提速。">小批量</button>（mini-batch，比如每批 100 个样本），然后只根据一个 mini-batch 算出一步调整。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="9:33" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="9:45" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a></p>
+    <p>这样做算出来的并不是全部数据上的精确负梯度，所以每一步不是最省力的精准下山方向；但它能给出相当不错的近似，并且带来巨大的计算加速。讲者打了个比方：就像一个醉汉跌跌撞撞但步子飞快地下山，而不是一个精打细算的人每走一步前都慢吞吞地精确测算正下坡方向。这种做法就叫<button class="term" data-def="stochastic gradient descent（随机梯度下降，SGD）：将数据随机打乱并分成多个 mini-batch，逐批计算近似梯度并更新参数的方法。">随机梯度下降</button>（stochastic gradient descent）。最后讲者强调，无论算法多巧妙，这类机器学习依然离不开大量带标签的训练数据（例如有人手工标好的数万张 MNIST 图片）。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="9:56" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="10:31" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" data-label="Backpropagation, intuitively | Deep Learning Chapter 3" data-t="11:57" data-v="03_backpropagation-intuitively-deep-learning-chapter-">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>反向传播把输出层的调整愿望逐层向后传递并按全部（或 mini-batch）样本平均，从而高效算出每个权重和偏置该调多少。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d3q1" data-day="3" data-answer="b">
+      <p class="q">在反向传播里，针对同一个输出神经元和同一个训练样本，为什么调大连接“较亮”的上一层神经元的权重，比调大连接“较暗”神经元的权重对该样本代价的影响更大？</p>
+      <button class="opt" data-k="a">因为较亮神经元的偏置一定更大</button>
+      <button class="opt" data-k="b">因为该权重在加权和里乘上了更大的激活值</button>
+      <button class="opt" data-k="c">因为计算机会跳过较暗的神经元不计算</button>
+      <div class="explain" hidden><b>答案：b。</b>视频 03 5:21–5:31 解释：至少对当前这个训练样本的代价而言，连接较亮神经元的权重因为乘上了更大的激活值，所以影响更大。</div>
+    </div>
+    <div class="quiz" data-id="d3q2" data-day="3" data-answer="c">
+      <p class="q">使用 mini-batch 做随机梯度下降（SGD）的主要目的是什么？</p>
+      <button class="opt" data-k="a">让每一步都比用全部数据算出更精确的下山方向</button>
+      <button class="opt" data-k="b">减少训练所需的带标签图片总数</button>
+      <button class="opt" data-k="c">用近似方向换取大幅的计算提速</button>
+      <div class="explain" hidden><b>答案：c。</b>视频 03 9:56 明确说明：mini-batch 算出的不是精确梯度，每步不是最高效的方向，但给出了不错的近似和显著的计算加速。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>想一想你在团队协作或个人学习中“复盘改错”的过程：如果你只根据最近遇到的一件事（单个样本）就立刻大幅修改做事规则，可能会出现什么问题？用“单个样本 vs mini-batch 平均”写下你的想法。</p>
+    <textarea data-note="d3" placeholder="例：只听一位客户抱怨就把产品流程全改了，就像只听“数字 2”一个样本的话；先收集一两周的几十条反馈再调整，更像 mini-batch。"></textarea>
+    <div class="saved" data-saved="d3"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我在学 3Blue1Brown《Neural Networks》第 3 章，刚学完反向传播的三条调整途径、对所有样本求平均以及 mini-batch 随机梯度下降。请结合我的工作场景，举一个“不能只听单个样本、要用小批量反馈迭代”的例子。我的背景是：____">复制提问</button></div>
+  </div>
+
+  <button class="finish" data-day="3">完成第 3 天</button>
+  <p class="next-note" data-next="3" hidden>明天学：用微积分的链式法则，把今天的直觉写成精确公式。</p>
+</section>
+
+<!-- ============ 第 4 天 ============ -->
+<section class="pane day" data-pane="4" hidden>
+  <p class="kicker">第 4 天 · 约 19 分钟</p>
+  <h2>反向传播背后的微积分：链式法则</h2>
+  <ul class="goals">
+    <li>看懂 <i>z</i><sup>(<i>L</i>)</sup>、<i>a</i><sup>(<i>L</i>)</sup>、<i>C</i><sub>0</sub> 在单神经元链条里的依赖关系</li>
+    <li>用链式法则写出代价对权重、偏置和上一层激活值的偏导数</li>
+    <li>明白多神经元网络里“多条路径相加”的含义</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆昨天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="4"></div>
+    <div class="recall" data-id="d4w1" data-day="4">
+      <p class="q">在单层范围内，要想提高某一个输出神经元的激活值，反向传播拆出了哪三条途径？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>① 增加偏置；② 增加权重（与更亮上层神经元相连的权重效果更强）；③ 改变上一层神经元的激活值。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">8 分钟</span></div>
+
+    <h3>先看每层只有 1 个神经元的极简网络</h3>
+    <p>这节假设你已看过第 3 天的直觉讲解，现在用微积分把同样的思想写正式。讲者提醒大家边看边时常暂停思考，这里的重点是展示机器学习里人们如何看待微积分里的链式法则——它和多数微积分入门课的讲法不太一样。我们先看一个极简网络：每层只有 1 个神经元，由 3 个权重和 3 个偏置决定，目标是弄清代价函数对这些变量有多敏感。我们聚焦在最后两个神经元之间的连接，把最后一个神经元的激活值记为 <i>a</i><sup>(<i>L</i>)</sup>，前一个记为 <i>a</i><sup>(<i>L</i>−1)</sup>。注意上标 (<i>L</i>) 表示所在层数，不是次方，这样可以把下标留给后面区分同一层的不同神经元。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="0:04" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="0:21" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="0:39" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="1:05" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a></p>
+    <p>设我们希望最后一个激活值在某个训练样本上的目标值是 <i>y</i>（例如 0 或 1），那么这一个样本的代价记作 <i>C</i><sub>0</sub> = (<i>a</i><sup>(<i>L</i>)</sup> − <i>y</i>)<sup>2</sup>。为了写起来更清楚，我们把加权和加上偏置专门起名叫 <i>z</i><sup>(<i>L</i>)</sup> = <i>w</i><sup>(<i>L</i>)</sup><i>a</i><sup>(<i>L</i>−1)</sup> + <i>b</i><sup>(<i>L</i>)</sup>，再经过 Sigmoid 或 ReLU 等非线性函数 <i>σ</i> 得到 <i>a</i><sup>(<i>L</i>)</sup> = <i>σ</i>(<i>z</i><sup>(<i>L</i>)</sup>)。于是依赖链很清晰：<i>w</i><sup>(<i>L</i>)</sup>、<i>a</i><sup>(<i>L</i>−1)</sup> 和 <i>b</i><sup>(<i>L</i>)</sup> 共同算出 <i>z</i><sup>(<i>L</i>)</sup>，<i>z</i><sup>(<i>L</i>)</sup> 算出 <i>a</i><sup>(<i>L</i>)</sup>，再和常数 <i>y</i> 一起算出代价 <i>C</i><sub>0</sub>。当然 <i>a</i><sup>(<i>L</i>−1)</sup> 本身也受更前面一层自己的权重和偏置影响，不过这里先不聚焦那里；所有这些量本质上都只是数字，各自都可以想成一条小小的数轴。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="1:23" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="1:45" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="2:10" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="2:27" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a></p>
+    <figure>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjAwIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmZmZmZmYiLz4KICA8ZyBmaWxsPSIjZTZlZmU5IiBzdHJva2U9IiMxNDZjNWEiIHN0cm9rZS13aWR0aD0iMiI+CiAgICA8cmVjdCB4PSIxOCIgeT0iMjUiIHdpZHRoPSI2MCIgaGVpZ2h0PSIzNCIgcng9IjYiLz4KICAgIDxyZWN0IHg9IjE4IiB5PSI4MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjM0IiByeD0iNiIvPgogICAgPHJlY3QgeD0iMTgiIHk9IjEzNSIgd2lkdGg9IjYwIiBoZWlnaHQ9IjM0IiByeD0iNiIvPgogICAgPHJlY3QgeD0iMTIyIiB5PSI4MCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjM0IiByeD0iNiIvPgogICAgPHJlY3QgeD0iMjE0IiB5PSI4MCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjM0IiByeD0iNiIvPgogICAgPHJlY3QgeD0iMjk2IiB5PSI4MCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2Y3ZTZhOCIgc3Ryb2tlPSIjYjA4YTFlIi8+CiAgPC9nPgogIDxyZWN0IHg9IjIxNCIgeT0iMTM1IiB3aWR0aD0iNTgiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZjBlZWU2IiBzdHJva2U9IiM2NDcwNmIiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGcgc3Ryb2tlPSIjMTgyMDFkIiBzdHJva2Utd2lkdGg9IjEuOCI+CiAgICA8bGluZSB4MT0iNzgiIHkxPSI0MiIgeDI9IjEyMiIgeTI9IjkwIi8+CiAgICA8bGluZSB4MT0iNzgiIHkxPSI5NyIgeDI9IjEyMiIgeTI9Ijk3Ii8+CiAgICA8bGluZSB4MT0iNzgiIHkxPSIxNTIiIHgyPSIxMjIiIHkyPSIxMDQiLz4KICAgIDxsaW5lIHgxPSIxODAiIHkxPSI5NyIgeDI9IjIxNCIgeTI9Ijk3Ii8+CiAgICA8bGluZSB4MT0iMjcyIiB5MT0iOTciIHgyPSIyOTYiIHkyPSI5NyIvPgogICAgPGxpbmUgeDE9IjI3MiIgeTE9IjE1MiIgeDI9IjI5NiIgeTI9IjEwNSIvPgogIDwvZz4KICA8ZyBmb250LXNpemU9IjEzIiBmaWxsPSIjMTgyMDFkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KICAgIDx0ZXh0IHg9IjQ4IiB5PSI0NyI+d14oTCk8L3RleHQ+CiAgICA8dGV4dCB4PSI0OCIgeT0iMTAyIj5hXihMLTEpPC90ZXh0PgogICAgPHRleHQgeD0iNDgiIHk9IjE1NyI+Yl4oTCk8L3RleHQ+CiAgICA8dGV4dCB4PSIxNTEiIHk9IjEwMiI+el4oTCk8L3RleHQ+CiAgICA8dGV4dCB4PSIyNDMiIHk9IjEwMiI+YV4oTCk8L3RleHQ+CiAgICA8dGV4dCB4PSIyNDMiIHk9IjE1NyI+eTwvdGV4dD4KICAgIDx0ZXh0IHg9IjMxOSIgeT0iMTAyIiBmb250LXdlaWdodD0iNzAwIj5DMDwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo=" alt="单神经元链式法则依赖图：w^(L)、a^(L-1)、b^(L) 连向 z^(L)，z^(L) 连向 a^(L)，a^(L) 与目标值 y 共同决定单样本代价 C0。">
+      <figcaption>依据视频 04 1:45–3:56 的讲述绘制。</figcaption>
+    </figure>
+
+    <h3>用链式法则算出灵敏度</h3>
+    <p>我们要算代价 <i>C</i><sub>0</sub> 对权重 <i>w</i><sup>(<i>L</i>)</sup> 微小变化的灵敏度，也就是导数 ∂<i>C</i><sub>0</sub> / ∂<i>w</i><sup>(<i>L</i>)</sup>。你可以把 ∂<i>w</i> 想成给权重的一个微小推力（比如 0.01），∂<i>C</i> 是它引起的代价微小变化，我们想要两者的比值。从概念上看，<i>w</i><sup>(<i>L</i>)</sup> 的微小推力先引起 <i>z</i><sup>(<i>L</i>)</sup> 的微小变化，接着引起 <i>a</i><sup>(<i>L</i>)</sup> 的微小变化，最终直接影响代价 <i>C</i><sub>0</sub>。因此我们把它拆成三段比值：<i>z</i><sup>(<i>L</i>)</sup> 的变化与 <i>w</i><sup>(<i>L</i>)</sup> 微小变化之比 ∂<i>z</i><sup>(<i>L</i>)</sup> / ∂<i>w</i><sup>(<i>L</i>)</sup>，<i>a</i><sup>(<i>L</i>)</sup> 的变化与引起它的 <i>z</i><sup>(<i>L</i>)</sup> 变化之比 ∂<i>a</i><sup>(<i>L</i>)</sup> / ∂<i>z</i><sup>(<i>L</i>)</sup>，以及代价 <i>C</i><sub>0</sub> 的变化与中间量 <i>a</i><sup>(<i>L</i>)</sup> 变化之比 ∂<i>C</i><sub>0</sub> / ∂<i>a</i><sup>(<i>L</i>)</sup>。根据微积分的<button class="term" data-def="chain rule：把复合函数的导数拆成每一小步变化率比值的乘积，例如 ∂C0/∂w = (∂z/∂w)·(∂a/∂z)·(∂C0/∂a)。">链式法则</button>（chain rule），把这三个比值相乘，就得到 <i>C</i><sub>0</sub> 对 <i>w</i><sup>(<i>L</i>)</sup> 微小变化的灵敏度：∂<i>C</i><sub>0</sub> / ∂<i>w</i><sup>(<i>L</i>)</sup> = (∂<i>z</i><sup>(<i>L</i>)</sup> / ∂<i>w</i><sup>(<i>L</i>)</sup>) · (∂<i>a</i><sup>(<i>L</i>)</sup> / ∂<i>z</i><sup>(<i>L</i>)</sup>) · (∂<i>C</i><sub>0</sub> / ∂<i>a</i><sup>(<i>L</i>)</sup>)。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="2:41" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="3:23" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a></p>
+    <p>这三项分别算出来很简单：<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="4:07" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="4:27" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="4:37" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a></p>
+    <ul>
+      <li>∂<i>C</i><sub>0</sub> / ∂<i>a</i><sup>(<i>L</i>)</sup> = 2(<i>a</i><sup>(<i>L</i>)</sup> − <i>y</i>)，大小正比于当前输出和目标值的差距，差距越大，同样的小幅改动对单样本代价的局部影响越大。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="4:07" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a></li>
+      <li>∂<i>a</i><sup>(<i>L</i>)</sup> / ∂<i>z</i><sup>(<i>L</i>)</sup> = <i>σ</i>′(<i>z</i><sup>(<i>L</i>)</sup>)，就是所用 Sigmoid 或其他非线性函数的导数。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="4:27" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a></li>
+      <li>∂<i>z</i><sup>(<i>L</i>)</sup> / ∂<i>w</i><sup>(<i>L</i>)</sup> = <i>a</i><sup>(<i>L</i>−1)</sup>。讲者提醒别只埋头看公式而忘了含义：最后这一项说明，微调权重对当前层的 <i>z</i><sup>(<i>L</i>)</sup>（继而对当前层激活值）的影响程度取决于前一个神经元 <i>a</i><sup>(<i>L</i>−1)</sup> 有多强，这也呼应了第 3 天提到的“一起激发的神经元连在一起”这一松散类比。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="4:37" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="4:45" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a></li>
+    </ul>
+    <p>这只是一个样本的偏导数，因为总代价是所有训练样本代价的平均，所以总代价对 <i>w</i><sup>(<i>L</i>)</sup> 的偏导数也需要把所有样本上的这个表达式求平均——这还只是梯度向量里的一个分量，但已经完成了超过一半的工作。代价对偏置 <i>b</i><sup>(<i>L</i>)</sup> 的灵敏度几乎一模一样，只需把 ∂<i>z</i><sup>(<i>L</i>)</sup> / ∂<i>w</i><sup>(<i>L</i>)</sup> 换成 ∂<i>z</i><sup>(<i>L</i>)</sup> / ∂<i>b</i><sup>(<i>L</i>)</sup>，而它的值就是 1。至于代价对上一层激活值 <i>a</i><sup>(<i>L</i>−1)</sup> 的灵敏度，链式法则里的第一项导数 ∂<i>z</i><sup>(<i>L</i>)</sup> / ∂<i>a</i><sup>(<i>L</i>−1)</sup> 算出来正好是权重 <i>w</i><sup>(<i>L</i>)</sup>；虽然不能直接改上一层的激活值，但记下这个灵敏度，就能把同一套链式法则不断向后迭代，算出更前面各层权重和偏置的灵敏度。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="5:09" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="5:40" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="6:06" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a></p>
+
+    <h3>推广到每层有多个神经元</h3>
+    <p>你可能会觉得每层只有 1 个神经元太简单，真实网络会不会指数级变复杂？其实给每层加上多个神经元时没变多少，只是多了几个下标来追踪位置：用 <i>k</i> 标记第 <i>L</i>−1 层的神经元，用 <i>j</i> 标记第 <i>L</i> 层的神经元。单样本代价变成对输出层所有神经元求平方差之和：<i>C</i><sub>0</sub> = Σ<sub><i>j</i></sub> (<i>a</i><sub><i>j</i></sub><sup>(<i>L</i>)</sup> − <i>y</i><sub><i>j</i></sub>)<sup>2</sup>；连接第 <i>k</i> 个到第 <i>j</i> 个神经元的权重记作 <i>w</i><sub><i>jk</i></sub><sup>(<i>L</i>)</sup>（这个下标顺序起初可能觉得有点反，但它正好和第 1 天介绍的权重矩阵索引一致）。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="6:43" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="7:15" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="7:33" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a></p>
+    <p>对某个特定权重 <i>w</i><sub><i>jk</i></sub><sup>(<i>L</i>)</sup> 求偏导的链式法则形式几乎不变。真正有变化的是代价对上一层某个激活值 <i>a</i><sub><i>k</i></sub><sup>(<i>L</i>−1)</sup> 的偏导数：因为这个神经元会同时通过多条不同路径影响最终代价——一方面它影响 <i>a</i><sub>0</sub><sup>(<i>L</i>)</sup> 进而影响代价，另一方面它也影响 <i>a</i><sub>1</sub><sup>(<i>L</i>)</sup> 进而影响代价，所以必须把所有这些路径的影响加起来。一旦算出倒数第二层每个激活值的灵敏度，往前每一层的权重和偏置都可以照此重复计算，这就是驱动神经网络学习的全部微积分核心；一次理解不完很正常，多花点时间消化即可。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="8:15" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="8:28" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="9:03" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tIeHLnjs5U8" data-label="Backpropagation calculus | Deep Learning Chapter 4" data-t="9:34" data-v="04_backpropagation-calculus-deep-learning-chapter-4">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>字幕 1:32 处原文语音转写为 `a^(L - y) squared`，结合 4:07 处明确给出的导数 `2(a(L)-y)`，实际公式应为 (<i>a</i><sup>(<i>L</i>)</sup> − <i>y</i>)<sup>2</sup>。另外，把“多条路径相加”记成一句话就是：上一层某个神经元连向下一层几个神经元，反向传回来的灵敏度就要把这几条路的值加总。</div>
+
+    <div class="recap"><b>一句话记住</b>反向传播的微积分核心是用链式法则把代价对各参数的偏导拆成局部乘积；遇到多个神经元时，上一层激活值的灵敏度只需把经过下游各条路径的影响相加。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d4q1" data-day="4" data-answer="b">
+      <p class="q">在表达式 <i>a</i><sup>(<i>L</i>)</sup> 和 <i>w</i><sup>(<i>L</i>)</sup> 中，带括号的上标 (<i>L</i>) 表示什么？</p>
+      <button class="opt" data-k="a">表示把激活值或权重乘以 <i>L</i> 次方</button>
+      <button class="opt" data-k="b">只用来标记它属于第 <i>L</i> 层，不是指数次方</button>
+      <button class="opt" data-k="c">表示第 <i>L</i> 个训练样本</button>
+      <div class="explain" hidden><b>答案：b。</b>视频 04 1:16 特别强调：这些不是指数，只是用来索引所在层数的记号，好把下标留给同一层里的不同神经元。</div>
+    </div>
+    <div class="quiz" data-id="d4q2" data-day="4" data-answer="a">
+      <p class="q">从每层 1 个神经元推广到每层多个神经元后，求 ∂<i>C</i><sub>0</sub> / ∂<i>a</i><sub><i>k</i></sub><sup>(<i>L</i>−1)</sup> 时最大的变化是什么？</p>
+      <button class="opt" data-k="a">该神经元通过多个下游神经元影响代价，需要把所有路径的导数加起来</button>
+      <button class="opt" data-k="b">不能再使用链式法则，必须改用随机猜测</button>
+      <button class="opt" data-k="c">偏置的导数 ∂<i>z</i> / ∂<i>b</i> 不再等于 1</button>
+      <div class="explain" hidden><b>答案：a。</b>视频 04 8:28 指出：对某个权重的链式法则表达式几乎不变，真正变化的是对 <i>a</i><sub><i>k</i></sub><sup>(<i>L</i>−1)</sup> 求偏导时，它同时影响 <i>a</i><sub>0</sub><sup>(<i>L</i>)</sup>、<i>a</i><sub>1</sub><sup>(<i>L</i>)</sup> 等多条路径，必须把它们相加。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">5 分钟</span></div>
+    <p>找一个你业务里的“连锁反应”（比如“广告点击率 → 咨询量 → 成交额”），仿照链式法则写出它的传导链，并标出哪一环如果“有多个下游分支”（就像多条路径），在评估影响时需要把各条分支的效果加总。</p>
+    <textarea data-note="d4" placeholder="例：内容曝光 → 点击进入（分支 A 买基础课、分支 B 买训练营）→ 总营收。算曝光对总营收的影响时，要把两条分支的贡献相加。"></textarea>
+    <div class="saved" data-saved="d4"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我在学 3Blue1Brown《Neural Networks》第 4 章，用链式法则把代价的偏导拆成每一步的乘积，多神经元时把多条路径相加。请帮我把我工作中的一个因果链条也写成类似的“一步步乘积 + 多分支相加”分析。我的背景是：____">复制提问</button></div>
+  </div>
+
+  <button class="finish" data-day="4">完成第 4 天</button>
+  <p class="next-note" data-next="4" hidden>接下来做章末小测</p>
+</section>
+
+<!-- ============ 章末小测 ============ -->
+<section class="pane day" data-pane="test" hidden>
+  <p class="kicker">章末小测</p>
+  <h2>第 1–4 章综合检查</h2>
+  <div class="quiz" data-id="t1" data-day="test" data-answer="c">
+    <p class="q">关于第 1 章的 784 → 16 → 16 → 10 网络，下面哪项说法准确？</p>
+    <button class="opt" data-k="a">输出层只有 1 个神经元，直接输出 0 到 9 的整数</button>
+    <button class="opt" data-k="b">隐藏层选 2 层、每层 16 个神经元是理论证明的最佳结构</button>
+    <button class="opt" data-k="c">输出层有 10 个神经元，最亮的那个代表网络判断的数字</button>
+    <div class="explain" hidden><b>答案：c。</b>输出层有 10 个神经元分别对应 0–9，最亮的表示选择；2 层 16 个神经元是讲者为讲解和屏幕排版做的随意选择。</div>
+  </div>
+  <div class="quiz" data-id="t2" data-day="test" data-answer="b">
+    <p class="q">关于现代深层神经网络常用的激活函数，Lisha Li 在第 1 章访谈里怎么说？</p>
+    <button class="opt" data-k="a">现代网络几乎全部改回 Sigmoid，因为它最像生物神经元</button>
+    <button class="opt" data-k="b">相对很少现代网络再用 Sigmoid 了，ReLU 对非常深的网络似乎更容易训练</button>
+    <button class="opt" data-k="c">ReLU 和 Sigmoid 在深层网络里训练难度完全一样</button>
+    <div class="explain" hidden><b>答案：b。</b>Lisha Li 提到 Sigmoid 很难训练深层网络，相对很少现代网络还在用它，人们尝试 ReLU 后发现它对极深网络似乎更容易训练且效果很好。</div>
+  </div>
+  <div class="quiz" data-id="t3" data-day="test" data-answer="a">
+    <p class="q">为什么第 2 章说“人工神经元需要连续变化的激活值，而不是像生物神经元那样只有激活或静息两种状态”？</p>
+    <button class="opt" data-k="a">为了让代价函数保持平滑，方便通过迈小步下山找到局部极小值</button>
+    <button class="opt" data-k="b">因为计算机只能处理小数，不能处理 0 和 1</button>
+    <button class="opt" data-k="c">为了保证梯度下降一定能找到全局最小值</button>
+    <div class="explain" hidden><b>答案：a。</b>视频 02 9:59 解释：为了让代价函数有平滑的输出，能通过沿着斜坡迈小步找到局部极小值，人工神经元才需要连续变化的激活值。</div>
+  </div>
+  <div class="quiz" data-id="t4" data-day="test" data-answer="c">
+    <p class="q">视频第 2 章把一张随机噪点图输入训练好的网络，讲者观察到了什么？</p>
+    <button class="opt" data-k="a">所有 10 个输出神经元都会熄灭，表示“我不确定”</button>
+    <button class="opt" data-k="b">网络会自动报错并拒绝输出</button>
+    <button class="opt" data-k="c">网络会很自信地给出一个毫无道理的数字答案</button>
+    <div class="explain" hidden><b>答案：c。</b>视频 02 15:09 展示了这一现象：由于训练环境只包含居中的数字、代价函数没有激励它表达不确定性，面对噪点它依然会盲目自信地乱猜。</div>
+  </div>
+  <div class="quiz" data-id="t5" data-day="test" data-answer="a">
+    <p class="q">在反向传播里，算出某一条边的负梯度分量是 3.2，另一条边是 0.1，这说明什么？</p>
+    <button class="opt" data-k="a">代价函数对第一条边权重的敏感度是第二条边的 32 倍</button>
+    <button class="opt" data-k="b">第一条边的权重必须设为 3.2</button>
+    <button class="opt" data-k="c">第二条边对结果完全没有影响，可以删掉</button>
+    <div class="explain" hidden><b>答案：a。</b>视频 03 2:20 用这个例子说明：3.2 与 0.1 的比值是该点附近同幅度微调的局部灵敏度比较（实际更新量还要看梯度下降步长），意味着微调第一个权重对代价的局部影响是微调第二个权重的 32 倍。</div>
+  </div>
+  <div class="quiz" data-id="t6" data-day="test" data-answer="b">
+    <p class="q">在单神经元链式法则公式里，∂<i>z</i><sup>(<i>L</i>)</sup> / ∂<i>b</i><sup>(<i>L</i>)</sup> 和 ∂<i>z</i><sup>(<i>L</i>)</sup> / ∂<i>w</i><sup>(<i>L</i>)</sup> 分别等于什么？</p>
+    <button class="opt" data-k="a">都等于 1</button>
+    <button class="opt" data-k="b">分别等于 1 和 <i>a</i><sup>(<i>L</i>−1)</sup></button>
+    <button class="opt" data-k="c">分别等于 <i>w</i><sup>(<i>L</i>)</sup> 和 <i>b</i><sup>(<i>L</i>)</sup></button>
+    <div class="explain" hidden><b>答案：b。</b>因为 <i>z</i><sup>(<i>L</i>)</sup> = <i>w</i><sup>(<i>L</i>)</sup><i>a</i><sup>(<i>L</i>−1)</sup> + <i>b</i><sup>(<i>L</i>)</sup>，对偏置求导是 1，对权重求导是上一层激活值 <i>a</i><sup>(<i>L</i>−1)</sup>。</div>
+  </div>
+  <div class="score" id="score" hidden></div>
+</section>
+
+<!-- ============ 错题本 ============ -->
+<section class="pane day" data-pane="mist" hidden>
+  <p class="kicker">错题本</p>
+  <h2>需要再看一眼的题</h2>
+  <div id="mist-list"></div>
+</section>
+
+<details class="internal">
+  <summary>内部改版说明</summary>
+  <div class="in"></div>
+</details>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const one = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const panes = new Map(all(".pane[data-pane]").map(pane => [pane.dataset.pane, pane]));
+  const tabs = all(".tab[data-go]").filter(tab => {
+    tab.hidden = !panes.has(tab.dataset.go);
+    return !tab.hidden;
+  });
+  const days = all("section.pane.day[data-pane]")
+    .map(pane => pane.dataset.pane)
+    .filter(id => /^\d+$/.test(id));
+  const dayLabel = id => id === "test" ? "章末小测" : "第 " + id + " 天";
+  const storageKey = "study-open-courses:" + document.title;
+  const progress = one("#prog-text");
+  const tabsStrip = one(".tabs");
+  const hint = one("#tabs-hint");
+  const start = one("#go-today");
+  const state = {done: {}, quiz: {}, recall: {}, notes: {}, wrong: {}};
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    for (const key of Object.keys(state)) {
+      if (stored?.[key] && typeof stored[key] === "object") state[key] = stored[key];
+    }
+  } catch {
+    // The course remains usable when browser storage is unavailable.
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  let toastTimer;
+  function toast(text) {
+    const element = one("#toast");
+    element.textContent = text;
+    element.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => element.classList.remove("show"), 1800);
+  }
+
+  function nextPane() {
+    return days.find(day => !state.done[day]) || (panes.has("test") ? "test" : null);
+  }
+
+  function updateOverflowHint() {
+    const overflow = tabsStrip.scrollWidth - tabsStrip.clientWidth;
+    tabsStrip.classList.toggle("more", tabsStrip.scrollLeft < overflow - 4);
+    hint.hidden = overflow <= 4;
+  }
+
+  function show(id) {
+    if (!panes.has(id)) return;
+    for (const [key, pane] of panes) pane.hidden = key !== id;
+    for (const tab of tabs) {
+      const active = tab.dataset.go === id;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active) tab.scrollIntoView({inline: "nearest", block: "nearest"});
+    }
+    if (id === "mist") renderMistakes();
+    if (days.indexOf(id) > 0) renderReview(id);
+    window.scrollTo(0, 0);
+    try {
+      history.replaceState(null, "", "#" + id);
+    } catch {
+      // Some local-file viewers restrict history changes.
+    }
+    updateOverflowHint();
+  }
+
+  function updateProgress() {
+    const count = days.filter(day => state.done[day]).length;
+    progress.textContent = count + " / " + days.length + " 天";
+    one("#prog-bar").style.width = (count / days.length * 100) + "%";
+    for (const tab of tabs) tab.classList.toggle("done", Boolean(state.done[tab.dataset.go]));
+    for (const button of all(".finish[data-day]")) {
+      const day = button.dataset.day;
+      if (!state.done[day]) continue;
+      button.classList.add("is-done");
+      button.textContent = nextPane() ? "已完成，继续学习" : "已完成";
+      button.disabled = !nextPane();
+      const note = all("[data-next]").find(el => el.dataset.next === day);
+      if (note) note.hidden = false;
+    }
+    const wrong = Object.keys(state.wrong).length;
+    one("#mist-cnt").textContent = wrong || "";
+    if (start) {
+      const next = nextPane();
+      start.disabled = !next;
+      start.textContent = !next ? "本章已完成" : next === "test" ? "去做章末小测" :
+        (count ? "继续学习" : "开始") + dayLabel(next);
+    }
+    updateOverflowHint();
+  }
+
+  function addWrong(id, day, label, question, answer) {
+    state.wrong[id] = {day, from: dayLabel(day) + " · " + label, q: question, a: answer, t: Date.now()};
+  }
+
+  function bindRecall(card, reviewId) {
+    const reveal = one(".reveal", card);
+    const answer = one(".a", card);
+    if (!reveal || !answer) return;
+    const id = card.dataset.id;
+    const ratings = all(".rate button", card);
+    const setRating = rating => {
+      for (const button of ratings) {
+        button.classList.toggle("on-ok", button.dataset.r === "ok" && rating === "ok");
+        button.classList.toggle("on-no", button.dataset.r === "no" && rating === "no");
+      }
+    };
+    const showAnswer = () => {
+      reveal.hidden = true;
+      answer.hidden = false;
+    };
+    reveal.addEventListener("click", showAnswer);
+    if (!reviewId && state.recall[id]) {
+      showAnswer();
+      setRating(state.recall[id]);
+    }
+    for (const button of ratings) button.addEventListener("click", () => {
+      const rating = button.dataset.r;
+      setRating(rating);
+      if (reviewId) {
+        if (rating === "ok") delete state.wrong[reviewId];
+        toast(rating === "ok" ? "已从错题本移除" : "已保留在错题本");
+      } else if (id) {
+        state.recall[id] = rating;
+        if (rating === "ok") {
+          delete state.wrong[id];
+        } else {
+          const copy = answer.cloneNode(true);
+          one(".rate", copy)?.remove();
+          addWrong(id, card.dataset.day, "热身", one(".q", card).textContent, copy.textContent.trim());
+        }
+      }
+      save();
+      updateProgress();
+    });
+  }
+
+  function renderReview(day) {
+    const slot = all(".review-slot").find(el => el.dataset.day === day);
+    if (!slot) return;
+    slot.replaceChildren();
+    const cards = Object.entries(state.wrong)
+      .filter(([, item]) => days.includes(item.day) && days.indexOf(item.day) < days.indexOf(day))
+      .sort(([, a], [, b]) => a.t - b.t)
+      .slice(0, 2);
+    for (const [id, item] of cards) {
+      const card = document.createElement("div");
+      card.className = "recall";
+      card.innerHTML = '<span class="tag"></span><p class="q"></p>' +
+        '<button class="reveal">想好了，看答案</button><div class="a" hidden>' +
+        '<span class="txt"></span><div class="rate"><button data-r="ok">这次记得</button>' +
+        '<button data-r="no">还没记住</button></div></div>';
+      one(".tag", card).textContent = "错题本 · 来自" + item.from;
+      one(".q", card).textContent = item.q;
+      one(".txt", card).textContent = item.a;
+      slot.append(card);
+      bindRecall(card, id);
+    }
+  }
+
+  function renderMistakes() {
+    const box = one("#mist-list");
+    if (!box) return;
+    box.replaceChildren();
+    const entries = Object.entries(state.wrong);
+    if (!entries.length) box.innerHTML = '<p class="mist-empty">还没有错题。</p>';
+    for (const [id, item] of entries) {
+      const card = document.createElement("div");
+      card.className = "mist";
+      card.innerHTML = '<div class="from"></div><p class="q"></p><p class="a"></p>' +
+        '<button class="ghost">已掌握</button>';
+      one(".from", card).textContent = item.from;
+      one(".q", card).textContent = item.q;
+      one(".a", card).textContent = item.a;
+      one(".ghost", card).addEventListener("click", () => {
+        delete state.wrong[id];
+        save();
+        updateProgress();
+        renderMistakes();
+      });
+      box.append(card);
+    }
+  }
+
+  function renderScore() {
+    const score = one("#score");
+    if (!score) return;
+    const quizzes = all('.quiz[data-day="test"]');
+    score.hidden = !quizzes.length || quizzes.some(quiz => !state.quiz[quiz.dataset.id]);
+    if (score.hidden) return;
+    const correct = quizzes.filter(quiz => state.quiz[quiz.dataset.id] === quiz.dataset.answer).length;
+    score.textContent = "答对 " + correct + " / " + quizzes.length;
+  }
+
+  for (const card of all(".recall")) bindRecall(card);
+  for (const quiz of all(".quiz[data-id][data-answer]")) {
+    const options = all(".opt[data-k]", quiz);
+    const explanation = one(".explain", quiz);
+    const correct = quiz.dataset.answer;
+    const id = quiz.dataset.id;
+    function showAnswer(picked) {
+      for (const option of options) {
+        option.disabled = true;
+        option.classList.toggle("right", option.dataset.k === correct);
+        option.classList.toggle("wrong", option.dataset.k === picked && picked !== correct);
+      }
+      if (explanation) explanation.hidden = false;
+    }
+    if (state.quiz[id]) showAnswer(state.quiz[id]);
+    for (const option of options) option.addEventListener("click", () => {
+      const picked = option.dataset.k;
+      state.quiz[id] = picked;
+      showAnswer(picked);
+      if (picked !== correct) {
+        const answer = options.find(el => el.dataset.k === correct)?.textContent || "";
+        const question = one(".q", quiz)?.textContent || "";
+        addWrong(id, quiz.dataset.day, "小题", question, explanation?.textContent.trim() || answer);
+      }
+      save();
+      updateProgress();
+      renderScore();
+    });
+  }
+  renderScore();
+
+  for (const field of all("textarea[data-note]")) {
+    const id = field.dataset.note;
+    field.value = state.notes[id] ?? field.value;
+    const message = all("[data-saved]").find(el => el.dataset.saved === id);
+    field.addEventListener("input", () => {
+      state.notes[id] = field.value;
+      const stored = save();
+      if (message) message.textContent = stored ? "已保存在这台设备上" : "此浏览器无法保存到本机";
+    });
+  }
+
+  for (const button of all(".copy[data-prompt]")) {
+    button.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(button.dataset.prompt);
+        toast("已复制");
+      } catch {
+        window.prompt("复制下面这段", button.dataset.prompt);
+      }
+    });
+  }
+
+  for (const source of all("a.src[data-t]")) {
+    if (!source.dataset.t) continue;
+    source.textContent = "视频 · " + (source.dataset.label || "课程") + " · " + source.dataset.t;
+    source.title = "打开后拖到 " + source.dataset.t;
+  }
+
+  for (const term of all(".term[data-def]")) {
+    const host = term.closest("li,p") || term;
+    let note;
+    term.setAttribute("aria-expanded", "false");
+    term.addEventListener("click", () => {
+      if (note) {
+        note.remove();
+        note = null;
+        term.setAttribute("aria-expanded", "false");
+      } else {
+        note = document.createElement(host.tagName === "LI" ? "li" : "div");
+        note.className = "term-note";
+        note.textContent = term.textContent + "：" + term.dataset.def;
+        host.insertAdjacentElement("afterend", note);
+        term.setAttribute("aria-expanded", "true");
+      }
+    });
+  }
+
+  for (const button of all(".finish[data-day]")) {
+    button.addEventListener("click", () => {
+      const day = button.dataset.day;
+      if (!days.includes(day)) return;
+      if (state.done[day]) {
+        show(nextPane());
+        return;
+      }
+      state.done[day] = Date.now();
+      save();
+      updateProgress();
+      toast(days.every(id => state.done[id]) ? "本章正文学完了" : dayLabel(day) + "完成");
+    });
+  }
+
+  for (const [index, tab] of tabs.entries()) {
+    const id = tab.dataset.go;
+    const pane = panes.get(id);
+    tab.id = "tab-" + id;
+    pane.id ||= "pane-" + id;
+    pane.setAttribute("role", "tabpanel");
+    pane.setAttribute("aria-labelledby", tab.id);
+    tab.setAttribute("aria-controls", pane.id);
+    tab.addEventListener("click", () => show(id));
+    tab.addEventListener("keydown", event => {
+      const target = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      tabs[target].focus();
+      show(tabs[target].dataset.go);
+    });
+  }
+  start?.addEventListener("click", () => show(nextPane()));
+  tabsStrip.addEventListener("scroll", updateOverflowHint, {passive: true});
+  window.addEventListener("resize", updateOverflowHint);
+  updateProgress();
+  const initial = location.hash.slice(1);
+  show(panes.has(initial) ? initial : panes.has("home") ? "home" : days[0]);
+})();
+</script>
+</body>
+</html>

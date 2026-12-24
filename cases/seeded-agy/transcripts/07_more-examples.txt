@@ -1,0 +1,157 @@
+---
+platform: deeplearning-ai
+course: AI for Everyone
+video: More examples of what machine learning can and cannot do
+url: https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do
+duration: 8:00
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:03] One of the challenges of becoming good at recognizing what AI can
+[0:07] and cannot do is that it does take seeing a few examples
+[0:11] of concrete successes and failures of AI.
+[0:14] And if you work on an average of say one new AI
+[0:18] project a year, then to see three examples would take you three
+[0:21] years of work experience and that's just a long time.
+[0:24] What I hope to do, both in the previous video and in
+[0:27] this video, is to quickly show you a few examples of AI
+[0:30] successes and failures or of what it can and cannot do,
+[0:33] so that in a much shorter time you can see multiple concrete
+[0:37] examples to help hone your intuition.
+[0:39] like valuable projects. So, let's take a look at a few more examples.
+[0:44] Let's say you're building a self-driving car.
+[0:46] Here's something that AI can do pretty well, which is to take
+[0:49] a picture of what's in front of your car
+[0:52] and maybe just using a camera, maybe using other sensors as well
+[0:56] such as radar or lidar.
+[0:57] And then to figure out what is the position or where are
+[1:01] the other cars.
+[1:03] So, this would be an AI where the input A is a
+[1:06] picture of what's in front of your car, or maybe both a
+[1:10] picture as well as radar and other sensor readings and the output
+[1:13] B is where are the other cars.
+[1:16] And today, the self-driving car industry has figured out how to collect enough data.
+[1:20] and has pretty good algorithms for doing this reasonably well.
+[1:24] So that's what AI today can do.
+[1:26] Here's an example of something that today's AI cannot do or at
+[1:30] least would be very difficult using today's AI.
+[1:32] which is to input a picture and output the intention or whatever
+[1:36] the human is trying to gesture at your car.
+[1:39] So here's a construction worker holding out their hand to ask your
+[1:42] car to stop.
+[1:43] Here's a hitchhiker trying to wave a car over.
+[1:46] Here's a bicyclist raising the left hand to indicate that they want
+[1:49] to turn left.
+[1:50] And so if you were to try to build a system to
+[1:54] learn an A to B mapping where the input A is a
+[1:57] short video of a human gesturing at your car and the output B is
+[2:00] What's the intention? what does this person want?
+[2:03] That today is very difficult to do.
+[2:06] Part of the problem is that the number of ways people gesture
+[2:10] at you is very, very large.
+[2:12] Imagine all the hand gestures someone could conceivably use to ask you
+[2:16] to slow down or go or stop.
+[2:18] The number of ways that people could gesture at you is just
+[2:21] very, very large.
+[2:22] And so it's difficult to collect enough data from enough thousands or
+[2:27] tens of thousands of different people gesturing at you
+[2:30] in all of these different ways to capture the richness of human's gestures.
+[2:35] So, learning from a video to what this person wants is actually a somewhat
+[2:40] complicated concept. In fact, even people have a hard time figuring out
+[2:44] sometimes what someone waving at your car wants.
+[2:47] And then second, because this is a safety critical application, you would
+[2:50] want an AI that is extremely accurate in terms of figuring out
+[2:54] does a construction worker want you to stop or does he or
+[2:58] she want you to go? And that makes it harder for an
+[3:01] AI system as well.
+[3:03] And so today, if you collect just say 10,000 pictures of other
+[3:07] cars, many teams will be able to build an AI system that
+[3:11] at least has a basic capability at detecting other cars.
+[3:15] In contrast, even if you collect pictures of videos of 10,000 people.
+[3:21] hard to track down 10,000 people waving at your car.
+[3:24] Even with that data set, I think it's quite hard today
+[3:26] to build an AI system to recognize
+[3:29] human intention from their gestures and at a very high level of
+[3:33] accuracy needed in order to drive safely around these people.
+[3:37] So that's why today, many self-driving car teams have some components for
+[3:41] detecting other cars and they do rely on that technology to drive safely.
+[3:45] But very few self-driving car teams are trying to count on an
+[3:49] AI system to recognize a huge diversity of human gestures and counting
+[3:53] just on that to drive safely around people.
+[3:56] Let's look at one more example.
+[3:58] Say you want to build an AI system to look at X-ray.
+[4:01] ray images and diagnose pneumonia.
+[4:04] So, all of these are chest X-rays.
+[4:06] So the input A could be the X-ray image, and the output B
+[4:10] can be the diagnosis.
+[4:13] Does this patient have pneumonia or not?
+[4:15] So that's something that AI can do.
+[4:18] Something that AI cannot do would be to diagnose pneumonia from 10
+[4:23] images of a medical textbook chapter explaining pneumonia.
+[4:27] A human can look at a small set of images, maybe just
+[4:31] a few dozen images,
+[4:33] and read a few paragraphs from a medical textbook and start to
+[4:36] get a sense.
+[4:37] But I actually don't know, given a medical textbook, what is A
+[4:40] and what is B?
+[4:42] or how to really pose this as an AI problem so I
+[4:45] know how to write a piece of software to solve.
+[4:47] If all you have is just 10 images and a few paragraphs
+[4:51] of text that explain what pneumonia and a chest x-ray looks like.
+[4:55] Whereas a young medical doctor might learn quite well reading a medical
+[4:59] textbook and just looking at, you know, maybe dozens of images.
+[5:03] In contrast, an AI system isn't really able to do that today.
+[5:08] To summarize, here are some of the strengths and weaknesses of machine learning.
+[5:12] Machine learning tends to work well when you're trying to learn a
+[5:15] simple concept, such as something that you could do with less than
+[5:18] a second of mental thought.
+[5:20] And when there's lots of data available.
+[5:22] Machine learning tends to work poorly when you're trying to learn a
+[5:27] complex concept from small amounts of data.
+[5:30] A second, underappreciated weakness of AI is that it tends to do
+[5:33] poorly when it's asked to perform on new types of data that's
+[5:37] different than the data it has seen in your data set.
+[5:41] Let me explain with an example.
+[5:43] Say you built a supervised learning system that uses A to B
+[5:47] to learn to diagnose pneumonia from images like these.
+[5:51] These are pretty high quality chest x-ray images.
+[5:54] But now, let's say you take this AI system and apply it
+[5:59] at a different hospital or a different medical center where maybe the
+[6:03] technician somehow strangely had the patients always lie at an angle or
+[6:07] sometimes there are these defects.
+[6:09] not sure if you can see the little scratches in the image,
+[6:13] these little other objects lying on top of the patients.
+[6:16] If the AI system has learned from data like that on your
+[6:21] left, maybe taken from a high quality medical center,
+[6:24] and you take this AI system and apply it to a different
+[6:28] medical center that generates images like those on the right, then its
+[6:32] performance will be quite poor as well.
+[6:35] A good AI team would be able to ameliorate or to reduce
+[6:39] some of these problems,
+[6:40] but doing this is not that easy.
+[6:43] And this is one of the things that AI is actually much
+[6:46] weaker than humans.
+[6:47] If a human has learned from images on the left, they're much
+[6:51] more likely to be able to adapt to images like those on
+[6:54] the right as they figure out that the patient's just lying at an angle.
+[6:58] But an AI system can be much less robust than human doctors
+[7:02] in generalizing or figuring out what to do with new types of
+[7:06] data like this.
+[7:07] I hope these examples are helping you hone your intuitions about what
+[7:11] AI can and cannot do.
+[7:13] In case the boundary between what it can and cannot do still
+[7:17] seems fuzzy to you, don't worry, this completely normal, completely okay.
+[7:20] In fact, even today, I still can't look at a project and immediately tell
+[7:24] is something that's feasible or not, and I often still need weeks
+[7:28] of small numbers of weeks of technical diligence before forming strong conviction
+[7:32] about whether something is feasible or not.
+[7:35] But I hope that these examples can at least help you start
+[7:39] imagining some things in your company that might be feasible and might
+[7:43] be worth exploring more.
+[7:44] The next two videos after this are optional and are a non-technical
+[7:48] description of what are neural networks and what is deep learning.
+[7:52] Please feel free to watch those.
+[7:54] And then next week we'll go much more deeply into the process
+[7:58] of what building an AI project would look like.
+[8:00] Look forward to seeing you next week.

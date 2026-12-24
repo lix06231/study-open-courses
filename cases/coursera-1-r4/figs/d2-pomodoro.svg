@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="640" height="210" rx="12" fill="#f8fafc"/>
+  <!-- Step 1 -->
+  <rect x="20" y="30" width="175" height="145" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="107" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">1. 专注学习</text>
+  <text x="107" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">25 分钟</text>
+  <text x="107" y="118" text-anchor="middle" font-size="12" fill="#334155">关掉所有干扰</text>
+  <text x="107" y="138" text-anchor="middle" font-size="12" fill="#334155">外部高度专注</text>
+
+  <path d="M 202 102 L 224 102" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <rect x="232" y="30" width="175" height="145" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="319" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#a16207">2. 主动提取</text>
+  <text x="319" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2–5 分钟</text>
+  <text x="319" y="118" text-anchor="middle" font-size="12" fill="#334155">尽量不看材料</text>
+  <text x="319" y="138" text-anchor="middle" font-size="12" fill="#334155">从脑中回忆要点</text>
+
+  <path d="M 414 102 L 436 102" stroke="#64748b" stroke-width="2.5"/>
+
+  <!-- Step 3 -->
+  <rect x="444" y="30" width="175" height="145" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="531" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">3. 清醒静息</text>
+  <text x="531" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2–3 分钟</text>
+  <text x="531" y="118" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="600">绝不要看手机</text>
+  <text x="531" y="138" text-anchor="middle" font-size="12" fill="#334155">安静休息或泡茶</text>
+</svg>

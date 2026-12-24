@@ -1,0 +1,77 @@
+---
+platform: coursera
+course: Learning How to Learn
+video: How to Remember More: AI-Powered Flashcards with Spaced Repetition
+url: https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition
+duration: 6:29
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:00] When you're trying to learn, your tendency can be to re-read what you're learning, or
+[0:07] highlight or underline.
+[0:09] But the best way to learn involves what researchers call retrieval practice.
+[0:16] Here's what's happening in your brain when you learn something, anything.
+[0:22] You're creating links between neurons in long-term memory.
+[0:28] Each time you retrieve those ideas from your own mind, you're strengthening those sets
+[0:36] of links.
+[0:37] Hundreds of studies have shown that retrieval practice—that is, retrieving the ideas from
+[0:45] your own mind—is the best approach to learning.
+[0:50] Retrieval practice not only builds memory, but also significantly boosts your conceptual
+[0:57] understanding.
+[1:00] The most effective form of retrieval practice?
+[1:04] Flashcards with spaced repetition.
+[1:07] You can use AI tools like GPT, NotebookLM, and CLOD to generate personalized flashcards.
+[1:17] More than ever, the flashcard landscape is rich with newer options besides those perennial
+[1:27] favorites like Quizlet or Anki.
+[1:31] But here's the key.
+[1:33] Whatever app you choose, make sure it uses a spaced repetition algorithm for scheduling.
+[1:42] This isn't just a nice-to-have feature.
+[1:46] It's based on cognitive science and plenty of empirical evidence.
+[1:53] Spaced repetition algorithms schedule your flashcard practice at the best interval to
+[1:59] help combat your natural tendency to forget.
+[2:04] When you rate how easily you recalled an answer, you're giving the algorithm crucial data
+[2:12] about that memory's strength.
+[2:16] The system then gives you that card again just before it predicts you'll forget.
+[2:23] With each retrieval, you strengthen your memory for that concept.
+[2:30] A spaced repetition algorithm is helpful in several important ways.
+[2:37] First, the algorithm handles all the scheduling, so cards automatically appear when needed.
+[2:46] No mental overhead for you.
+[2:49] Second, you'll practice fewer cards daily because the system is intelligently spacing
+[2:56] them out.
+[2:58] Most importantly, this timing creates what psychologists call a desirable difficulty.
+[3:07] That sweet spot where struggling to recall actually strengthens your long-term memory.
+[3:16] Here's a challenge you probably experienced with traditional flashcards.
+[3:21] Sometimes when you're struggling to remember something, just seeing the right answer isn't
+[3:28] enough.
+[3:30] Maybe you're studying and you see a question you know you should remember, but you're
+[3:34] drawing a blank.
+[3:36] The other side of the flashcard shows you the correct answer, but that isolated fact
+[3:43] doesn't help you understand why it's the answer or how it connects to everything else
+[3:49] you've been learning.
+[3:51] I've been experimenting with a platform called smarterhumans.ai.
+[3:59] It tackles this problem in an interesting way.
+[4:03] Instead of just showing you isolated answers, every flashcard is deep-linked directly to
+[4:11] the exact location where you learned that content.
+[4:15] So instead of just staring at an answer and feeling confused, you can click a button and
+[4:24] instantly jump back to the exact section of your textbook, video, or notes where that
+[4:30] concept was originally explained in full context.
+[4:36] SmarterHumans.ai also has a browser extension for creating flashcards from web pages or
+[4:42] YouTube videos.
+[4:44] And I can import my Kindle highlights to make flashcards.
+[4:50] I can also create AI-generated summary notes, and there's a note-taking section where I
+[4:56] can create flashcards deep-linked to my own notes.
+[5:02] Let me show you how this works in practice.
+[5:05] You can see how I have the browser extension pinned to the browser bar.
+[5:12] I'll click it to open it up and generate a set of flashcards from one of my Coursera videos.
+[5:19] Later, when you are practicing memory retrieval with one of these flashcards, if you struggle
+[5:27] to recall the answer, you can click the source button and the source video will open at the
+[5:33] relevant time where the content of the flashcard is discussed.
+[5:39] The beauty of this approach is that you're not just memorizing isolated facts.
+[5:46] You're building rich, interconnected knowledge networks.
+[5:51] Each time you return to the original context, you're strengthening not just that specific
+[5:58] memory but all the related concepts around it.
+[6:03] The key takeaway here isn't necessarily any particular platform, but the principle.
+[6:12] Retrieval practice with spaced repetition is your most powerful learning tool.
+[6:18] If you can link that practice back to rich context, you're building the kind of deep
+[6:25] understanding that actually sticks.

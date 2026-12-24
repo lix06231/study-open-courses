@@ -1,0 +1,153 @@
+---
+platform: deeplearning-ai
+course: AI for Everyone
+video: Week 1 Introduction
+url: https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction
+duration: 8:27
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:03] Welcome to AI for everyone.
+[0:05] AI is changing the way we work and live.
+[0:09] And this non-technical course will teach you how to navigate the rise of AI.
+[0:13] Whether you want to know what's behind the buzz words, or whether
+[0:18] you want to perhaps use AI yourself, either in a personal context,
+[0:22] or in a corporation, or other organization,
+[0:25] this course will teach you how.
+[0:26] And if you want to understand how AI is affecting society and
+[0:30] how you can navigate that, you also learn that from this course.
+[0:34] In this first week, we'll start by cutting through the hype and
+[0:38] giving you a realistic view of what AI really is.
+[0:41] Let's get started.
+[0:44] Many experts agree that AI will create a huge amount of value.
+[0:48] For example, according to a study by McKinsey Global Institute,
+[0:51] AI will create an additional 13 to 22 trillion US dollars of
+[0:56] value annually by the year 2033.
+[0:59] Of this 13 to 22 trillion, 3 to 4 trillion dollars is
+[1:04] predicted to come from what's called generative AI,
+[1:07] which is a relatively new type of AI technology that can produce
+[1:11] high quality content, specifically text, images and audio.
+[1:14] But the larger portion of value will be from other forms of
+[1:17] AI than generative AI.
+[1:19] For example, a technology called supervised learning.
+[1:22] We'll focus more on these other, more
+[1:24] natural types of AI technology in this course.
+[1:27] AI is already creating tremendous amounts of value in the software industry,
+[1:31] and the McKinsey study points out that a lot of the value
+[1:35] to be created in the future lies outside the software industry.
+[1:39] For example, in sectors such as retail, travel, transportation, automotive, materials, manufacturing,
+[1:45] and so on.
+[1:46] I should have a hard time thinking of an industry that I
+[1:50] don't think AI will have a huge impact on in the next several years.
+[1:53] My friends and I used to challenge each other to name an
+[1:56] industry where we don't think AI will have a huge impact.
+[1:59] And my best example was the hairdressing industry because, you know, how
+[2:04] do you use AI or robotics to automate hairdressing?
+[2:07] But I once said this on stage and one of my friends
+[2:10] who is a robotics professor was in the audience that day,
+[2:13] and she actually stood up and she looked at me in the
+[2:15] eye and she said,
+[2:16] you know, Andrew, most people's hairstyles I couldn't get a robot to
+[2:19] cut their hair that way.
+[2:21] But she looked me and said, your hairstyle, Andrew, that a robot can do.
+[2:26] There's a lot of excitement, but also a lot of unnecessary hype about AI.
+[2:31] One of the reasons for this is because AI is actually two separate ideas.
+[2:36] A large amount of the value we see from AI today is
+[2:41] artificial narrow intelligence or ANI.
+[2:43] These are AIs that do one thing such as a smart speaker
+[2:46] or a self-driving car or AI for farming and factories.
+[2:49] web search or AI applications in farming or in the factory.
+[2:53] These types of AI are one trick ponies, but when you find
+[2:57] the appropriate trick, this can be incredibly valuable.
+[3:00] With the rise of generative AI, things like ChatGPT and Bard, we're
+[3:04] also starting to see AI that's a bit more general purpose.
+[3:08] For example, ChatGPT can be a copy editor, brainstorming partner, text summarizer,
+[3:13] and help with many other tasks.
+[3:16] These models have been an exciting development and is further expanding what
+[3:20] we can now do with AI.
+[3:22] In addition, AI also refers to the concept of AGI or artificial general intelligence.
+[3:30] This is a goal of building AI that can
+[3:32] to do any intellectual task that a human can or maybe even
+[3:36] be super intelligent and do even more things than any human can.
+[3:40] I'm seeing tons of progress in ANI artificial narrow intelligence as well
+[3:45] as on generative AI.
+[3:47] And it feels like AI research is slowly taking baby steps, tiny
+[3:51] baby steps toward AGI, which is exciting.
+[3:54] But realistically, we're still very far from AGI or artificial general intelligence.
+[3:59] Unfortunately, the rapid progress in ANI and generative AI, which are incredibly
+[4:04] valuable, that has caused people to conclude that there's a lot of
+[4:08] progress in AI,
+[4:09] which is actually true, but that in turn has caused people to
+[4:12] falsely think that we might be on the
+[4:14] verge of AGI as well,
+[4:16] which is leading to some overblown and unnecessary fears about evil sentient
+[4:21] robots coming to take over humanity.
+[4:23] I think AGI is an exciting goal for researchers to work on,
+[4:26] but it'll take multiple technological breakthroughs before we get there.
+[4:30] And it may be decades, maybe even hundreds of years.
+[4:33] I hope, but I'm not sure if we will get there in our lifetimes.
+[4:37] But given how far away AGI is, I think there is no
+[4:41] need to unduly anxiety about it.
+[4:43] In this week, you learn what ANI can do and how to
+[4:47] apply them to your problems.
+[4:49] Later in this course, you also see some case studies of how
+[4:53] ANI, these one trick ponies, can be used to build really valuable applications.
+[4:57] applications such as smart speakers and self-driving cars.
+[5:00] In detail, in this week, you'll learn what is AI.
+[5:03] You may have heard of machine learning and the next video will
+[5:07] teach you what is machine learning.
+[5:09] You also learn what is data and what types of data are
+[5:14] valuable, but also what types of data are not valuable.
+[5:18] You learn what it is that makes a company an AI company
+[5:22] or an AI first company,
+[5:23] so that perhaps you can start thinking if there are ways to
+[5:28] improve your company or other organizations ability to use AI.
+[5:31] And importantly, you also learn this week what machine learning can and cannot do.
+[5:38] In our society,
+[5:39] newspapers as well as research papers tend to talk only about the
+[5:44] success stories of machine learning and AI.
+[5:46] and we hardly ever see any failure stories because they just aren't
+[5:50] as interesting to report on.
+[5:51] But for you to have a realistic view of what AI and
+[5:55] what machine learning can and cannot do,
+[5:57] I think is important that you see examples of both, so that
+[6:01] you can make more accurate judgments about what you may and maybe
+[6:06] should not try to use these technologies for.
+[6:09] Finally, a lot of the recent rise of machine learning has been
+[6:13] driven through the rise of deep learning, sometimes also called neural networks.
+[6:17] In the final two optional videos of this week, you can also see
+[6:22] see an intuitive explanation of deep learning so that you will better
+[6:27] understand what they can do, particularly for a set of narrow A
+[6:32] and I toss.
+[6:33] So, that's what you learn this week. And by the end of
+[6:37] this week, you have a sense of AI technologies and what they
+[6:40] can and cannot do.
+[6:42] In the second week, you learn how these AI technologies can be
+[6:46] used to build valuable projects.
+[6:48] You learn what it feels like to build an AI project, as
+[6:52] well as what you should do to make sure you select projects
+[6:56] that are technically feasible as well as valuable to you or your
+[7:00] business or other organization.
+[7:01] After learning what it takes to build AI projects,
+[7:05] In the third week, you'll learn how to build AI in your company.
+[7:09] In particular, if you want to take a few steps toward making
+[7:13] your company good at AI, you'll see the AI transformation playbook
+[7:17] and learn how to build AI teams and also build complex AI products.
+[7:23] Finally, AI is having a huge impact on society.
+[7:27] In the fourth and final week, you learn about how AI systems
+[7:32] can be biased and how to diminish or eliminate such biases.
+[7:37] You'll also learn how AI is affecting developing economies and how AI
+[7:41] is affecting jobs and be better able to navigate this rise of AI.
+[7:47] for yourself and for your organization.
+[7:50] By the end of this four week course, you'll be more knowledgeable
+[7:55] and better qualified than even the CEOs of most large companies
+[7:59] in terms of your understanding of AI technology, as well as your
+[8:04] ability to help yourself or help your company or other organization navigate
+[8:08] the rise of AI.
+[8:09] And so I hope that after this course, you'll be in a
+[8:13] position to provide leadership to others as well as they navigate these issues.
+[8:18] Now, one of the major technologies driving the recent rise of AI
+[8:23] is machine learning.
+[8:25] But what is machine learning?
+[8:27] Let's take a look in the next video.

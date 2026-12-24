@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 250" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="340" height="250" fill="#fff"/>
+  <line x1="44" y1="212" x2="328" y2="212" stroke="#18201d" stroke-width="1.5"/>
+  <line x1="44" y1="212" x2="44" y2="16" stroke="#18201d" stroke-width="1.5"/>
+  <text x="328" y="234" font-size="14" text-anchor="end" fill="#18201d">数据量 →</text>
+  <text x="22" y="114" font-size="14" text-anchor="middle" fill="#18201d" transform="rotate(-90 22 114)">性能 →</text>
+  <path d="M46,204 C 90,160 120,148 320,146" fill="none" stroke="#64706b" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M46,206 C 110,150 170,120 320,112" fill="none" stroke="#9b5d27" stroke-width="2.5"/>
+  <path d="M46,208 C 130,140 200,96 320,78" fill="none" stroke="#2f6fb0" stroke-width="2.5"/>
+  <path d="M46,210 C 150,140 230,70 320,28" fill="none" stroke="#146c5a" stroke-width="3"/>
+  <text x="322" y="162" font-size="13" text-anchor="end" fill="#64706b">传统 AI</text>
+  <text x="322" y="128" font-size="13" text-anchor="end" fill="#9b5d27">小型神经网络</text>
+  <text x="322" y="96" font-size="13" text-anchor="end" fill="#2f6fb0">中型神经网络</text>
+  <text x="250" y="40" font-size="13" text-anchor="end" fill="#146c5a">大型神经网络</text>
+</svg>

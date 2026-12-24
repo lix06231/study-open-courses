@@ -1,0 +1,107 @@
+# Non-technical explanation of deep learning (Part 1, optional) · 7:05
+# https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)
+0:03 The terms deep learning and neural network are used almost interchangeably in AI.
+0:08 And even though they're great for machine learning, there's also been a
+0:12 bit of hype and a bit of mystique about them.
+0:15 This video will demystify deep learning so that you have a sense
+0:19 of what deep learning and neural networks really are.
+0:23 Let's use an example from demand prediction.
+0:26 Let's say you run a website that sells t-shirts and you want
+0:30 to know based on how you price the t-shirts, how many units
+0:34 you expect to sell. How many t-shirts you expect to sell.
+0:37 You might then create a data set like this where the higher
+0:41 the price of the t-shirt, the lower the demand.
+0:44 So you might fit a straight line to this data, showing that
+0:48 as the price goes up, the demand goes down.
+0:51 Now, demand can never go below zero, so maybe you say that
+0:55 the demand will flatten out at zero and beyond a certain point,
+0:59 you expect, you know, pretty much no one to buy any t-shirts.
+1:03 It turns out this blue line is maybe the simplest possible neuro network.
+1:09 You have as
+1:10 input the price A
+1:13 and you want it to output the estimated demand B.
+1:18 So the way you would draw this as a neural network is
+1:21 that the price will be input to this
+1:24 little round thing there, and this little round thing outputs the estimated demand.
+1:32 In the terminology of AI, this little round thing here is called a neuron,
+1:38 or sometimes it's called an artificial neuron.
+1:42 And all it does is compute this blue curve.
+1:46 that I've drawn here on the left.
+1:48 This is maybe the simplest possible neural network with a single artificial
+1:53 neuron that just inputs the price and outputs the estimated demand.
+1:58 If you think of this orange circle, this artificial neuron as a
+2:02 little Lego brick, all that a neural network is is if you
+2:06 take a lot of these Lego bricks and stack them on top
+2:10 of each other until you get a big power, a big network
+2:14 of these neurons.
+2:15 Let's look at a more complex example.
+2:17 Suppose that instead of knowing only the price of the t-shirt,
+2:21 t-shirts, you also
+2:22 have the shipping cost that the customers will have to pay to
+2:27 get the t-shirts.
+2:28 Maybe you spend more or less on marketing in a given week.
+2:33 And you can also make the t-shirt out of a thick, heavy,
+2:38 expensive cotton or a much cheaper, more lightweight material.
+2:41 These are some of the factors that you think will affect the
+2:46 demand for your t-shirts.
+2:48 Let's see what a more complex neural network might look like.
+2:51 You know that your customers care a lot about affordability.
+2:55 So, let's
+2:56 say you have one neuron and let me draw this one in
+3:01 blue whose job it is to estimate
+3:03 the affordability of the t-shirts.
+3:07 And because affordability, and so affordability is mainly a function of the
+3:12 price of the shirt and of the shipping cost.
+3:15 A second thing that will affect the demand for your t-shirts is awareness.
+3:19 How much are consumers aware that you're selling this t-shirt?
+3:23 So the main thing that affects awareness is going to be your marketing.
+3:30 So, let me draw here a second
+3:32 artificial neuron that inputs
+3:34 your marketing budget, how much you spent on marketing,
+3:37 and outputs how aware are consumers of your t-shirt.
+3:43 Finally, the perceived quality of your product will also affect demand.
+3:48 And perceived quality would be affected by marketing, if the marketing tries
+3:52 to convince people this is a high quality t-shirt,
+3:56 and sometimes the price of something also affects perceived quality.
+4:01 So I'm going to draw here a third artificial neuron that inputs price, marketing,
+4:07 marketing and material and tries to estimate the perceived quality of your t-shirts.
+4:18 Finally, now that the earlier neurons, these three blue neurons have figured
+4:23 out how affordable, how much consumer awareness and what's the perceived quality,
+4:29 you can then have one more neuron over here that takes as
+4:34 input these three factors and outputs the estimated demand.
+4:38 So, this is a neural network and its job is to learn
+4:43 to map from these four inputs, that's the input A, to the
+4:50 output B to demand.
+4:52 So it learns this input output or A to B mapping.
+4:57 This is a fairly small neural network with just four artificial neurons.
+5:02 In practice, neural networks use today are much larger, with easily thousands,
+5:06 tens of thousands or even much larger than that numbers of neurons.
+5:11 Now, there's just one final detail of this description that I want
+5:15 to clean up, which is that in the
+5:18 When I described a neural network, it was as if you had
+5:23 to figure out that the key factors are affordability, awareness and perceived quality.
+5:28 One of the wonderful things about using neural networks is that to
+5:32 train a neural network, in other words, to build a machine learning
+5:36 system using a neural network, all you have to do is give
+5:40 it the input A and the output B and it figures out
+5:43 all of the things in the middle by itself.
+5:46 So, to build a neural network, what you would do is feed
+5:51 it lots of data with the inputs.
+5:54 A and have a neural network that just looks like this with
+5:59 a few blue neurons feeding to a yellow output neuron.
+6:02 And then you have to given data with the demand B as well.
+6:06 And is the software's job to figure out what these blue neurons
+6:12 should be computing so that it can completely automatically learn the most
+6:17 accurate possible function mapping from the input A to the output B.
+6:22 And it turns out that if you give this enough data and
+6:25 train a new network that is big enough, this can do an incredible job.
+6:29 do a good job mapping from inputs A to outputs B.
+6:33 So, that's a neural network.
+6:35 It's a group of artificial neurons, each of which computes a relatively simple function,
+6:41 but when you stack enough of them together, like Lego bricks, they
+6:45 can compute incredibly complicated functions that give you very accurate mappings from
+6:49 the input A to the output B.
+6:51 Now, in this video, you saw an example of neural networks applied
+6:56 to demand prediction.
+6:57 Let's go on to the next video to see a more complex
+7:01 example of neural networks applied to face recognition.

@@ -1,0 +1,180 @@
+---
+platform: deeplearning-ai
+course: AI for Everyone
+video: The terminology of AI
+url: https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai
+duration: 9:54
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:03] You might have heard terminology from AI such as machine learning or
+[0:07] data science or neural networks or deep learning.
+[0:10] What do these terms mean?
+[0:11] In this video, you'll see what is this terminology of the most
+[0:15] important concepts of AI so that you will speak with others about
+[0:18] it and start thinking how these things could apply in your business.
+[0:21] Let's get started.
+[0:23] Let's say you have a housing data set like this with the
+[0:26] size of the house, number of bedrooms, number of bathrooms, whether the
+[0:30] house is newly renovated as well as the price.
+[0:32] If you want to build a mobile app to help people price
+[0:37] houses, so this would be the input A and this would be
+[0:41] the output B, then this would be a machine learning system.
+[0:45] In particular, it'll be one of those machine learning systems that learns
+[0:49] input to output or A to B mappings.
+[0:53] So, machine learning often results in a running AI system.
+[0:57] So there's a piece of software that any time of day, anytime
+[1:01] of night, can automatically input A, these uh properties of a house
+[1:05] and outputs B.
+[1:06] So, if you have an AI system running, serving dozens or hundreds
+[1:11] of thousands or millions of users, that's usually a machine learning system.
+[1:15] In contrast, here's something else you might want to do, which is
+[1:20] to have a team analyze your data set in order to gain insights.
+[1:25] So, a team might come up with a conclusion like, hey, did
+[1:28] you know, if you have two houses of a similar size, of
+[1:31] a similar square footage, if the house has three bedrooms, then they
+[1:35] cost a lot more than a house of two bedrooms, even if the square
+[1:39] footage is the same. Or did you know that newly renovated homes
+[1:42] have a 15% premium and this could help you make decisions such as
+[1:47] given a similar square footage, do you want to build a two
+[1:51] bedroom or three bedroom size in order to maximize value?
+[1:54] Or is it worth an investment to renovate a home in the
+[1:57] hope that the renovation increases the price you can sell a house for.
+[2:01] So, these will be examples of data science projects.
+[2:05] where the output of a data science project is a set of
+[2:08] insights that can help you make business decisions, such as what type
+[2:11] of house to build or whether to invest in renovation.
+[2:15] The boundaries between these two terms, machine learning and data science, are
+[2:21] actually a little bit fuzzy and these terms are not used consistently
+[2:25] even in industry today.
+[2:27] But what I'm giving here is maybe the most
+[2:29] commonly used definitions of these terms, but you will not find universal
+[2:34] adherence to these definitions.
+[2:36] To formalize these two notions a bit more, machine learning is
+[2:41] the field of study that gives computers the ability to learn without
+[2:45] being explicitly programmed.
+[2:46] This is a definition by Arthur Samuel many decades ago.
+[2:50] Arthur Samuel was one of the pioneers of machine learning who was
+[2:54] famous for building a checkers playing program that could play checkers
+[2:57] even better than he himself, the inventor could play the game.
+[3:02] So, a machine learning project will often result in a piece of software
+[3:07] that runs that outputs B given A.
+[3:12] In contrast, data science
+[3:14] is the science of extracting knowledge and insights from data.
+[3:18] And so the output of a data science project is often a slide deck.
+[3:24] The PowerPoint presentation that summarizes conclusions for executives to take business actions
+[3:29] or that summarizes conclusions for a product team to decide how to
+[3:34] improve a website.
+[3:36] Let me give an example of machine learning versus data science in
+[3:40] the online advertising industry.
+[3:42] Today the large ad platforms all have a piece of AI that
+[3:45] quickly tells them what's the ad you are most likely to click on.
+[3:49] So that's a machine learning system and this turns out to be incredibly lucrative.
+[3:53] AI system that inputs information about you and about the ad and
+[3:56] outputs, will you click on this or not.
+[3:58] These systems are running 24/7 and these are machine learning systems that
+[4:02] drive ad revenue for these companies.
+[4:04] So this is a piece of software that runs. In contrast, I've also done
+[4:08] data science projects in the online advertising industry.
+[4:11] If analyzing data tells you for example that the travel industry is
+[4:15] not buying a lot of ads, but if you send more sales
+[4:19] people to sell as the travel companies, you could convince them to
+[4:23] use more advertising.
+[4:24] Then that would be an example of a data science project, the
+[4:28] data science conclusion, the results and the executives deciding to ask the
+[4:32] sales team to spend more time reaching out to the travel industry.
+[4:36] So, even in one company, you may have different machine learning and
+[4:39] data science projects, both of which can be incredibly valuable.
+[4:43] You may have also heard of deep learning.
+[4:46] So, what is deep learning?
+[4:48] Let's say you want to predict housing prices.
+[4:51] You want to price houses, so you might have an input that
+[4:54] tells you the size of the house, number of bedrooms, number of
+[4:57] bathrooms, and whether it's newly renovated.
+[4:59] One of the most effective ways to price houses given this input
+[5:02] A would be to feed it to this thing here in order
+[5:06] to have it output the price.
+[5:08] This big thing in the middle is called a neural network and
+[5:12] sometimes we also call it an artificial neural network.
+[5:14] And that's to distinguish it from the neural network that is in your brain.
+[5:18] So, the human brain is made up of neurons, and so when
+[5:22] we say artificial neural network, that's just to emphasize that this is
+[5:26] not the biological brain, but it's just a piece of software.
+[5:30] And what a neural network does or an artificial neural network does
+[5:35] is takes this input A, which is all of these four things,
+[5:40] and then output B, which is the estimated price of the house.
+[5:45] Now, in a later optional video this week, I'll
+[5:48] I'll show you more what this artificial neural network really is.
+[5:53] But all of human cognition is made up of neurons in your
+[5:57] brain passing electrical impulses, passing little messages to each other.
+[6:01] And when we draw a picture of an artificial neural network, there's
+[6:05] a very loose analogy to the brain, and these little circles are
+[6:08] called artificial neurons or just neurons for short.
+[6:11] They'd also pass messages from neurons to each other.
+[6:14] And this big artificial neural network is just a big mathematical equation
+[6:20] that tells it, given the inputs A, how do you compute the price B?
+[6:26] In case it seems like there are a lot of details here,
+[6:29] don't worry about it, we'll talk more about these details later.
+[6:32] But the key takeaways are that a neural network is a very
+[6:37] effective technique for learning.
+[6:38] A to B or input output mappings.
+[6:40] And today the terms neural network and deep learning are used almost
+[6:45] interchangeably. They mean essentially the same thing.
+[6:47] Many decades ago, this type of software was called a neural network,
+[6:51] but in recent years, we found that, you know, deep learning was
+[6:54] just a much better sounding brand.
+[6:56] And so that for better or worse is the term that's been
+[6:59] taken off recently.
+[7:00] So, what do neural networks or artificial neural networks have to do
+[7:05] with the brain?
+[7:06] It turns out almost nothing.
+[7:08] Neural networks were originally inspired by the brain, but the details of
+[7:12] how they work are almost completely unrelated to how biological brains work.
+[7:16] So, I should be very cautious today about making any analogies between
+[7:20] artificial neural networks and the biological brain, even though there was some
+[7:24] loose inspiration there.
+[7:26] So, AI has many tools.
+[7:28] many different tools.
+[7:29] In this video, you learned about what are machine learning and data science,
+[7:34] and also what is deep learning and what's a neural network.
+[7:39] You may also hear in the media other buzz words like generative
+[7:44] AI, unsupervised learning, reinforcement learning, graphical models, planning, knowledge graphs, and so on.
+[7:49] You don't need to know what all of these other terms mean,
+[7:52] but these are just other tools for getting AI systems to make
+[7:56] computers act intelligently.
+[7:57] I'll try to give you a sense of what some of these
+[8:00] terms mean in later videos as well.
+[8:02] But the most important tools and terms I hope you remember from
+[8:06] this are machine learning and data science,
+[8:09] as well as deep learning and neural networks, which are a very
+[8:13] powerful way to do machine learning and sometimes data science.
+[8:17] If I were to draw a Venn diagram showing how all these
+[8:20] concepts fit together, this is what it might look like.
+[8:23] AI is this huge set of tools for making computers behave intelligently.
+[8:29] Of AI, the biggest subset is probably tools from machine learning, but
+[8:34] AI does have other tools than machine learning, such as some of
+[8:38] these buzz words are listed at the bottom.
+[8:42] And of machine learning, the part of machine learning that's most important
+[8:47] these days is neural networks or deep learning,
+[8:50] which is a very powerful set of tools for carrying out supervised
+[8:53] learning or A-to-B mappings, as well as some other things, but there
+[8:57] are also other machine learning tools that are not just deep learning tools.
+[9:01] So, how does data science fit into this picture? There is inconsistency
+[9:06] in how the terminology is used.
+[9:07] some people will tell you data science is a subset of AI,
+[9:10] some people will tell you AI is a subset of data science.
+[9:13] So it depends a bit on who you ask.
+[9:14] But I would say that data science is maybe a cross-cutting subset
+[9:19] of all of these tools
+[9:21] that uses many tools from AI machine learning and deep learning, but
+[9:26] has some other separate tools as well
+[9:28] that solves a very set of important problems in driving business insights.
+[9:33] In this video, you saw what is machine learning, what is data science,
+[9:38] and what is deep learning and neural networks.
+[9:40] I hope this gives you a sense of the most common and
+[9:44] important terminology used in AI,
+[9:45] and then you can start thinking about how these things might apply
+[9:49] to your company.
+[9:50] Now, what does it mean for a company to be good at AI?
+[9:54] Let's talk about that in the next video.

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" font-family="sans-serif">
+  <rect width="600" height="400" fill="#fff"/>
+  <g font-size="20" fill="#333" text-anchor="end">
+    <text x="105" y="66">价格</text>
+    <text x="105" y="156">运费</text>
+    <text x="105" y="246">营销</text>
+    <text x="105" y="336">材料</text>
+  </g>
+  <g stroke="#888" stroke-width="2" fill="none">
+    <line x1="112" y1="60" x2="262" y2="85"/>
+    <line x1="112" y1="150" x2="262" y2="85"/>
+    <line x1="112" y1="240" x2="262" y2="200"/>
+    <line x1="112" y1="60" x2="262" y2="315"/>
+    <line x1="112" y1="240" x2="262" y2="315"/>
+    <line x1="112" y1="330" x2="262" y2="315"/>
+    <line x1="318" y1="85" x2="462" y2="200"/>
+    <line x1="318" y1="200" x2="462" y2="200"/>
+    <line x1="318" y1="315" x2="462" y2="200"/>
+  </g>
+  <g fill="#aed6f1" stroke="#2e86c1" stroke-width="3">
+    <circle cx="290" cy="85" r="28"/>
+    <circle cx="290" cy="200" r="28"/>
+    <circle cx="290" cy="315" r="28"/>
+  </g>
+  <circle cx="490" cy="200" r="28" fill="#f9e79f" stroke="#b7950b" stroke-width="3"/>
+  <g font-size="18" fill="#1b4f72" text-anchor="middle">
+    <text x="290" y="40">可负担性</text>
+    <text x="290" y="252">认知度</text>
+    <text x="290" y="368">感知质量</text>
+  </g>
+  <text x="490" y="252" font-size="20" fill="#7d6608" text-anchor="middle">需求</text>
+</svg>

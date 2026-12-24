@@ -1,0 +1,52 @@
+---
+platform: youtube
+course: Codebasics - Deep Learning Tutorials
+video: Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras & Python)
+url: https://www.youtube.com/watch?v=yfsTZbwgMSE
+duration: 5:22
+language: en
+source: auto
+fetched: 2026-11-26
+---
+[0:00] 2003 i implemented back propagation algorithm in c plus plus and that was my college
+[0:06] last year project so the neural net network concepts have been there for many many years so why is it that in last few years deep
+[0:15] learning is picking up and it is becoming so much popular in this video we are going to discuss few reasons on why it is taking off number one reason
+[0:24] is the growth in the volume of data if you look at any business nowadays they have some kind of idea adoption
+[0:32] they will be using some software to manage their business they will also be having mobile app this wasn't the case a few years back
+[0:40] and because of that the business transaction data the volume of that data is increasing
+[0:48] also in social media so many people are posting their content that photos their likes dislikes and so on
+[0:55] and because of the growth in the social media data it has become possible to do many interesting things such as a twitter
+[1:03] sentiment analysis so deep learning works better if the volume of data is higher
+[1:12] that's the general principle behind neural networks that you need to have a huge volume of data and since the volume of data has grown up in terms of business
+[1:20] and personal data it makes sense to do deep learning now number two reason
+[1:27] is advancement in hardware back in 2003 my laptop had only 500 megabyte ram 500 or even
+[1:34] less than that and it used to take hours to run my uh deep learning job nowadays same job i can run on my computer within seconds
+[1:43] so computer hardware has advanced so much also we have come up with a specialized hardware such as
+[1:50] gpu and tpu when you talk about gpu of course the name that comes to your mind is nvidia i used to work for nvidia and
+[1:57] i've seen the evolution of gpus gpus are awesome when you want to run computation in parallel and deep
+[2:07] learning is perfect for that so you can run your deep learning job on nvidia gpus also tpu is
+[2:15] tensorflow processing unit it is something that google has started building recently and
+[2:22] there also you can learn a deep learning job uh so so much easily so all these gpus
+[2:29] tpus and computer hardware advancements are making it possible for normal people like you and me
+[2:36] where we can run our jobs either locally on computer or in the cloud third reason is python and
+[2:44] open source ecosystem this is probably the most important reason previously when i was doing deep learning back in 2003 it was c
+[2:52] plus plus and it is hard to write programs in c plus you need to be a software engineer but python is very very easy programming language to
+[3:01] learn even a student who is in the fifth grade can learn python so nowadays what's happening is many methods mathematicians or people from
+[3:10] statistics background if they don't know programming they can learn python in few days and they can write deep learning programs this was
+[3:18] not possible before c plus plus java these are these are the programming languages which are hard to learn
+[3:25] and python is so easy that is making uh it possible that any person can come in he can he or she can learn programming
+[3:33] in few days and can start doing uh deep learning if you have math and statistics background the other thing is the deep learning of
+[3:41] frameworks such as pytorch and tensor tensorflow pytorch is by facebook tensorflow is by google
+[3:49] so these frameworks are something that you can install on your computer for free and then you can start writing a programs which makes use of neural
+[3:57] networks the other reason that deep learning is advancing is uh because of cloud nowadays if you
+[4:06] don't have gpu or tpu you can rent a server on cloud and you can run deep learning job on the cloud so you don't need to invest
+[4:13] in um hardware right you because if you buy less gpu tpu or a heavy computer it you might have to spend a lot of money
+[4:22] but nowadays if you want to play with it just rent a computer on cloud and you can run it there so the entry barrier overall
+[4:29] is becoming less and less both in terms of cost as well as uh in terms of learning curve
+[4:36] and nowadays we are living in an ai boom where every company every business wants to do
+[4:43] artificial intelligence and ai google announced that they are going from mobile first to ai first approach
+[4:50] and every big companies are not following their footsteps if you are not in machine learning or ai you are kind of running behind so
+[4:58] that's what uh majority of uh the business executives they they want to invest money into artificial intelligence and machine
+[5:06] learning and that further accelerates the growth of deep learning so these are some of the reasons why deep learning is taking off
+[5:15] in the next video we are going to look into what is neural network so i will use a simple analogy and explain you
+[5:22] what exactly is neural network

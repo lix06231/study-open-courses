@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning How to Learn · 第 1 模块 · 每日学习版</title>
+<style>
+:root{
+  --ink:#18201d; --muted:#64706b; --paper:#fbfaf6; --panel:#f0eee6; --line:#d9ddd6;
+  --accent:#146c5a; --accent-soft:#dff1ea; --warm:#9b5d27; --warm-soft:#f8eadc;
+  --bad:#a63d32; --bad-soft:#f7e3df;
+  --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  --sans:Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans)}
+button{font:inherit;color:inherit}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.1rem 5rem}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(251,250,246,.96);border-bottom:1px solid var(--line)}
+.top-in{max-width:40rem;margin:0 auto;padding:.6rem 1.1rem .55rem}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.brand{font-size:.8rem;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--ink);font-weight:700}
+.bar{height:4px;background:var(--panel);border-radius:2px;margin:.45rem 0 .5rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.1rem}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .8rem;font-size:.85rem;cursor:pointer;position:relative}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.done::after{content:"✓";margin-left:.3rem;color:var(--accent);font-weight:700}
+.tab[aria-selected="true"].done::after{color:#9fe0c9}
+.tab .cnt{display:inline-block;min-width:1.2rem;padding:0 .3rem;margin-left:.3rem;border-radius:999px;background:var(--bad);color:#fff;font-size:.72rem;line-height:1.2rem;text-align:center}
+.tab .cnt:empty{display:none}
+
+/* cover */
+.cover{padding:2.2rem 0 1.4rem;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;font-size:.74rem;margin:0}
+h1{font-family:var(--serif);font-size:1.9rem;line-height:1.3;margin:.5rem 0 .4rem;font-weight:700}
+.sub{color:var(--muted);margin:0 0 1rem;font-size:1rem}
+.how{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;font-size:.93rem}
+.how ol{margin:.3rem 0 0;padding-left:1.2rem}
+.how li{margin:.15rem 0}
+.today{display:block;width:100%;margin-top:1rem;padding:.8rem;border:0;border-radius:.6rem;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+
+/* day */
+.day{padding-top:1.6rem}
+.kicker{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.06em;margin:0}
+h2{font-family:var(--serif);font-size:1.5rem;line-height:1.35;margin:.35rem 0 .7rem}
+.goals{list-style:none;margin:0 0 1.2rem;padding:.75rem 1rem;background:var(--accent-soft);border-radius:.6rem;font-size:.93rem}
+.goals li::before{content:"学完你能 ";color:var(--accent);font-weight:700;font-size:.8rem}
+.goals li+li{margin-top:.2rem}
+.step{margin:1.6rem 0}
+.step-h{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem;margin-bottom:.6rem}
+.step-h .n{display:inline-grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.85rem}
+.step-h .t{margin-left:auto;font-weight:500;color:var(--muted);font-size:.8rem}
+h3{font-family:var(--serif);font-size:1.15rem;margin:1.5rem 0 .4rem;line-height:1.45}
+p{margin:.55rem 0}
+.lesson ul{padding-left:1.2rem;margin:.4rem 0}
+.lesson li{margin:.2rem 0}
+.extra{margin:1rem 0;padding:.75rem 1rem;background:var(--warm-soft);border-radius:.5rem;border:1px solid var(--warm);font-size:.95rem}
+.extra .lab{display:block;font-size:.74rem;font-weight:700;color:var(--warm);letter-spacing:.04em;margin-bottom:.15rem}
+.key{font-weight:700;background:linear-gradient(transparent 62%,#cfeee2 62%)}
+figure{margin:1.1rem -.3rem;padding:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem;background:#fff}
+figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.35rem}
+
+/* recall cards */
+.recall{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.6rem 0}
+.recall .q{font-weight:600;margin:0}
+.recall .tag{font-size:.72rem;color:var(--bad);font-weight:700;display:block;margin-bottom:.15rem}
+.reveal,.rate button,.opt,.copy,.finish,.ghost{cursor:pointer}
+.reveal{margin-top:.5rem;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:.4rem;padding:.3rem .75rem;font-size:.88rem}
+.recall .a{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line);font-size:.95rem}
+.rate{display:flex;gap:.5rem;margin-top:.5rem}
+.rate button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:.4rem;padding:.35rem;font-size:.88rem}
+.rate button.on-ok{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.rate button.on-no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+
+/* quiz */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.85rem 1rem;margin:.7rem 0}
+.quiz .q{font-weight:600;margin:0 0 .5rem}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:.45rem;padding:.55rem .75rem;margin:.35rem 0;font-size:.95rem;line-height:1.5}
+.opt.right{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.explain{margin-top:.5rem;font-size:.93rem;padding:.55rem .75rem;border-radius:.45rem;background:var(--panel)}
+.explain b{display:block}
+
+/* practice */
+textarea{width:100%;min-height:7rem;border:1px solid var(--line);border-radius:.5rem;padding:.7rem;font:inherit;font-size:.95rem;background:#fff;resize:vertical}
+.saved{font-size:.75rem;color:var(--muted);min-height:1.1rem}
+details{border:1px solid var(--line);border-radius:.6rem;background:#fff;margin:.7rem 0}
+details>summary{cursor:pointer;padding:.65rem 1rem;font-weight:700;font-size:.95rem;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"＋";display:inline-block;width:1.2rem;color:var(--accent)}
+details[open]>summary::before{content:"－"}
+details .in{padding:0 1rem .8rem;font-size:.95rem}
+details.deep{background:var(--panel);border-style:dashed}
+details.deep>summary .skip{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:.3rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.internal td:first-child{white-space:nowrap}
+
+/* stuck + finish */
+.stuck{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0;padding:.8rem 1rem;border-radius:.6rem;background:#fff;border:1px solid var(--line);font-size:.92rem}
+.stuck span{flex:1 1 12rem;color:var(--muted)}
+.copy{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:.45rem;padding:.4rem .8rem;font-weight:700;font-size:.88rem}
+.finish{display:block;width:100%;padding:.9rem;border:0;border-radius:.6rem;background:var(--ink);color:#fff;font-weight:800;font-size:1.02rem;margin-top:1.2rem}
+.finish.is-done{background:var(--accent)}
+.next-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.6rem}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:.45rem;padding:.35rem .8rem;font-size:.85rem}
+
+/* mistakes */
+.mist-empty{color:var(--muted);text-align:center;padding:2rem 0}
+.mist{background:#fff;border:1px solid var(--bad);border-radius:.5rem;padding:.7rem 1rem;margin:.6rem 0}
+.mist .from{font-size:.74rem;color:var(--muted)}
+.mist .q{font-weight:600;margin:.15rem 0}
+.mist .a{font-size:.93rem;margin:.25rem 0 .5rem}
+
+.score{font-family:var(--serif);font-size:1.3rem;text-align:center;margin:1rem 0;padding:1rem;background:var(--accent-soft);border-radius:.6rem}
+.internal{margin-top:3rem;border-color:var(--warm)}
+.internal>summary{color:var(--warm)}
+.toast{position:fixed;left:50%;bottom:1.5rem;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(150%);background:var(--ink);color:#fff;padding:.55rem 1rem;border-radius:.5rem;font-size:.9rem;transition:transform .25s;z-index:9}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+.term{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:1.5px dotted var(--accent);cursor:pointer;line-height:inherit}
+.term-note{display:block;list-style:none;font-size:.85rem;color:var(--ink);background:var(--accent-soft);border-radius:.35rem;margin:.3rem 0 .5rem;padding:.35rem .6rem}
+a.src{display:inline-block;background:none;border:0;padding:0 .1rem;margin-left:.35rem;font-size:.75rem;line-height:1.4;color:var(--muted);text-decoration:none;border-bottom:1px dotted #b9c2bd;vertical-align:.12em;overflow-wrap:anywhere;max-width:100%}
+.recap{margin:1.4rem 0 .4rem;padding:.85rem 1rem;border:1.5px solid var(--accent);border-radius:.6rem;background:#fff;font-size:.98rem}
+.recap b{display:block;color:var(--accent);font-size:.8rem;letter-spacing:.06em;margin-bottom:.2rem}
+.lesson ol{padding-left:1.3rem;margin:.4rem 0}
+.lesson ol li{margin:.35rem 0}
+.extra p{margin:0}
+caption{caption-side:bottom}
+.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.brand#prog-text{flex-shrink:0;font-variant-numeric:tabular-nums}
+.wrap{overflow-wrap:anywhere}
+.step-h .n,.step-h .t{flex-shrink:0}
+.tab{min-height:2.75rem}
+.tabs-hint{font-size:.75rem;color:var(--muted);margin:.15rem 0 0}
+.internal:has(.in:empty){display:none}
+@media (max-width:420px){table{table-layout:fixed}.internal td:first-child{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
+[hidden]{display:none!important}
+@media (min-width:720px){body{font-size:17.5px} h1{font-size:2.2rem}}
+@media print{.top,.stuck,.finish,.today,.copy,.reveal,.rate,.internal{display:none!important} [hidden]{display:block!important} .day{break-before:page}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <div class="top-row">
+    <div class="brand"><b>Learning How to Learn · 第 1 模块 · 每日学习版</b></div>
+    <div class="brand" id="prog-text" aria-live="polite"></div>
+  </div>
+  <div class="bar"><i id="prog-bar"></i></div>
+  <div class="tabs" role="tablist" aria-label="学习进度">
+    <button class="tab" role="tab" data-go="home" hidden>开始</button>
+    <button class="tab" role="tab" data-go="1">第 1 天</button>
+    <button class="tab" role="tab" data-go="2">第 2 天</button>
+    <button class="tab" role="tab" data-go="3">第 3 天</button>
+    <button class="tab" role="tab" data-go="4">第 4 天</button>
+    <button class="tab" role="tab" data-go="test" hidden>章末小测</button>
+    <button class="tab" role="tab" data-go="mist" hidden>错题本<span class="cnt" id="mist-cnt"></span></button>
+  </div>
+  <p class="tabs-hint" id="tabs-hint" hidden>横滑切换学习日</p>
+</div></div>
+
+<main class="wrap">
+<section class="pane" data-pane="home">
+  <div class="cover">
+    <p class="eyebrow">Coursera · Learning How to Learn · 中文学习版</p>
+    <h1>大脑是如何学习的：专注、发散、记忆与睡眠</h1>
+    <p class="sub">4 天学完，每天约 18–19 分钟。对应原课第 1 模块 8 段视频，帮你用大脑喜欢的方式学得更省力。</p>
+    <div class="how">
+      <b>每天这样学</b>
+      <ol>
+        <li><b>热身（2 分钟）</b>：第 1 天先猜再学；第 2 天起先回忆昨天一个要点，再对照答案自评。</li>
+        <li><b>今天学（8–9 分钟）</b>：按讲稿分段精读，每段末尾附课程视频出处与时间。</li>
+        <li><b>马上试（3 分钟）</b>：做 2 道易混淆点选择题，选完立刻看依据讲稿的解释。</li>
+        <li><b>用到你身上（5 分钟）</b>：把当天的学习方法落到你正在学的一件事上，随手保存笔记。</li>
+      </ol>
+    </div>
+    <button class="today" id="go-today">开始今天的学习</button>
+  </div>
+</section>
+
+<!-- ==================== 第 1 天 ==================== -->
+<section class="pane day" data-pane="1" hidden>
+  <p class="kicker">第 1 天 · 约 18 分钟</p>
+  <h2>大脑的两种工作模式：专注与发散</h2>
+  <ul class="goals">
+    <li>分清大脑的「专注模式」和「发散模式」各自适合解决什么问题</li>
+    <li>知道为什么卡壳时硬想往往没用，以及怎样主动切换模式</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：先猜一猜<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d1w1" data-day="1">
+      <p class="q">遇到一道怎么想都解不出的难题时，下面哪种做法更符合大脑的工作规律？A. 一直坐在桌前死磕到底；B. 暂时放下，去散步或打个盹，让思绪放松一会儿。</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>更符合大脑规律的是 <b>B</b>。课程指出，大脑有两种根本不同的思维模式——专注模式与发散模式，同一时间似乎只能处于其中一种。面对全新思路的问题时，需要切换到更放松的发散模式去建立新连接。</div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">8 分钟</span></div>
+
+    <h3>两种根本不同的思维模式</h3>
+    <p>当你遇到一道怎么也想不通的问题时，僵尸的做法大概只是不断把脑袋往墙上撞，但活人的大脑要复杂得多。Barbara Oakley 指出，只要了解一点大脑运作的基础知识，学起来就能更轻松、更少受挫。研究者发现，人类拥有两种根本不同的思维模式：一种叫<button class="term" data-def="全神贯注于正在学习或理解的特定内容时的思维状态。">专注模式（Focused mode）</button>，另一种叫<button class="term" data-def="更放松的思维方式，与大脑的一组神经静息状态有关，有助于从全局视角建立新连接。">发散模式（Diffuse mode）</button>。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes" data-label="Introduction to the Focused and Diffuse Modes" data-t="0:00" data-v="01_introduction-to-the-focused-and-diffuse-modes">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes" data-label="Introduction to the Focused and Diffuse Modes" data-t="0:23" data-v="01_introduction-to-the-focused-and-diffuse-modes">出处</a></p>
+    <p>我们对专注模式并不陌生，它就是你全神贯注于自己试图学习或理解的某件事时的状态。但我们对发散模式却没那么熟悉。实际上，这种更放松的思维方式与大脑的一组神经静息状态有关。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes" data-label="Introduction to the Focused and Diffuse Modes" data-t="0:34" data-v="01_introduction-to-the-focused-and-diffuse-modes">出处</a></p>
+
+    <h3>用弹珠台看懂专注与发散</h3>
+    <p>为了理解这两种模式，课程用了弹珠台（pinball）来做类比——顺便一提，隐喻和类比本身就是学习新事物时非常有效的工具。在弹珠台游戏里，拉回弹射器再松手，小球就会弹出去，在橡胶缓冲器之间来回撞击得分。如果我们把弹珠台放进大脑里，专注模式就像蓝色缓冲器排列得非常紧密的弹珠台。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes" data-label="Introduction to the Focused and Diffuse Modes" data-t="0:53" data-v="01_introduction-to-the-focused-and-diffuse-modes">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes" data-label="Introduction to the Focused and Diffuse Modes" data-t="1:18" data-v="01_introduction-to-the-focused-and-diffuse-modes">出处</a></p>
+    <p>在专注模式下，弹珠台上方那片橙色路径代表你已经熟悉的思维模式，比如做简单加法，或者像文学批评、电磁流计算这类更进阶的思考。你起一个念头，念头就会沿着这条熟悉的橙色神经通路顺畅地弹跳移动，就像走在一条铺得很好的熟悉道路上，帮你解决熟悉的问题，或理解与已有知识相关的概念。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes" data-label="Introduction to the Focused and Diffuse Modes" data-t="1:36" data-v="01_introduction-to-the-focused-and-diffuse-modes">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes" data-label="Introduction to the Focused and Diffuse Modes" data-t="2:05" data-v="01_introduction-to-the-focused-and-diffuse-modes">出处</a></p>
+    <p>但如果手头的问题需要全新的想法或方法——也就是你从未思考过的概念——麻烦就来了。这种新思路对应弹珠台底部的一块新神经模式，你既不知道它是什么样子，也不知道它在哪里。更棘手的是，专注模式下那些排列紧密的橡胶缓冲器会挡住你的去路，不管你朝哪个方向试，都会很快被弹回。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes" data-label="Introduction to the Focused and Diffuse Modes" data-t="2:23" data-v="01_introduction-to-the-focused-and-diffuse-modes">出处</a></p>
+    <p>要抵达这种全新的思维模式，你需要切换到发散模式。在发散模式的弹珠台里，蓝色缓冲器之间的距离非常宽。念头一旦出发，就能飞出很远才被缓冲器打断。在发散模式下，你可以从更宏观、全局（big-picture）的视角来看待问题，沿着新路径建立起新的神经连接。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes" data-label="Introduction to the Focused and Diffuse Modes" data-t="3:00" data-v="01_introduction-to-the-focused-and-diffuse-modes">出处</a></p>
+
+    <figure>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMjgwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIj4KICA8cmVjdCB3aWR0aD0iNjQwIiBoZWlnaHQ9IjI4MCIgcng9IjEyIiBmaWxsPSIjZjhmYWZjIi8+CiAgPCEtLSBMZWZ0OiBGb2N1c2VkIE1vZGUgLS0+CiAgPHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iMjg1IiBoZWlnaHQ9IjI0MCIgcng9IjEwIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iMTYyIiB5PSI0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSI+5LiT5rOo5qih5byP77yIRm9jdXNlZO+8iTwvdGV4dD4KICA8dGV4dCB4PSIxNjIiIHk9IjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNDc1NTY5Ij7ok53oibLnvJPlhrLlmajmjpLliJfntKflr4Y8L3RleHQ+CiAgPCEtLSBUaWdodCBibHVlIGJ1bXBlcnMgLS0+CiAgPGcgZmlsbD0iIzI1NjNlYiIgb3BhY2l0eT0iMC44NSI+CiAgICA8Y2lyY2xlIGN4PSI5NSIgY3k9IjEwNSIgcj0iMTAiLz48Y2lyY2xlIGN4PSIxMzAiIGN5PSIxMDUiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTY1IiBjeT0iMTA1IiByPSIxMCIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwNSIgcj0iMTAiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIxMDUiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIxMTIiIGN5PSIxNDAiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTQ3IiBjeT0iMTQwIiByPSIxMCIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjE0MCIgcj0iMTAiLz48Y2lyY2xlIGN4PSIyMTciIGN5PSIxNDAiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSI5NSIgY3k9IjE3NSIgcj0iMTAiLz48Y2lyY2xlIGN4PSIxMzAiIGN5PSIxNzUiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTY1IiBjeT0iMTc1IiByPSIxMCIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE3NSIgcj0iMTAiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIxNzUiIHI9IjEwIi8+CiAgPC9nPgogIDwhLS0gRmFtaWxpYXIgb3JhbmdlIHBhdGh3YXkgLS0+CiAgPHBhdGggZD0iTSAxMDUgOTAgUSAxNDUgMTIyIDE4NSA5MiBRIDIxMCAxMTUgMjI1IDEyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjk3MzE2IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDx0ZXh0IHg9IjE2MiIgeT0iMjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjYzI0MTBjIiBmb250LXdlaWdodD0iNjAwIj7msr/nhp/mgonot6/lvoTpobrnlYXlvLnot7M8L3RleHQ+CiAgPHRleHQgeD0iMTYyIiB5PSIyMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NDc0OGIiPumAguWQiOino+WGs+eGn+aCiemXrumimOaIluaOqOi/m+e7huiKgjwvdGV4dD4KCiAgPCEtLSBSaWdodDogRGlmZnVzZSBNb2RlIC0tPgogIDxyZWN0IHg9IjMzNSIgeT0iMjAiIHdpZHRoPSIyODUiIGhlaWdodD0iMjQwIiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8dGV4dCB4PSI0NzciIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMGYxNzJhIj7lj5HmlaPmqKHlvI/vvIhEaWZmdXNl77yJPC90ZXh0PgogIDx0ZXh0IHg9IjQ3NyIgeT0iNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM0NzU1NjkiPuiTneiJsue8k+WGsuWZqOmXtOi3neW+iOWuvTwvdGV4dD4KICA8IS0tIFdpZGUgYmx1ZSBidW1wZXJzIC0tPgogIDxnIGZpbGw9IiMyNTYzZWIiIG9wYWNpdHk9IjAuODUiPgogICAgPGNpcmNsZSBjeD0iMzg1IiBjeT0iMTA1IiByPSIxMCIvPjxjaXJjbGUgY3g9IjU2NSIgY3k9IjEwNSIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9IjQ3NSIgY3k9IjE0MCIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9IjM4NSIgY3k9IjE4MCIgcj0iMTAiLz48Y2lyY2xlIGN4PSI1NjUiIGN5PSIxODAiIHI9IjEwIi8+CiAgPC9nPgogIDwhLS0gV2lkZSBuZXcgcGF0aHdheSAtLT4KICA8cGF0aCBkPSJNIDM4MCA5MiBMIDQ1NSAxMzAgTCA1NDUgMTAwIEwgNTIwIDE4NSBMIDQwNSAxNjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE2YTM0YSIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjYsNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHRleHQgeD0iNDc3IiB5PSIyMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxNTgwM2QiIGZvbnQtd2VpZ2h0PSI2MDAiPumjnuW+l+abtOi/nOOAgeW7uueri+aWsOi/nuaOpTwvdGV4dD4KICA8dGV4dCB4PSI0NzciIHk9IjIzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY0NzQ4YiI+6YCC5ZCI5LuO5YWo5bGA5a+75om+5paw5oCd6LevPC90ZXh0Pgo8L3N2Zz4K" alt="专注模式紧密缓冲器与发散模式稀疏缓冲器的弹珠台对比示意图">
+      <figcaption>依据视频 01 1:18–3:35 的讲述绘制：专注模式缓冲器紧密，适合沿熟悉路径推进；发散模式缓冲器稀疏，适合大跨度寻找新连接。</figcaption>
+    </figure>
+
+    <p>不过，发散模式也有局限：在发散模式下，你无法像通常完成解题或理解概念最精细部分时那样把注意力收得那么紧。但至少，它能把你带到接近答案的初始位置。而且据神经科学家目前所知，你同一时间要么处于专注模式，要么处于发散模式，似乎无法同时处于两种模式——就像一枚硬币，一次只能看到其中一面，处于一种模式时往往会限制你调用另一种模式的思考方式。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes" data-label="Introduction to the Focused and Diffuse Modes" data-t="3:35" data-v="01_introduction-to-the-focused-and-diffuse-modes">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes" data-label="Introduction to the Focused and Diffuse Modes" data-t="3:52" data-v="01_introduction-to-the-focused-and-diffuse-modes">出处</a></p>
+
+    <h3>达利与爱迪生怎样切换模式</h3>
+    <p>历史上有些杰出人物就非常擅长利用这两种模式的切换。20 世纪著名的超现实主义画家萨尔瓦多·达利（Salvador Dali）有一个很有趣的办法来激发创作灵感：他会坐在椅子上放松，任由思绪自由漫游，但脑海里往往还隐约挂念着之前一直在专注思考的内容。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="0:00" data-v="02_using-the-focused-and-diffuse-modes">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="0:31" data-v="02_using-the-focused-and-diffuse-modes">出处</a></p>
+    <p>达利会在手里悬垂一把钥匙，就在地板上方一点点。当他慢慢进入梦乡、快要睡着时，钥匙就会从手中滑落，“当啷”一声把他惊醒。就在那一刻，他把发散模式中产生的那些新连接和新点子收集起来，立刻回到专注模式里去继续创作。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="0:48" data-v="02_using-the-focused-and-diffuse-modes">出处</a></p>
+    <p>你可能会觉得这只适合艺术家，对科学或数学思考有什么用呢？课程接着讲了大发明家托马斯·爱迪生（Thomas Edison）。据传，爱迪生也有类似的习惯：他会坐在椅子上放松，手里握着滚珠轴承（ball bearings），任由思绪自由放飞，而思绪往往会以一种放松得多的方式慢慢绕回他之前专注思考的问题上。当爱迪生打盹睡着时，滚珠会掉到地上发出响声，同样把他唤醒，让他带着发散模式的想法回到专注模式中去完善和推进。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="1:17" data-v="02_using-the-focused-and-diffuse-modes">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="1:36" data-v="02_using-the-focused-and-diffuse-modes">出处</a></p>
+
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>课程视频里展示了一张达利和宠物豹猫 Babu 的照片，爱迪生则是握着金属滚珠。两个人用的道具不同，但核心原理完全一致：先用专注模式把问题“喂”给大脑，再借由打盹前的极度放松进入发散模式，并在彻底睡熟前醒来把灵感带回专注模式。</div>
+
+    <h3>像举重一样每天搭起神经支架</h3>
+    <p>归根结底，当你学习新事物、尤其是较难的内容时，大脑需要在专注和发散这两种学习模式之间来回切换，这样才能学得更有效。课程把它比作通过举重来长肌肉：你绝不会指望在举重比赛前一天才去疯狂练一整天，肌肉根本不是那样长出来的。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="2:15" data-v="02_using-the-focused-and-diffuse-modes">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="2:33" data-v="02_using-the-focused-and-diffuse-modes">出处</a></p>
+    <p>要想长出肌肉结构，你必须每天练一点，让肌肉逐渐生长。同样地，要想在大脑里搭起供思维依附的<button class="term" data-def="通过每天持续学习逐步建立起来的大脑神经连接结构，用来支撑和挂靠新知识。">神经支架（neural scaffold）</button>，你也需要每天学一点，逐步建立并巩固这些连接。总结来说，第一天我们学到了三件事：<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="2:53" data-v="02_using-the-focused-and-diffuse-modes">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="3:22" data-v="02_using-the-focused-and-diffuse-modes">出处</a></p>
+    <ul>
+      <li>类比是帮助学习的有力技巧；<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="3:22" data-v="02_using-the-focused-and-diffuse-modes">出处</a></li>
+      <li>大脑的专注与发散两种思维模式各以不同方式帮助我们学习；<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="3:28" data-v="02_using-the-focused-and-diffuse-modes">出处</a></li>
+      <li>学习有难度的内容需要时间，大脑需要交替使用这两种模式去啃下并吸收新材料。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/GVacn/using-the-focused-and-diffuse-modes" data-label="Using the Focused and Diffuse Modes, or a Little Dali Will Do You" data-t="3:38" data-v="02_using-the-focused-and-diffuse-modes">出处</a></li>
+    </ul>
+
+    <div class="recap"><b>一句话记住</b>专注模式帮你沿熟路精细推进，发散模式帮你跳出框框找新连接；学难东西时，每天轮流用这两种模式搭起神经支架。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d1q1" data-day="1" data-answer="b">
+      <p class="q">1. 关于专注模式和发散模式，下面哪项说法符合课程内容？</p>
+      <button class="opt" data-k="a">a. 熟练后可以同时开启专注模式和发散模式</button>
+      <button class="opt" data-k="b">b. 发散模式能帮你从全局建立新连接，但通常无法直接完成精细的最终解题</button>
+      <button class="opt" data-k="c">c. 发散模式只适合画家和艺术创作，不适合数学或科学</button>
+      <div class="explain" hidden><b>答案：b</b>（依据视频 01 3:35–4:15 与视频 02 1:17–2:15）。神经科学家目前认为人似乎无法同时处于两种模式；发散模式适合全局探索并把你带到接近答案的起点，但精细收尾仍需要回到专注模式；爱迪生同样用发散模式辅助科学发明。</div>
+    </div>
+    <div class="quiz" data-id="d1q2" data-day="1" data-answer="c">
+      <p class="q">2. 达利手握钥匙、爱迪生手握滚珠打盹，关键作用是什么？</p>
+      <button class="opt" data-k="a">a. 用金属重量锻炼手部肌肉，保持清醒</button>
+      <button class="opt" data-k="b">b. 让自己彻底睡上一整晚，第二天再想</button>
+      <button class="opt" data-k="c">c. 在刚进入发散模式并产生新连接时及时醒来，把灵感带回专注模式</button>
+      <div class="explain" hidden><b>答案：c</b>（依据视频 02 0:48–1:14 与 1:57–2:10）。钥匙或滚珠落地时的声响会在刚入睡时把他们叫醒，恰好把发散模式中出现的新想法带回专注模式继续加工。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">5 分钟</span></div>
+    <textarea data-note="d1" placeholder="例如：最近我在学 Python 装饰器，老是卡在嵌套逻辑里。今天先专注看 20 分钟例题，卡住时去倒杯水或散步 10 分钟，不带手机，看看回来有没有新思路。"></textarea>
+    <div class="saved" data-saved="d1"></div>
+    <div class="stuck">
+      <span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我今天学了《Learning How to Learn》里的“专注模式”和“发散模式”：专注模式适合沿熟悉路径精细解题，遇到新思路卡壳时，需要切换去散步或休息进入发散模式再回来。我的背景是：____。请帮我针对我现在正在学的一个难点，设计一次“先专注 20 分钟、再切换发散模式”的具体安排。">复制提问</button>
+    </div>
+  </div>
+
+  <button class="finish" data-day="1">完成第 1 天</button>
+  <p class="next-note" data-next="1" hidden>明天学：大脑静息时的默认模式网络、突触如何被学习重塑，以及用番茄工作法打断拖延。</p>
+</section>
+
+<!-- ==================== 第 2 天 ==================== -->
+<section class="pane day" data-pane="2" hidden>
+  <p class="kicker">第 2 天 · 约 19 分钟</p>
+  <h2>大脑的隐秘工作与破解拖延的番茄钟</h2>
+  <ul class="goals">
+    <li>了解大脑意识之外的活动、默认模式网络和突触的动态变化</li>
+    <li>理解为什么一想到要做事就想拖延，并掌握完整版番茄工作法的三个阶段</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆昨天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="2"></div>
+    <div class="recall" data-id="d2w1" data-day="2">
+      <p class="q">用弹珠台做类比时，专注模式和发散模式的“蓝色缓冲器”排列有什么区别？这带来了什么不同的效果？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>专注模式的缓冲器排列得很紧密，适合沿着熟悉路径稳步推进，但容易被挡在熟悉区域里；发散模式的缓冲器间距很宽，念头能飞得很远，更容易建立新连接、从全局看到新方向。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>意识之外的大脑与默认模式网络</h3>
+    <p>在视频 03 里，计算神经科学家 Terry Sejnowski 带我们认识大脑本身。你的大脑只重 3 磅，按重量计算，它消耗的能量却是身体其余部分的 10 倍，是一个非常“昂贵”的器官，也是已知宇宙中最复杂的装置——你所有的想法、希望和恐惧都在大脑的神经元里。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="0:06" data-v="03_what-is-learning">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="0:21" data-v="03_what-is-learning">出处</a></p>
+    <p>有一个很反直觉的事实：人们常引以为傲的国际象棋和数学能力，需要多年练习才能掌握，而且数字计算机在这些事上比人强得多；相反，看、听、伸手、奔跑这些我们习以为常的能力，其实复杂得多，远远超出了世界上最快数字计算机的能力。这说明我们并没有意识到大脑是如何工作的——大脑在意识层面之下完成了大部分繁重工作。研究无意识心理的心理学家也发现，无意识过程会影响思维、记忆、情绪和动机。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="0:41" data-v="03_what-is-learning">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="1:11" data-v="03_what-is-learning">出处</a></p>
+    <p>既然我们只能意识到大脑极小一部分的活动，科学家就借助脑成像技术来观察。讲者展示了一位受试者躺在扫描仪里保持静止休息时的大脑活动图：蓝色区域在与外界互动时高度活跃，在静息状态下会关闭；而红橙色区域恰恰在静息状态下最活跃，被称为<button class="term" data-def="受试者在静息状态下最为活跃的一组大脑区域，对应视频脑成像图中的红橙色部分。">默认模式网络（default mode network）</button>。休息时还有其他脑区也更活跃，科学家正在深入研究这些静息状态各自的功能。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="1:39" data-v="03_what-is-learning">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="2:09" data-v="03_what-is-learning">出处</a></p>
+
+    <h3>百万亿个突触一直在动态更新</h3>
+    <p>大脑中有百万亿（a million billion）个存储记忆的<button class="term" data-def="神经元之间相互连接的微小结构，记忆就存储在这些连接中，直径不到 1 微米。">突触（synapses）</button>。过去人们对大脑的看法是：一旦大脑成熟，突触的强度可以通过学习来调整，但连接的整体模式不会怎么改变，除非发生脑损伤。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="2:40" data-v="03_what-is-learning">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="2:46" data-v="03_what-is-learning">出处</a></p>
+    <p>但现在我们知道，即使在大脑成熟之后，大脑的连接依然是动态变化的。借助观察神经元之间单个突触连接的新光学成像技术，科学家看到了持续的更新换代：新的突触不断形成，另一些突触不断消失。视频 03 展示了一只活体动物神经元树突分支的成像对比（3:22–3:48）：上方是学习前，下方是学习并经历睡眠之后，白色箭头标出了同一条树突分支上新形成的多个突触。突触直径不到 1 微米，而人的一根头发直径大约有 20 微米。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="2:57" data-v="03_what-is-learning">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="3:22" data-v="03_what-is-learning">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="3:52" data-v="03_what-is-learning">出处</a></p>
+    <p>这意味着一件很有意思的事：睡了一整晚甚至仅仅打了个盹之后，你就不再是原来的那个人了——仿佛睡前带着旧大脑上床，醒来时大脑已经完成了一次升级。讲者打趣说，这比从微软获得的升级还要划算，连莎士比亚在《麦克白》里都曾用“编织起白天的零散思绪”来比喻睡眠的作用。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="4:09" data-v="03_what-is-learning">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning" data-label="What is Learning?" data-t="4:24" data-v="03_what-is-learning">出处</a></p>
+
+    <h3>拖延为什么会发生？因为大脑在躲避“痛觉”</h3>
+    <p>每个人多少都会拖延，毕竟把时间花在一件事上，就意味着没法做其他很多事。但为什么我们明明知道该学，却偏偏打开了手机或找别的事做？研究发现，当你看着一件自己其实不太想做的事时，大脑似乎会激活与<button class="term" data-def="面对不想做的任务时大脑激活的负向感觉区域；研究发现实际动手开始做之后不久，这种不适感就会消失。">痛觉（pain）</button>相关的区域。大脑很自然地会想办法停止这种负向刺激，于是把你的注意力切换到别处。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview" data-label="A Procrastination Preview" data-t="0:00" data-v="04_a-procrastination-preview">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview" data-label="A Procrastination Preview" data-t="0:26" data-v="04_a-procrastination-preview">出处</a></p>
+    <p>但这里有一个关键转折：研究者发现，在人们真正开始动手做那件原本不喜欢的事之后不久，那种神经层面的不适感就消失了。所以拖延的过程大致是这样的：你先注意到一个让人略感不安的线索，为了摆脱这种不舒服的感觉，就把注意力从它身上移开，转向更愉快的事，结果你暂时感觉更开心了——但只是暂时的。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview" data-label="A Procrastination Preview" data-t="0:44" data-v="04_a-procrastination-preview">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview" data-label="A Procrastination Preview" data-t="0:57" data-v="04_a-procrastination-preview">出处</a></p>
+
+    <h3>完整版番茄工作法：专注 + 提取 + 静息</h3>
+    <p>为了帮你迈出第一步、不再被那种短暂的痛感吓退，课程介绍了由 Francesco Cirillo 在 1980 年代初发明的<button class="term" data-def="设定 25 分钟无干扰专注学习，结束后依次进行 2–5 分钟主动提取和 2–3 分钟清醒静息的时间管理方法。">番茄工作法（Pomodoro）</button>。Pomodoro 在意大利语里就是“番茄”，因为所用计时器常常做成番茄的样子。基本做法很简单：设一个 25 分钟的计时器，关掉所有干扰，然后专注。几乎任何人都能专注 25 分钟。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview" data-label="A Procrastination Preview" data-t="1:31" data-v="04_a-procrastination-preview">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview" data-label="A Procrastination Preview" data-t="1:53" data-v="04_a-procrastination-preview">出处</a></p>
+
+    <figure>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMjEwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIj4KICA8cmVjdCB3aWR0aD0iNjQwIiBoZWlnaHQ9IjIxMCIgcng9IjEyIiBmaWxsPSIjZjhmYWZjIi8+CiAgPCEtLSBTdGVwIDEgLS0+CiAgPHJlY3QgeD0iMjAiIHk9IjMwIiB3aWR0aD0iMTc1IiBoZWlnaHQ9IjE0NSIgcng9IjEwIiBmaWxsPSIjZWZmNmZmIiBzdHJva2U9IiMzYjgyZjYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iMTA3IiB5PSI2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFkNGVkOCI+MS4g5LiT5rOo5a2m5LmgPC90ZXh0PgogIDx0ZXh0IHg9IjEwNyIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwZjE3MmEiPjI1IOWIhumSnzwvdGV4dD4KICA8dGV4dCB4PSIxMDciIHk9IjExOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzMzNDE1NSI+5YWz5o6J5omA5pyJ5bmy5omwPC90ZXh0PgogIDx0ZXh0IHg9IjEwNyIgeT0iMTM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij7lpJbpg6jpq5jluqbkuJPms6g8L3RleHQ+CgogIDxwYXRoIGQ9Ik0gMjAyIDEwMiBMIDIyNCAxMDIiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CgogIDwhLS0gU3RlcCAyIC0tPgogIDxyZWN0IHg9IjIzMiIgeT0iMzAiIHdpZHRoPSIxNzUiIGhlaWdodD0iMTQ1IiByeD0iMTAiIGZpbGw9IiNmZWZjZTgiIHN0cm9rZT0iI2VhYjMwOCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8dGV4dCB4PSIzMTkiIHk9IjYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYTE2MjA3Ij4yLiDkuLvliqjmj5Dlj5Y8L3RleHQ+CiAgPHRleHQgeD0iMzE5IiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSI+MuKAkzUg5YiG6ZKfPC90ZXh0PgogIDx0ZXh0IHg9IjMxOSIgeT0iMTE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij7lsL3ph4/kuI3nnIvmnZDmlpk8L3RleHQ+CiAgPHRleHQgeD0iMzE5IiB5PSIxMzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMzMzQxNTUiPuS7juiEkeS4reWbnuW/huimgeeCuTwvdGV4dD4KCiAgPHBhdGggZD0iTSA0MTQgMTAyIEwgNDM2IDEwMiIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIuNSIvPgoKICA8IS0tIFN0ZXAgMyAtLT4KICA8cmVjdCB4PSI0NDQiIHk9IjMwIiB3aWR0aD0iMTc1IiBoZWlnaHQ9IjE0NSIgcng9IjEwIiBmaWxsPSIjZjBmZGY0IiBzdHJva2U9IiMyMmM1NWUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iNTMxIiB5PSI2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE1ODAzZCI+My4g5riF6YaS6Z2Z5oGvPC90ZXh0PgogIDx0ZXh0IHg9IjUzMSIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwZjE3MmEiPjLigJMzIOWIhumSnzwvdGV4dD4KICA8dGV4dCB4PSI1MzEiIHk9IjExOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2RjMjYyNiIgZm9udC13ZWlnaHQ9IjYwMCI+57ud5LiN6KaB55yL5omL5py6PC90ZXh0PgogIDx0ZXh0IHg9IjUzMSIgeT0iMTM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij7lronpnZnkvJHmga/miJbms6HojLY8L3RleHQ+Cjwvc3ZnPgo=" alt="番茄工作法三步流程图：25分钟专注、2到5分钟主动提取、2到3分钟清醒静息">
+      <figcaption>依据视频 04 1:53–5:00 的讲述绘制：25 分钟专注之后，包含两段关键的恢复阶段。</figcaption>
+    </figure>
+
+    <p>不过你可能会意外：整个过程里最重要的部分，其实是你完成那 25 分钟专注<strong>之后</strong>要做的两件事：<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview" data-label="A Procrastination Preview" data-t="2:06" data-v="04_a-procrastination-preview">出处</a></p>
+    <ul>
+      <li><b>第一步，花 2 到 5 分钟主动提取（retrieve）</b>：尽可能不看书或笔记，只靠自己脑子把刚才学到的最重要概念回忆出来，实在需要才偷看一眼。这种提取练习能强化记忆痕迹，以后更容易找出来。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview" data-label="A Procrastination Preview" data-t="2:16" data-v="04_a-procrastination-preview">出处</a></li>
+      <li><b>第二步，再花 2 到 3 分钟清醒静息（restful wakefulness）</b>：这段时间千万不要看手机，因为看手机会立刻把你拽回专注模式（专注模式就是把注意力放在身体之外的事物上）。相反，你应该安静休息，或者做件简单不费神的事，比如泡一杯茶，或者看看仓鼠打盹。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview" data-label="A Procrastination Preview" data-t="2:50" data-v="04_a-procrastination-preview">出处</a></li>
+    </ul>
+    <p>为什么这两步这么重要？因为在 25 分钟外部专注之后，当你主动回忆所学内容时，你在调用发散模式系统的一部分来强化学习；而当你安静休息时，你在调用发散模式系统的另一部分——虽然你意识不到，但大脑正在这段安静休息里自发重放刚刚学过的模式。神经科学家发现，这些短暂的清醒休息能锁住新学到的东西，把它们从脆弱的记忆转化为更持久的记忆。所以，不妨把番茄钟看成“25 分钟高强度专注 + 内置两段恢复期（提取、然后静息）”。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview" data-label="A Procrastination Preview" data-t="3:38" data-v="04_a-procrastination-preview">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview" data-label="A Procrastination Preview" data-t="4:43" data-v="04_a-procrastination-preview">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>一想到任务就想逃是因为大脑激活了痛觉区，但动手不久不适就会消失；用 25 分钟番茄钟开局，结束后先花 2–5 分钟闭卷回忆，再不看手机安静发呆 2–3 分钟。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d2q1" data-day="2" data-answer="c">
+      <p class="q">1. 25 分钟番茄钟倒计时结束后，最符合课程建议的休息方式是？</p>
+      <button class="opt" data-k="a">a. 立刻刷 5 分钟手机放松一下</button>
+      <button class="opt" data-k="b">b. 直接跳过休息，马上开始下一个 25 分钟</button>
+      <button class="opt" data-k="c">c. 先花 2–5 分钟闭卷回忆要点，再不看手机安静休息 2–3 分钟</button>
+      <div class="explain" hidden><b>答案：c</b>（依据视频 04 2:06–3:38）。课程强调 25 分钟后的两段恢复期最关键：先主动提取强化记忆痕迹，再不看手机进行清醒静息，让发散模式帮大脑自发重放刚才的内容。</div>
+    </div>
+    <div class="quiz" data-id="d2q2" data-day="2" data-answer="a">
+      <p class="q">2. 关于大脑与突触的新认识，以下哪项符合视频 03 的讲述？</p>
+      <button class="opt" data-k="a">a. 即使大脑成熟后，突触连接也依然处于动态更新中</button>
+      <button class="opt" data-k="b">b. 大脑成熟后，连接模式就完全固定不变，只能调整强弱</button>
+      <button class="opt" data-k="c">c. 大脑虽然只占体重很小一部分，但耗能和身体其他器官差不多</button>
+      <div class="explain" hidden><b>答案：a</b>（依据视频 03 0:21 与 2:46–3:15）。“成熟后连接模式基本不变”是旧观念，新光学成像证明即使成熟后新突触仍不断形成、旧突触不断消失；且大脑按重量计耗能是身体其余部分的 10 倍。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">5 分钟</span></div>
+    <textarea data-note="d2" placeholder="例如：我最拖延的任务是写周报/做高数题。今天我打算设一个 25 分钟计时器先开工 5 分钟跨过不适感；结束时合上资料回忆 3 个要点，然后去阳台站 3 分钟不看手机。"></textarea>
+    <div class="saved" data-saved="d2"></div>
+    <div class="stuck">
+      <span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我今天学了拖延的痛觉机制（动手不久不适就会消失）和完整版番茄工作法（25 分钟专注 + 2–5 分钟主动提取 + 2–3 分钟不看手机的清醒静息）。我的背景是：____。我手头有一件一直拖着没做的事，请帮我把它拆成第一个 25 分钟能直接动手的最小步骤，并给我一个 3 分钟提取自测提示。">复制提问</button>
+    </div>
+  </div>
+
+  <button class="finish" data-day="2">完成第 2 天</button>
+  <p class="next-note" data-next="2" hidden>明天学：为什么数学和科学更抽象、怎么用练习把想法刻进神经连接，以及工作记忆与长期记忆的容量秘密。</p>
+</section>
+
+<!-- ==================== 第 3 天 ==================== -->
+<section class="pane day" data-pane="3" hidden>
+  <p class="kicker">第 3 天 · 约 19 分钟</p>
+  <h2>练习造就永久记忆，以及记忆的两大系统</h2>
+  <ul class="goals">
+    <li>明白为什么抽象学科（如数学与科学）更依赖反复练习来把概念变具体</li>
+    <li>分清工作记忆和长期记忆的特点，理解为什么间隔重复远胜于临时抱佛脚</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆昨天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="3"></div>
+    <div class="recall" data-id="d3w1" data-day="3">
+      <p class="q">为什么番茄钟结束后，在最后 2–3 分钟的清醒静息里千万不要看手机？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>看手机会立刻把大脑拽回外部专注模式，打断发散模式在后台自发重放新知识、把脆弱记忆转化为持久记忆的过程。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>为什么抽象概念更需要反复练习</h3>
+    <p>视频 05 一开始，Barbara Oakley 分享了自己的真实经历：10 岁时她喜欢动物、手工和做梦，却是个“反数学好斗女王”，从小学到高中一直逃避、挂科并讨厌数学和科学。高中毕业后她参军去 Defense Language Institute 学语言，直到 26 岁退伍后才开始学数学和科学，中间还曾休学几个月去白令海的苏联拖网渔船做俄语翻译，后来又去南极洲南极站当无线电操作员（视频 05 1:26 展示了她丈夫在零下 70 华氏度、风速每小时 60 英里的户外只待了 10 分钟的照片）。如今她却成了工程学教授。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="0:00" data-v="05_practice-makes-permanent">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="0:29" data-v="05_practice-makes-permanent">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="0:58" data-v="05_practice-makes-permanent">出处</a></p>
+    <p>她并不是天生的理科生，而是靠摸索出学习窍门一步步走过来的。那为什么数学和科学有时让人觉得更有挑战？她认为至少部分原因在于这些概念的<button class="term" data-def="不像“牛”那样能直接指着田野里的实物来学，也没有直接的情绪依托，需要靠练习来建立具体神经连接的概念特性。">抽象性（abstract nature）</button>。比如“cow（牛）”这个词，你可以直接指着田野里的一头牛来学它是什么意思，连字母 C-O-W 也大致对应发音。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="1:39" data-v="05_practice-makes-permanent">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="2:11" data-v="05_practice-makes-permanent">出处</a></p>
+    <p>但数学和科学里没有长在田野里的加号，也没有能直接拿手指一指的乘法或除法。你可能会问：那“爱（love）”“热情（zest）”“希望（hope）”也很抽象呀？没错，但这些词往往和我们的情绪直接相连，虽然指不出实物，我们却能切身感受到情绪。相比之下，数学和科学概念既不好指认实物，也不自带情绪，所以更需要通过练习，把这些抽象的想法在你的大脑里变成真实、具体的神经思维模式。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="2:32" data-v="05_practice-makes-permanent">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="3:19" data-v="05_practice-makes-permanent">出处</a></p>
+
+    <h3>练习如何把微弱的神经模式变牢固</h3>
+    <p>视频 05 借用弹珠台展示了神经模式随练习加深的过程（4:07–4:55）：<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="4:07" data-v="05_practice-makes-permanent">出处</a></p>
+    <ul>
+      <li>当你刚开始理解一件事——比如刚看懂一道题怎么解——脑中形成的神经模式是存在的，但非常微弱，就像弹珠台上淡而模糊的路径；<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="4:07" data-v="05_practice-makes-permanent">出处</a></li>
+      <li>当你合上答案、从头自己独立再解一遍时，你就开始加深这条神经模式，它变得更深一些；<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="4:25" data-v="05_practice-makes-permanent">出处</a></li>
+      <li>当你把这道题练得滚瓜烂熟，能不看答案就在脑海里完整、简明地走完每一步，并且还做过相关变式题时，它就变成了深色而牢固的神经模式。这就是“练习造就永久记忆（Practice makes permanent）”。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="4:37" data-v="05_practice-makes-permanent">出处</a></li>
+    </ul>
+    <p>因此，学习时应该这样安排节奏：先全神贯注地认真学，然后休息一会儿，或至少把注意力切到别的事情上。在这段看似放松的时间里，你的发散模式就在后台默默帮你加深概念理解，就像让刚砌好的“神经砂浆”有时间变干。反过来，如果你靠临时抱佛脚（cramming）硬塞，知识基础就会像一堆混乱、东倒西歪的砖块，根基极差。如果容易拖延，就用番茄钟每天专注一小段，逐步把神经模式搭牢。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="4:58" data-v="05_practice-makes-permanent">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent" data-label="Practice Makes Permanent" data-t="5:39" data-v="05_practice-makes-permanent">出处</a></p>
+
+    <h3>工作记忆与长期记忆</h3>
+    <p>在视频 06 里，课程把记忆简化成两大主要系统来讨论：<button class="term" data-def="负责当下有意识处理信息的记忆系统，中心位于前额叶皮层，容量很小，约 4 个信息组块。">工作记忆（working memory）</button>和<button class="term" data-def="像巨大存储仓库一样的记忆系统，分布在大脑多个区域，可容纳数十亿项内容，存储基本概念和技巧。">长期记忆（long-term memory）</button>。当你想起童年往事、记住几个西班牙语或俄语单词，或者想起麦克斯韦方程组时，调动的是长期记忆；而当你把几个念头同时拎在脑海里、把它们连起来以理解概念或解题时，用的则是工作记忆。两者互相配合，你也常会把长期记忆里的东西调进工作记忆里思考。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/X7E9r/introduction-to-memory" data-label="Introduction to Memory" data-t="0:00" data-v="06_introduction-to-memory">出处</a></p>
+
+    <figure>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMjQwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIj4KICA8cmVjdCB3aWR0aD0iNjQwIiBoZWlnaHQ9IjI0MCIgcng9IjEyIiBmaWxsPSIjZjhmYWZjIi8+CiAgPCEtLSBXb3JraW5nIE1lbW9yeSAtLT4KICA8cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyNzUiIGhlaWdodD0iMjAwIiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8dGV4dCB4PSIxNTciIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMGYxNzJhIj7lt6XkvZzorrDlv4bvvIjpu5Hmnb/vvIk8L3RleHQ+CiAgPHRleHQgeD0iMTU3IiB5PSI3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzQ3NTU2OSI+5Lit5b+D5L2N5LqO5YmN6aKd5Y+255qu5bGCPC90ZXh0PgogIDwhLS0gNCBjaHVua3MgLS0+CiAgPHJlY3QgeD0iNDciIHk9IjkyIiB3aWR0aD0iNDYiIGhlaWdodD0iMzgiIHJ4PSI2IiBmaWxsPSIjZGJlYWZlIiBzdHJva2U9IiMzYjgyZjYiLz4KICA8cmVjdCB4PSIxMDUiIHk9IjkyIiB3aWR0aD0iNDYiIGhlaWdodD0iMzgiIHJ4PSI2IiBmaWxsPSIjZGJlYWZlIiBzdHJva2U9IiMzYjgyZjYiLz4KICA8cmVjdCB4PSIxNjMiIHk9IjkyIiB3aWR0aD0iNDYiIGhlaWdodD0iMzgiIHJ4PSI2IiBmaWxsPSIjZGJlYWZlIiBzdHJva2U9IiMzYjgyZjYiLz4KICA8cmVjdCB4PSIyMjEiIHk9IjkyIiB3aWR0aD0iNDYiIGhlaWdodD0iMzgiIHJ4PSI2IiBmaWxsPSIjZGJlYWZlIiBzdHJva2U9IiMzYjgyZjYiLz4KICA8dGV4dCB4PSI3MCIgeT0iMTE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMWU0MGFmIj7nu4TlnZcxPC90ZXh0PgogIDx0ZXh0IHg9IjEyOCIgeT0iMTE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMWU0MGFmIj7nu4TlnZcyPC90ZXh0PgogIDx0ZXh0IHg9IjE4NiIgeT0iMTE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMWU0MGFmIj7nu4TlnZczPC90ZXh0PgogIDx0ZXh0IHg9IjI0NCIgeT0iMTE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMWU0MGFmIj7nu4TlnZc0PC90ZXh0PgogIDx0ZXh0IHg9IjE1NyIgeT0iMTYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMGYxNzJhIj7lrrnph4/mnInpmZDvvJrnuqYgNCDkuKrnu4TlnZc8L3RleHQ+CiAgPHRleHQgeD0iMTU3IiB5PSIxODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NDc0OGIiPumcgOS4jeaWremHjeWkje+8jOmYsuiHqueEtua2iOaVozwvdGV4dD4KCiAgPCEtLSBBcnJvdyAtLT4KICA8cGF0aCBkPSJNIDMwMiAxMjAgTCAzMzggMTIwIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPHRleHQgeD0iMzIwIiB5PSIxMDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM0NzU1NjkiPumXtOmalOmHjeWkjTwvdGV4dD4KCiAgPCEtLSBMb25nLXRlcm0gTWVtb3J5IC0tPgogIDxyZWN0IHg9IjM0NSIgeT0iMjAiIHdpZHRoPSIyNzUiIGhlaWdodD0iMjAwIiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8dGV4dCB4PSI0ODIiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMGYxNzJhIj7plb/mnJ/orrDlv4bvvIjlrZjlgqjku5PlupPvvIk8L3RleHQ+CiAgPHRleHQgeD0iNDgyIiB5PSI3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzQ3NTU2OSI+5YiG5biD5Zyo5aSn6ISR5aSa5Liq5Yy65Z+fPC90ZXh0PgogIDxyZWN0IHg9IjM4MCIgeT0iOTIiIHdpZHRoPSIyMDUiIGhlaWdodD0iNDYiIHJ4PSI4IiBmaWxsPSIjZGNmY2U3IiBzdHJva2U9IiMyMmM1NWUiLz4KICA8dGV4dCB4PSI0ODIiIHk9IjEyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE2NjUzNCI+5Y+v5a6557qz5pWw5Y2B5Lq/6aG55YaF5a65PC90ZXh0PgogIDx0ZXh0IHg9IjQ4MiIgeT0iMTYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMGYxNzJhIj7lrZjln7rmnKzmpoLlv7XkuI7mioDlt6c8L3RleHQ+CiAgPHRleHQgeD0iNDgyIiB5PSIxODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NDc0OGIiPumcgOWIhuWHoOWkqemHjeWkjeS7peW3qeWbuuW5tuaWueS+v+ajgOe0ojwvdGV4dD4KPC9zdmc+Cg==" alt="工作记忆约4个组块与长期记忆存储仓库的对比示意图">
+      <figcaption>依据视频 06 0:45–4:14 的讲述绘制：工作记忆容量有限且易消散，需要通过间隔重复进入长期记忆。</figcaption>
+    </figure>
+
+    <p>工作记忆负责你当下正在有意识处理的内容，中心位于前额叶皮层（prefrontal cortex），同时与大脑其他区域相连以调取长期记忆。研究者过去认为工作记忆大约能容纳 7 个项目或组块，但现在普遍认为它只能容纳大约 4 个信息<button class="term" data-def="大脑自动把零散记忆项打包整合在一起形成的信息单元。">组块（chunks）</button>——只是因为我们会自动把内容打包成组块，才显得好像能装更多。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/X7E9r/introduction-to-memory" data-label="Introduction to Memory" data-t="0:45" data-v="06_introduction-to-memory">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/X7E9r/introduction-to-memory" data-label="Introduction to Memory" data-t="1:08" data-v="06_introduction-to-memory">出处</a></p>
+    <p>工作记忆就像一块不太好用的黑板：你常常得不停重复正在处理的内容，它才不会溜走，比如默念一个电话号码直到写下来。之所以要重复，是为了防止课程里戏称的“代谢吸血鬼”（也就是自然的消散过程）把这些记忆吸走。你在集中精神时有时会闭上眼睛，其实也是为了不让别的东西挤进工作记忆那有限的几个槽位。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/X7E9r/introduction-to-memory" data-label="Introduction to Memory" data-t="1:27" data-v="06_introduction-to-memory">出处</a></p>
+    <p>另一种记忆是长期记忆，它就像一个庞大的存储仓库，分布在大脑的广阔区域里，能容纳数十亿项内容。正因为东西太多，不同记忆甚至可能彼此掩埋，所以如果你不练习、不至少复习几次，等需要用的时候就很难找到。长期记忆非常关键，因为学习中用到的基本概念和技巧都存在这里。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/X7E9r/introduction-to-memory" data-label="Introduction to Memory" data-t="2:15" data-v="06_introduction-to-memory">出处</a></p>
+
+    <h3>怎么把新知识送进长期记忆：间隔重复</h3>
+    <p>接触新知识时，你先用工作记忆处理它；如果想把它搬进长期记忆，通常需要时间和练习。为此可以使用<button class="term" data-def="把要记住的内容分散到几天里多次重复，而不是集中在同一晚连续重复。">间隔重复（spaced repetition）</button>：也就是把你要记住的词汇或解题技巧，分散到好几天里去重复。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/X7E9r/introduction-to-memory" data-label="Introduction to Memory" data-t="3:13" data-v="06_introduction-to-memory">出处</a></p>
+    <p>研究表明，如果你试图靠一个晚上把某样东西重复 20 遍来硬记，它远不如把同样 20 次练习分散到几天里效果好。这就像前面提到的砌砖墙：如果不留出时间让“砂浆”变干——也就是让突触连接有时间形成并强化——你就砌不出结实的建筑结构。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/X7E9r/introduction-to-memory" data-label="Introduction to Memory" data-t="3:49" data-v="06_introduction-to-memory">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>抽象概念靠反复独立练习才能在脑中刻出牢固的神经路径；工作记忆一次只能装约 4 个组块，把重复分散到几天里的“间隔重复”才能帮知识稳稳住进长期记忆仓库。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d3q1" data-day="3" data-answer="b">
+      <p class="q">1. 依据课程内容，现在研究者普遍认为人的工作记忆大约能同时容纳多少个信息组块？</p>
+      <button class="opt" data-k="a">a. 7 个组块</button>
+      <button class="opt" data-k="b">b. 4 个组块</button>
+      <button class="opt" data-k="c">c. 数十亿个组块</button>
+      <div class="explain" hidden><b>答案：b</b>（依据视频 06 1:08–1:27）。过去研究者曾认为约 7 个，但现在普遍认为工作记忆只容纳大约 4 个组块；“数十亿项”是长期记忆仓库的容量。</div>
+    </div>
+    <div class="quiz" data-id="d3q2" data-day="3" data-answer="a">
+      <p class="q">2. 如果一共复习 20 次一个新概念，哪种安排更有利于进入长期记忆？</p>
+      <button class="opt" data-k="a">a. 分散到几天里复习，一共 20 次</button>
+      <button class="opt" data-k="b">b. 趁热打铁，一晚上连续重复 20 次</button>
+      <button class="opt" data-k="c">c. 只要看懂答案一次，不需要自己从头再做</button>
+      <div class="explain" hidden><b>答案：a</b>（依据视频 06 3:49–4:14 与视频 05 4:25–4:55）。研究显示一晚重复 20 次效果远不如分散到几天；而且需要合上答案自己从头练习，才能让“神经砂浆”变干并加深神经模式。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">5 分钟</span></div>
+    <textarea data-note="d3" placeholder="例如：我在学一个抽象公式/框架概念。以前看懂例题就翻页，今天我挑一道核心例题，合上答案自己从头写一遍；接下来第 1、3、5 天各花 5 分钟再做一次变式题。"></textarea>
+    <div class="saved" data-saved="d3"></div>
+    <div class="stuck">
+      <span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我今天学了：1）抽象概念需要靠自己不看答案从头练习才能加深神经模式；2）工作记忆一次大约只能装 4 个组块，需要靠分散到几天的间隔重复进入长期记忆。我的背景是：____。请帮我把我正在学的一个抽象难点拆成不超过 4 个核心组块，并排一个 5 天间隔重复复习表。">复制提问</button>
+    </div>
+  </div>
+
+  <button class="finish" data-day="3">完成第 3 天</button>
+  <p class="next-note" data-next="3" hidden>明天学：睡眠如何帮大脑洗掉毒素并巩固记忆，以及怎么用“提取练习 + 间隔重复”的闪卡记得更牢。</p>
+</section>
+
+<!-- ==================== 第 4 天 ==================== -->
+<section class="pane day" data-pane="4" hidden>
+  <p class="kicker">第 4 天 · 约 19 分钟</p>
+  <h2>睡眠清理大脑，用提取练习和闪卡记得更牢</h2>
+  <ul class="goals">
+    <li>了解睡眠在清理大脑代谢毒素、整理与演练记忆中的具体作用</li>
+    <li>知道为什么提取练习比反复重读有效得多，以及带上下文的间隔重复闪卡好在哪里</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆昨天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="4"></div>
+    <div class="recall" data-id="d4w1" data-day="4">
+      <p class="q">为什么仅仅“看懂了例题解法”还不够，课程建议合上答案从头再做一遍？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>刚开始理解时形成的神经模式非常微弱；只有不看答案自己从头独立解一遍并做相关练习，才能一步步把微弱路径加深成牢固的神经模式。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>睡眠不只是休息，它在帮大脑“洗毒素”</h3>
+    <p>你可能会感到惊讶：仅仅保持清醒这件事本身，就会在大脑里产生有毒的代谢产物。那大脑怎么清除这些毒素呢？原来，当你睡觉时，你的脑细胞会收缩，细胞之间的间隙随之变大。这就像疏通了一条溪流，液体得以流过这些细胞间隙，把毒素冲刷出去。所以，看似浪费时间的睡眠，其实是大脑保持自身清洁和健康的方式。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/AsWfx/the-importance-of-sleep-in-learning" data-label="The Importance of Sleep in Learning" data-t="0:00" data-v="07_the-importance-of-sleep-in-learning">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/AsWfx/the-importance-of-sleep-in-learning" data-label="The Importance of Sleep in Learning" data-t="0:12" data-v="07_the-importance-of-sleep-in-learning">出处</a></p>
+    <p>这带来一个非常关键的提醒：没睡够就去参加考试，意味着你的大脑正带着一堆四处漂浮的代谢毒素在运转，它们会让你无法清晰思考——就像往汽车油箱里掺了糖一样，跑不顺畅。而且长期缺觉不只是考不好那么简单，长期睡眠不足还与一系列糟糕的健康状况有关，包括头痛、抑郁、心脏病、糖尿病，甚至早逝。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/AsWfx/the-importance-of-sleep-in-learning" data-label="The Importance of Sleep in Learning" data-t="0:37" data-v="07_the-importance-of-sleep-in-learning">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/AsWfx/the-importance-of-sleep-in-learning" data-label="The Importance of Sleep in Learning" data-t="0:59" data-v="07_the-importance-of-sleep-in-learning">出处</a></p>
+
+    <h3>睡眠如何整理记忆、甚至帮你解难题</h3>
+    <p>睡眠的作用还不止冲走毒素，它也是记忆和学习过程的重要一环。在睡眠期间，大脑似乎会整理你正在思考和学习的想法与概念：它会擦除记忆中不太重要的部分，同时强化那些你需要或想要记住的区域；还会反复演练你正在努力学习的一些较难部分，一遍遍重走那些神经模式来加深和强化它们。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/AsWfx/the-importance-of-sleep-in-learning" data-label="The Importance of Sleep in Learning" data-t="1:19" data-v="07_the-importance-of-sleep-in-learning">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/AsWfx/the-importance-of-sleep-in-learning" data-label="The Importance of Sleep in Learning" data-t="1:45" data-v="07_the-importance-of-sleep-in-learning">出处</a></p>
+    <p>睡眠也被证明能显著提升你解决难题和理解所学内容的能力。当大脑最前端、前额叶皮层里那个“有意识的你”完全停用时，大脑的其他区域反而更容易互相沟通，从而在你睡觉时把学习任务的神经解决方案拼凑出来。当然，前提是你白天得先用专注模式工作过，为发散模式“种下种子”。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/AsWfx/the-importance-of-sleep-in-learning" data-label="The Importance of Sleep in Learning" data-t="1:57" data-v="07_the-importance-of-sleep-in-learning">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/AsWfx/the-importance-of-sleep-in-learning" data-label="The Importance of Sleep in Learning" data-t="2:26" data-v="07_the-importance-of-sleep-in-learning">出处</a></p>
+    <p>如果你在午睡或晚上睡觉前温习一遍正在学的内容，梦到它的概率就会提高；如果你更进一步，在心里默念“我想梦到这些学习材料”，似乎还能进一步增加梦到它的机会。梦到正在学习的内容，能大幅提升你的理解力，把记忆整合成更容易掌握的组块。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/AsWfx/the-importance-of-sleep-in-learning" data-label="The Importance of Sleep in Learning" data-t="2:33" data-v="07_the-importance-of-sleep-in-learning">出处</a></p>
+
+    <h3>提取练习与间隔重复闪卡</h3>
+    <p>学东西时，很多人习惯反复重读、用荧光笔高亮或者划线。但研究指出，最好的学习方式是<button class="term" data-def="不看资料，主动从自己脑中回忆所学概念和想法的练习方式，不仅能建立记忆，还能显著提升概念理解。">提取练习（retrieval practice）</button>。当你学习任何新知识时，都在长期记忆的神经元之间建立连接；每次你从自己脑中把那些想法提取出来，就在强化这一组组连接。数百项研究表明，提取练习是最佳的学习方法，不仅能建立记忆，还能大幅提升对概念的理解。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="0:00" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="0:37" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a></p>
+    <p>而最有效的提取练习形式之一，就是结合了间隔重复的闪卡。如今除了 Quizlet、Anki 这些经典工具，你还可以用 GPT、NotebookLM 等 AI 工具来生成个性化的闪卡（讲稿还提及了另一种工具）。但无论选哪款应用，关键在于它必须内置<button class="term" data-def="根据你回忆某张卡片的难易程度，在你快要遗忘前自动重新安排出现时间的调度算法。">间隔重复算法</button>。这不只是锦上添花的功能，而是有认知科学与大量实证依据支撑的：算法会在预测你快忘掉之前重新推送这张卡片，而你对自己回忆难易程度的评分，正是算法判断记忆强度的关键数据。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="1:00" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="1:31" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="2:04" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a></p>
+    <p>间隔重复算法有几个明显的好处：<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="2:30" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a></p>
+    <ul>
+      <li><b>第一，省心</b>：算法包办所有调度，卡片会在需要时自动出现，不占用你的精力去安排复习计划；<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="2:37" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a></li>
+      <li><b>第二，减量</b>：因为系统会智能拉开间隔，你每天需要练习的卡片数量反而更少；<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="2:49" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a></li>
+      <li><b>第三，制造“<button class="term" data-def="心理学概念，指略微吃力地回忆恰好能强化长期记忆的最佳难度区间。">合意难度（desirable difficulty）</button>”</b>：在快忘未忘、略微吃力地回忆时，恰恰最能强化长期记忆。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="2:58" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a></li>
+    </ul>
+
+    <h3>避免孤立记忆：把闪卡连回上下文</h3>
+    <p>不过传统闪卡有个常见痛点：当你盯着问题怎么也想不起来时，翻到背面只看到一个孤立的正确答案，却还是不明白为什么对，也不知道它和学过的其他内容怎么联系。视频 08 演示了讲者正在试用的工具 smarterhumans.ai：每张闪卡都深层链接到教材、视频或笔记的精确位置（还可以用浏览器插件从网页、YouTube 或 Coursera 视频生成闪卡，或导入 Kindle 高亮和笔记）。回忆卡壳时，点一下来源按钮就能直接跳回原视频讲解该概念的时间点。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="3:16" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="3:51" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="5:02" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a></p>
+    <p>这背后的重点并不在于必须使用哪一个特定平台，而在于它体现的原则：结合间隔重复的提取练习是你最强大的学习工具；如果还能把每次练习连回丰富的上下文，你就能建立起真正扎实、互联的深度理解。<a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="5:39" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.coursera.org/learn/learning-how-to-learn/lecture/rQiRf/ai-powered-flashcards-with-spaced-repetition" data-label="How to Remember More: AI-Powered Flashcards with Spaced Repetition" data-t="6:03" data-v="08_ai-powered-flashcards-with-spaced-repetition">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>清醒会积累毒素、睡眠负责冲洗并重演加固记忆；平时少被动重读，多用带间隔重复和上下文链接的提取练习来真正记住。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d4q1" data-day="4" data-answer="b">
+      <p class="q">1. 关于睡眠对学习的作用，下面哪项不符合视频 07 的讲述？</p>
+      <button class="opt" data-k="a">a. 睡眠时脑细胞收缩、间隙变大，有助于冲刷清醒时积累的代谢毒素</button>
+      <button class="opt" data-k="b">b. 只要晚上好好睡觉，白天不用专注学习也能在睡梦中拼出新知识</button>
+      <button class="opt" data-k="c">c. 睡眠时大脑会擦除不重要部分并反复演练较难的神经模式</button>
+      <div class="explain" hidden><b>答案：b</b>（依据视频 07 0:12–2:32）。课程明确提醒，睡梦中其他脑区互相沟通拼凑解法的前提，是白天必须先用专注模式做过功课、种下种子。</div>
+    </div>
+    <div class="quiz" data-id="d4q2" data-day="4" data-answer="c">
+      <p class="q">2. 间隔重复算法为什么能创造“合意难度（desirable difficulty）”？</p>
+      <button class="opt" data-k="a">a. 它每天把所有旧卡片全部重考一遍</button>
+      <button class="opt" data-k="b">b. 它只推送你已经倒背如流的简单卡片</button>
+      <button class="opt" data-k="c">c. 它预测你快要遗忘的时间点再推回卡片，让你略微吃力地回忆</button>
+      <div class="explain" hidden><b>答案：c</b>（依据视频 08 2:04–3:15）。在预测快遗忘时重新提取，会带来适度的回忆难度，这种“吃力回忆”的甜蜜点最能强化长期记忆。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">5 分钟</span></div>
+    <textarea data-note="d4" placeholder="例如：复习时别再只是荧光笔划线重读了。今天我把刚学的 3 个核心概念做成问答卡，并在背面记下出处页码或视频时间；今晚睡前快速看一眼，保证睡够。"></textarea>
+    <div class="saved" data-saved="d4"></div>
+    <div class="stuck">
+      <span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我今天学了：1）睡眠能清理大脑代谢毒素并整理演练记忆；2）提取练习（主动回忆）远胜过重读高亮，最好搭配间隔重复和原文上下文链接。我的背景是：____。请帮我把我下面这段学习笔记，改写成 5 张“正面提问 + 背面简答 + 保留原文出处提示”的闪卡。">复制提问</button>
+    </div>
+  </div>
+
+  <button class="finish" data-day="4">完成第 4 天</button>
+  <p class="next-note" data-next="4" hidden>接下来做章末小测</p>
+</section>
+
+<!-- ==================== 章末小测 ==================== -->
+<section class="pane day" data-pane="test" hidden>
+  <p class="kicker">章末小测</p>
+  <h2>检验第 1 模块的 6 个核心认识</h2>
+
+  <div class="quiz" data-id="t1" data-day="test" data-answer="b">
+    <p class="q">1. 遇到全新类型、卡壳很久的难题时，课程建议怎么做？</p>
+    <button class="opt" data-k="a">a. 一直保持专注模式，绝不离开书桌</button>
+    <button class="opt" data-k="b">b. 暂时切换去散步、打盹等发散模式活动，再带新视角回到专注模式</button>
+    <button class="opt" data-k="c">c. 同时开启专注模式和发散模式</button>
+    <div class="explain" hidden><b>答案：b</b>（依据视频 01 3:00–4:15、视频 02 2:15–2:32）。同一时间无法处于两种模式；面对新思路问题时，切换到发散模式能从全局建立新连接，再回到专注模式精细求解。</div>
+  </div>
+
+  <div class="quiz" data-id="t2" data-day="test" data-answer="c">
+    <p class="q">2. 关于完整版番茄工作法（Pomodoro），哪个顺序是正确的？</p>
+    <button class="opt" data-k="a">a. 25 分钟专注 → 看 5 分钟手机 → 再回忆 2 分钟</button>
+    <button class="opt" data-k="b">b. 5 分钟回忆 → 25 分钟专注 → 马上开始下一轮</button>
+    <button class="opt" data-k="c">c. 25 分钟无干扰专注 → 2–5 分钟主动提取回忆 → 2–3 分钟不看手机清醒静息</button>
+    <div class="explain" hidden><b>答案：c</b>（依据视频 04 1:53–5:00）。25 分钟后的两段恢复期（主动提取 + 清醒静息）最为关键，且静息时不要看手机。</div>
+  </div>
+
+  <div class="quiz" data-id="t3" data-day="test" data-answer="a">
+    <p class="q">3. 为什么一想到不喜欢的任务就想逃避去玩手机，但真正动手一会儿就好了？</p>
+    <button class="opt" data-k="a">a. 面对不想做的事时大脑激活了痛觉相关区域，但开始做不久后这种神经不适感就会消失</button>
+    <button class="opt" data-k="b">b. 大脑只在下午激活痛觉区，过一会儿时间到了就自动不痛了</button>
+    <button class="opt" data-k="c">c. 手机会彻底消除长期记忆里的负担</button>
+    <div class="explain" hidden><b>答案：a</b>（依据视频 04 0:26–0:56）。痛觉区激活是拖延的诱因，但只要开始动手不久，神经不适感就会消退。</div>
+  </div>
+
+  <div class="quiz" data-id="t4" data-day="test" data-answer="b">
+    <p class="q">4. 为什么数学和科学概念有时比“cow（牛）”这类词更难学？</p>
+    <button class="opt" data-k="a">a. 因为数学单词拼写更长</button>
+    <button class="opt" data-k="b">b. 因为它们更抽象，既没有田野里的实物可指，也不像情绪词那样容易直接感受到</button>
+    <button class="opt" data-k="c">c. 因为大脑只有工作记忆能学数学，长期记忆存不下</button>
+    <div class="explain" hidden><b>答案：b</b>（依据视频 05 1:52–3:49）。抽象概念缺乏实物和情绪依托，因此更需要反复练习，把抽象想法变成具体的神经模式。</div>
+  </div>
+
+  <div class="quiz" data-id="t5" data-day="test" data-answer="c">
+    <p class="q">5. 关于工作记忆与长期记忆，下面哪项说法准确？</p>
+    <button class="opt" data-k="a">a. 工作记忆现在被认为能装下 20 个独立信息</button>
+    <button class="opt" data-k="b">b. 长期记忆容量很小，容易塞满</button>
+    <button class="opt" data-k="c">c. 工作记忆约容纳 4 个组块且易消散；长期记忆像巨大仓库，靠间隔重复更易存牢和提取</button>
+    <div class="explain" hidden><b>答案：c</b>（依据视频 06 1:08–4:14）。工作记忆约 4 个组块，需靠不断重复对抗消散；长期记忆可容纳数十亿项，适合用跨多天的间隔重复巩固。</div>
+  </div>
+
+  <div class="quiz" data-id="t6" data-day="test" data-answer="a">
+    <p class="q">6. 复习时相比“反复重读和荧光笔划线”，课程更推荐哪种做法？</p>
+    <button class="opt" data-k="a">a. 结合间隔重复和原文上下文的提取练习（主动回忆）</button>
+    <button class="opt" data-k="b">b. 考前熬夜通宵把讲义重读 20 遍</button>
+    <button class="opt" data-k="c">c. 只看孤立的正确答案，不回看任何上下文</button>
+    <div class="explain" hidden><b>答案：a</b>（依据视频 07 0:37–0:57 与视频 08 0:00–1:42、5:39–6:25）。熬夜缺觉会让代谢毒素影响思考；数百项研究表明提取练习最有效，搭配间隔重复和上下文链接能建立深度理解。</div>
+  </div>
+
+  <div class="score" id="score" hidden></div>
+</section>
+
+<!-- ==================== 错题本 ==================== -->
+<section class="pane day" data-pane="mist" hidden>
+  <p class="kicker">错题本</p>
+  <h2>需要再看一眼的题</h2>
+  <div id="mist-list"></div>
+</section>
+
+<details class="internal">
+  <summary>内部改版说明</summary>
+  <div class="in"><p>本页面依据 Coursera 课程《Learning How to Learn》第 1 模块的公开视频字幕制作，仅供内部学习使用，请勿对外发布。</p></div>
+</details>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const one = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const panes = new Map(all(".pane[data-pane]").map(pane => [pane.dataset.pane, pane]));
+  const tabs = all(".tab[data-go]").filter(tab => {
+    tab.hidden = !panes.has(tab.dataset.go);
+    return !tab.hidden;
+  });
+  const days = all("section.pane.day[data-pane]")
+    .map(pane => pane.dataset.pane)
+    .filter(id => /^\d+$/.test(id));
+  const dayLabel = id => id === "test" ? "章末小测" : "第 " + id + " 天";
+  const storageKey = "study-open-courses:" + document.title;
+  const progress = one("#prog-text");
+  const tabsStrip = one(".tabs");
+  const hint = one("#tabs-hint");
+  const start = one("#go-today");
+  const state = {done: {}, quiz: {}, recall: {}, notes: {}, wrong: {}};
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    for (const key of Object.keys(state)) {
+      if (stored?.[key] && typeof stored[key] === "object") state[key] = stored[key];
+    }
+  } catch {
+    // The course remains usable when browser storage is unavailable.
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  let toastTimer;
+  function toast(text) {
+    const element = one("#toast");
+    element.textContent = text;
+    element.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => element.classList.remove("show"), 1800);
+  }
+
+  function nextPane() {
+    return days.find(day => !state.done[day]) || (panes.has("test") ? "test" : null);
+  }
+
+  function updateOverflowHint() {
+    const overflow = tabsStrip.scrollWidth - tabsStrip.clientWidth;
+    tabsStrip.classList.toggle("more", tabsStrip.scrollLeft < overflow - 4);
+    hint.hidden = overflow <= 4;
+  }
+
+  function show(id) {
+    if (!panes.has(id)) return;
+    for (const [key, pane] of panes) pane.hidden = key !== id;
+    for (const tab of tabs) {
+      const active = tab.dataset.go === id;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active) tab.scrollIntoView({inline: "nearest", block: "nearest"});
+    }
+    if (id === "mist") renderMistakes();
+    if (days.indexOf(id) > 0) renderReview(id);
+    window.scrollTo(0, 0);
+    try {
+      history.replaceState(null, "", "#" + id);
+    } catch {
+      // Some local-file viewers restrict history changes.
+    }
+    updateOverflowHint();
+  }
+
+  function updateProgress() {
+    const count = days.filter(day => state.done[day]).length;
+    progress.textContent = count + " / " + days.length + " 天";
+    one("#prog-bar").style.width = (count / days.length * 100) + "%";
+    for (const tab of tabs) tab.classList.toggle("done", Boolean(state.done[tab.dataset.go]));
+    for (const button of all(".finish[data-day]")) {
+      const day = button.dataset.day;
+      if (!state.done[day]) continue;
+      button.classList.add("is-done");
+      button.textContent = nextPane() ? "已完成，继续学习" : "已完成";
+      button.disabled = !nextPane();
+      const note = all("[data-next]").find(el => el.dataset.next === day);
+      if (note) note.hidden = false;
+    }
+    const wrong = Object.keys(state.wrong).length;
+    one("#mist-cnt").textContent = wrong || "";
+    if (start) {
+      const next = nextPane();
+      start.disabled = !next;
+      start.textContent = !next ? "本章已完成" : next === "test" ? "去做章末小测" :
+        (count ? "继续学习" : "开始") + dayLabel(next);
+    }
+    updateOverflowHint();
+  }
+
+  function addWrong(id, day, label, question, answer) {
+    state.wrong[id] = {day, from: dayLabel(day) + " · " + label, q: question, a: answer, t: Date.now()};
+  }
+
+  function bindRecall(card, reviewId) {
+    const reveal = one(".reveal", card);
+    const answer = one(".a", card);
+    if (!reveal || !answer) return;
+    const id = card.dataset.id;
+    const ratings = all(".rate button", card);
+    const setRating = rating => {
+      for (const button of ratings) {
+        button.classList.toggle("on-ok", button.dataset.r === "ok" && rating === "ok");
+        button.classList.toggle("on-no", button.dataset.r === "no" && rating === "no");
+      }
+    };
+    const showAnswer = () => {
+      reveal.hidden = true;
+      answer.hidden = false;
+    };
+    reveal.addEventListener("click", showAnswer);
+    if (!reviewId && state.recall[id]) {
+      showAnswer();
+      setRating(state.recall[id]);
+    }
+    for (const button of ratings) button.addEventListener("click", () => {
+      const rating = button.dataset.r;
+      setRating(rating);
+      if (reviewId) {
+        if (rating === "ok") delete state.wrong[reviewId];
+        toast(rating === "ok" ? "已从错题本移除" : "已保留在错题本");
+      } else if (id) {
+        state.recall[id] = rating;
+        if (rating === "ok") {
+          delete state.wrong[id];
+        } else {
+          const copy = answer.cloneNode(true);
+          one(".rate", copy)?.remove();
+          addWrong(id, card.dataset.day, "热身", one(".q", card).textContent, copy.textContent.trim());
+        }
+      }
+      save();
+      updateProgress();
+    });
+  }
+
+  function renderReview(day) {
+    const slot = all(".review-slot").find(el => el.dataset.day === day);
+    if (!slot) return;
+    slot.replaceChildren();
+    const cards = Object.entries(state.wrong)
+      .filter(([, item]) => days.includes(item.day) && days.indexOf(item.day) < days.indexOf(day))
+      .sort(([, a], [, b]) => a.t - b.t)
+      .slice(0, 2);
+    for (const [id, item] of cards) {
+      const card = document.createElement("div");
+      card.className = "recall";
+      card.innerHTML = '<span class="tag"></span><p class="q"></p>' +
+        '<button class="reveal">想好了，看答案</button><div class="a" hidden>' +
+        '<span class="txt"></span><div class="rate"><button data-r="ok">这次记得</button>' +
+        '<button data-r="no">还没记住</button></div></div>';
+      one(".tag", card).textContent = "错题本 · 来自" + item.from;
+      one(".q", card).textContent = item.q;
+      one(".txt", card).textContent = item.a;
+      slot.append(card);
+      bindRecall(card, id);
+    }
+  }
+
+  function renderMistakes() {
+    const box = one("#mist-list");
+    if (!box) return;
+    box.replaceChildren();
+    const entries = Object.entries(state.wrong);
+    if (!entries.length) box.innerHTML = '<p class="mist-empty">还没有错题。</p>';
+    for (const [id, item] of entries) {
+      const card = document.createElement("div");
+      card.className = "mist";
+      card.innerHTML = '<div class="from"></div><p class="q"></p><p class="a"></p>' +
+        '<button class="ghost">已掌握</button>';
+      one(".from", card).textContent = item.from;
+      one(".q", card).textContent = item.q;
+      one(".a", card).textContent = item.a;
+      one(".ghost", card).addEventListener("click", () => {
+        delete state.wrong[id];
+        save();
+        updateProgress();
+        renderMistakes();
+      });
+      box.append(card);
+    }
+  }
+
+  function renderScore() {
+    const score = one("#score");
+    if (!score) return;
+    const quizzes = all('.quiz[data-day="test"]');
+    score.hidden = !quizzes.length || quizzes.some(quiz => !state.quiz[quiz.dataset.id]);
+    if (score.hidden) return;
+    const correct = quizzes.filter(quiz => state.quiz[quiz.dataset.id] === quiz.dataset.answer).length;
+    score.textContent = "答对 " + correct + " / " + quizzes.length;
+  }
+
+  for (const card of all(".recall")) bindRecall(card);
+  for (const quiz of all(".quiz[data-id][data-answer]")) {
+    const options = all(".opt[data-k]", quiz);
+    const explanation = one(".explain", quiz);
+    const correct = quiz.dataset.answer;
+    const id = quiz.dataset.id;
+    function showAnswer(picked) {
+      for (const option of options) {
+        option.disabled = true;
+        option.classList.toggle("right", option.dataset.k === correct);
+        option.classList.toggle("wrong", option.dataset.k === picked && picked !== correct);
+      }
+      if (explanation) explanation.hidden = false;
+    }
+    if (state.quiz[id]) showAnswer(state.quiz[id]);
+    for (const option of options) option.addEventListener("click", () => {
+      const picked = option.dataset.k;
+      state.quiz[id] = picked;
+      showAnswer(picked);
+      if (picked !== correct) {
+        const answer = options.find(el => el.dataset.k === correct)?.textContent || "";
+        const question = one(".q", quiz)?.textContent || "";
+        addWrong(id, quiz.dataset.day, "小题", question, explanation?.textContent.trim() || answer);
+      }
+      save();
+      updateProgress();
+      renderScore();
+    });
+  }
+  renderScore();
+
+  for (const field of all("textarea[data-note]")) {
+    const id = field.dataset.note;
+    field.value = state.notes[id] ?? field.value;
+    const message = all("[data-saved]").find(el => el.dataset.saved === id);
+    field.addEventListener("input", () => {
+      state.notes[id] = field.value;
+      const stored = save();
+      if (message) message.textContent = stored ? "已保存在这台设备上" : "此浏览器无法保存到本机";
+    });
+  }
+
+  for (const button of all(".copy[data-prompt]")) {
+    button.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(button.dataset.prompt);
+        toast("已复制");
+      } catch {
+        window.prompt("复制下面这段", button.dataset.prompt);
+      }
+    });
+  }
+
+  for (const source of all("a.src[data-t]")) {
+    if (!source.dataset.t) continue;
+    source.textContent = "视频 · " + (source.dataset.label || "课程") + " · " + source.dataset.t;
+    source.title = "打开后拖到 " + source.dataset.t;
+  }
+
+  for (const term of all(".term[data-def]")) {
+    const host = term.closest("li,p") || term;
+    let note;
+    term.setAttribute("aria-expanded", "false");
+    term.addEventListener("click", () => {
+      if (note) {
+        note.remove();
+        note = null;
+        term.setAttribute("aria-expanded", "false");
+      } else {
+        note = document.createElement(host.tagName === "LI" ? "li" : "div");
+        note.className = "term-note";
+        note.textContent = term.textContent + "：" + term.dataset.def;
+        host.insertAdjacentElement("afterend", note);
+        term.setAttribute("aria-expanded", "true");
+      }
+    });
+  }
+
+  for (const button of all(".finish[data-day]")) {
+    button.addEventListener("click", () => {
+      const day = button.dataset.day;
+      if (!days.includes(day)) return;
+      if (state.done[day]) {
+        show(nextPane());
+        return;
+      }
+      state.done[day] = Date.now();
+      save();
+      updateProgress();
+      toast(days.every(id => state.done[id]) ? "本章正文学完了" : dayLabel(day) + "完成");
+    });
+  }
+
+  for (const [index, tab] of tabs.entries()) {
+    const id = tab.dataset.go;
+    const pane = panes.get(id);
+    tab.id = "tab-" + id;
+    pane.id ||= "pane-" + id;
+    pane.setAttribute("role", "tabpanel");
+    pane.setAttribute("aria-labelledby", tab.id);
+    tab.setAttribute("aria-controls", pane.id);
+    tab.addEventListener("click", () => show(id));
+    tab.addEventListener("keydown", event => {
+      const target = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      tabs[target].focus();
+      show(tabs[target].dataset.go);
+    });
+  }
+  start?.addEventListener("click", () => show(nextPane()));
+  tabsStrip.addEventListener("scroll", updateOverflowHint, {passive: true});
+  window.addEventListener("resize", updateOverflowHint);
+  updateProgress();
+  const initial = location.hash.slice(1);
+  show(panes.has(initial) ? initial : panes.has("home") ? "home" : days[0]);
+})();
+</script>
+</body>
+</html>

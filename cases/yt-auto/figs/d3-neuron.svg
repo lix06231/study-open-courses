@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="660" height="300" fill="#fff"/>
+<rect x="10" y="55" width="112" height="40" rx="8" fill="#dff1ea" stroke="#146c5a"/>
+<text x="66" y="81" text-anchor="middle" font-size="16" fill="#18201d">x1 年龄</text>
+<line x1="122" y1="75" x2="243" y2="116.25" stroke="#18201d" stroke-width="1.5"/>
+<text x="181.0" y="87.625" text-anchor="middle" font-size="16" font-weight="700" fill="#9b5d27">w1</text>
+<rect x="10" y="130" width="112" height="40" rx="8" fill="#dff1ea" stroke="#146c5a"/>
+<text x="66" y="156" text-anchor="middle" font-size="16" fill="#18201d">x2 收入</text>
+<line x1="122" y1="150" x2="243" y2="150.0" stroke="#18201d" stroke-width="1.5"/>
+<text x="181.0" y="142.0" text-anchor="middle" font-size="16" font-weight="700" fill="#9b5d27">w2</text>
+<rect x="10" y="205" width="112" height="40" rx="8" fill="#dff1ea" stroke="#146c5a"/>
+<text x="66" y="231" text-anchor="middle" font-size="16" fill="#18201d">x3 教育</text>
+<line x1="122" y1="225" x2="243" y2="183.75" stroke="#18201d" stroke-width="1.5"/>
+<text x="181.0" y="196.375" text-anchor="middle" font-size="16" font-weight="700" fill="#9b5d27">w3</text>
+<circle cx="320" cy="150" r="80" fill="#fff" stroke="#146c5a" stroke-width="2.5"/>
+<line x1="320" y1="78" x2="320" y2="222" stroke="#d9ddd6" stroke-width="1.5"/>
+<text x="282" y="146" text-anchor="middle" font-size="16" fill="#18201d">Σ wᵢxᵢ</text>
+<text x="282" y="170" text-anchor="middle" font-size="16" fill="#18201d">+ b</text>
+<text x="360" y="156" text-anchor="middle" font-size="16" fill="#18201d">sigmoid</text>
+<text x="312" y="256" text-anchor="end" font-size="15" fill="#64706b">① 线性部分</text>
+<text x="328" y="256" font-size="15" fill="#64706b">② 激活函数</text>
+<line x1="400" y1="150" x2="448" y2="150" stroke="#18201d" stroke-width="1.5"/>
+<polygon points="448,144 460,150 448,156" fill="#18201d"/>
+<text x="468" y="120" font-size="17" font-weight="700" fill="#146c5a">0 到 1 之间</text>
+<text x="468" y="152" font-size="15" fill="#18201d">≥ 0.5：激活</text>
+<text x="468" y="174" font-size="15" fill="#18201d">（会买）</text>
+<text x="468" y="202" font-size="15" fill="#18201d">&lt; 0.5：未激活</text>
+<text x="10" y="26" font-size="15" fill="#64706b">特征（输入）</text>
+<text x="181.0" y="26" text-anchor="middle" font-size="15" fill="#9b5d27">权重</text>
+<text x="320" y="26" text-anchor="middle" font-size="15" fill="#146c5a">一个神经元</text>
+</svg>

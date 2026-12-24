@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI for Everyone · 第一章 · 每日学习版</title>
+<style>
+:root{
+  --ink:#18201d; --muted:#64706b; --paper:#fbfaf6; --panel:#f0eee6; --line:#d9ddd6;
+  --accent:#146c5a; --accent-soft:#dff1ea; --warm:#9b5d27; --warm-soft:#f8eadc;
+  --bad:#a63d32; --bad-soft:#f7e3df;
+  --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  --sans:Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans)}
+button{font:inherit;color:inherit}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.1rem 5rem}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(251,250,246,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-in{max-width:40rem;margin:0 auto;padding:.6rem 1.1rem .55rem}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.brand{font-size:.8rem;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--ink);font-weight:700}
+.bar{height:4px;background:var(--panel);border-radius:2px;margin:.45rem 0 .5rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.1rem}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .8rem;font-size:.85rem;cursor:pointer;position:relative}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.done::after{content:"✓";margin-left:.3rem;color:var(--accent);font-weight:700}
+.tab[aria-selected="true"].done::after{color:#9fe0c9}
+.tab .cnt{display:inline-block;min-width:1.2rem;padding:0 .3rem;margin-left:.3rem;border-radius:999px;background:var(--bad);color:#fff;font-size:.72rem;line-height:1.2rem;text-align:center}
+.tab .cnt:empty{display:none}
+
+/* cover */
+.cover{padding:2.2rem 0 1.4rem;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;font-size:.74rem;margin:0}
+h1{font-family:var(--serif);font-size:1.9rem;line-height:1.3;margin:.5rem 0 .4rem;font-weight:700}
+.sub{color:var(--muted);margin:0 0 1rem;font-size:1rem}
+.how{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;font-size:.93rem}
+.how ol{margin:.3rem 0 0;padding-left:1.2rem}
+.how li{margin:.15rem 0}
+.today{display:block;width:100%;margin-top:1rem;padding:.8rem;border:0;border-radius:.6rem;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+
+/* day */
+.day{padding-top:1.6rem}
+.kicker{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.06em;margin:0}
+h2{font-family:var(--serif);font-size:1.5rem;line-height:1.35;margin:.35rem 0 .7rem}
+.goals{list-style:none;margin:0 0 1.2rem;padding:.75rem 1rem;background:var(--accent-soft);border-radius:.6rem;font-size:.93rem}
+.goals li::before{content:"学完你能 ";color:var(--accent);font-weight:700;font-size:.8rem}
+.goals li+li{margin-top:.2rem}
+.step{margin:1.6rem 0}
+.step-h{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem;margin-bottom:.6rem}
+.step-h .n{display:inline-grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.85rem}
+.step-h .t{margin-left:auto;font-weight:500;color:var(--muted);font-size:.8rem}
+h3{font-family:var(--serif);font-size:1.15rem;margin:1.5rem 0 .4rem;line-height:1.45}
+p{margin:.55rem 0}
+.lesson ul{padding-left:1.2rem;margin:.4rem 0}
+.lesson li{margin:.2rem 0}
+.src{border:0;background:var(--panel);color:var(--muted);font-size:.72rem;border-radius:.3rem;padding:.05rem .4rem;margin-left:.3rem;vertical-align:.15em;cursor:pointer;line-height:1.5}
+.src-note{display:block;font-size:.78rem;color:var(--muted);margin:.2rem 0 .4rem;padding-left:.6rem;border-left:2px solid var(--line)}
+.extra{margin:1rem 0;padding:.75rem 1rem;background:var(--warm-soft);border-radius:0 .5rem .5rem 0;border-left:3px solid var(--warm);font-size:.95rem}
+.extra .lab{display:block;font-size:.74rem;font-weight:700;color:var(--warm);letter-spacing:.04em;margin-bottom:.15rem}
+.key{font-weight:700;background:linear-gradient(transparent 62%,#cfeee2 62%)}
+figure{margin:1.1rem -.3rem;padding:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem;background:#fff}
+figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.35rem}
+
+/* recall cards */
+.recall{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.6rem 0}
+.recall .q{font-weight:600;margin:0}
+.recall .tag{font-size:.72rem;color:var(--bad);font-weight:700;display:block;margin-bottom:.15rem}
+.reveal,.rate button,.opt,.copy,.finish,.ghost{cursor:pointer}
+.reveal{margin-top:.5rem;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:.4rem;padding:.3rem .75rem;font-size:.88rem}
+.recall .a{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line);font-size:.95rem}
+.rate{display:flex;gap:.5rem;margin-top:.5rem}
+.rate button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:.4rem;padding:.35rem;font-size:.88rem}
+.rate button.on-ok{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.rate button.on-no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+
+/* quiz */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.85rem 1rem;margin:.7rem 0}
+.quiz .q{font-weight:600;margin:0 0 .5rem}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:.45rem;padding:.55rem .75rem;margin:.35rem 0;font-size:.95rem;line-height:1.5}
+.opt.right{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.explain{margin-top:.5rem;font-size:.93rem;padding:.55rem .75rem;border-radius:.45rem;background:var(--panel)}
+.explain b{display:block}
+
+/* practice */
+textarea{width:100%;min-height:7rem;border:1px solid var(--line);border-radius:.5rem;padding:.7rem;font:inherit;font-size:.95rem;background:#fff;resize:vertical}
+.saved{font-size:.75rem;color:var(--muted);min-height:1.1rem}
+details{border:1px solid var(--line);border-radius:.6rem;background:#fff;margin:.7rem 0}
+details>summary{cursor:pointer;padding:.65rem 1rem;font-weight:700;font-size:.95rem;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"＋";display:inline-block;width:1.2rem;color:var(--accent)}
+details[open]>summary::before{content:"－"}
+details .in{padding:0 1rem .8rem;font-size:.95rem}
+details.deep{background:var(--panel);border-style:dashed}
+details.deep>summary .skip{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:.3rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.internal td:first-child{white-space:nowrap}
+
+/* stuck + finish */
+.stuck{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0;padding:.8rem 1rem;border-radius:.6rem;background:#fff;border:1px solid var(--line);font-size:.92rem}
+.stuck span{flex:1 1 12rem;color:var(--muted)}
+.copy{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:.45rem;padding:.4rem .8rem;font-weight:700;font-size:.88rem}
+.finish{display:block;width:100%;padding:.9rem;border:0;border-radius:.6rem;background:var(--ink);color:#fff;font-weight:800;font-size:1.02rem;margin-top:1.2rem}
+.finish.is-done{background:var(--accent)}
+.next-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.6rem}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:.45rem;padding:.35rem .8rem;font-size:.85rem}
+
+/* mistakes */
+.mist-empty{color:var(--muted);text-align:center;padding:2rem 0}
+.mist{background:#fff;border:1px solid var(--line);border-left:3px solid var(--bad);border-radius:0 .5rem .5rem 0;padding:.7rem 1rem;margin:.6rem 0}
+.mist .from{font-size:.74rem;color:var(--muted)}
+.mist .q{font-weight:600;margin:.15rem 0}
+.mist .a{font-size:.93rem;margin:.25rem 0 .5rem}
+
+.score{font-family:var(--serif);font-size:1.3rem;text-align:center;margin:1rem 0;padding:1rem;background:var(--accent-soft);border-radius:.6rem}
+.internal{margin-top:3rem;border-color:var(--warm)}
+.internal>summary{color:var(--warm)}
+.toast{position:fixed;left:50%;bottom:1.5rem;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(150%);background:var(--ink);color:#fff;padding:.55rem 1rem;border-radius:.5rem;font-size:.9rem;transition:transform .25s;z-index:9}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+.term{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:1.5px dotted var(--accent);cursor:pointer;line-height:inherit}
+.term-note{display:block;list-style:none;font-size:.85rem;color:var(--ink);background:var(--accent-soft);border-radius:.35rem;margin:.3rem 0 .5rem;padding:.35rem .6rem}
+a.src{display:inline-block;background:none;border:0;padding:0 .1rem;margin-left:.35rem;font-size:.66rem;line-height:1.4;color:#8b948f;text-decoration:none;border-bottom:1px dotted #b9c2bd;vertical-align:.12em;white-space:nowrap}
+a.src::after{content:" ↗";font-size:.6rem}
+.recap{margin:1.4rem 0 .4rem;padding:.85rem 1rem;border:1.5px solid var(--accent);border-radius:.6rem;background:#fff;font-size:.98rem}
+.recap b{display:block;color:var(--accent);font-size:.8rem;letter-spacing:.06em;margin-bottom:.2rem}
+.lesson ol{padding-left:1.3rem;margin:.4rem 0}
+.lesson ol li{margin:.35rem 0}
+.extra p{margin:0}
+caption{caption-side:bottom}
+.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+[hidden]{display:none!important}
+@media (min-width:720px){body{font-size:17.5px} h1{font-size:2.2rem}}
+@media print{.top,.stuck,.finish,.today,.copy,.reveal,.rate,.internal{display:none!important} [hidden]{display:block!important} .day{break-before:page}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <div class="top-row">
+    <div class="brand"><b>AI for Everyone</b> · 第一章 什么是 AI</div>
+    <div class="brand" id="prog-text">0 / 5 天</div>
+  </div>
+  <div class="bar"><i id="prog-bar"></i></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-go="home" aria-selected="true">开始</button>
+    <button class="tab" role="tab" data-go="1">第 1 天</button>
+    <button class="tab" role="tab" data-go="2">第 2 天</button>
+    <button class="tab" role="tab" data-go="3">第 3 天</button>
+    <button class="tab" role="tab" data-go="4">第 4 天</button>
+    <button class="tab" role="tab" data-go="5">第 5 天</button>
+    <button class="tab" role="tab" data-go="test">章末小测</button>
+    <button class="tab" role="tab" data-go="mist">错题本<span class="cnt" id="mist-cnt"></span></button>
+  </div>
+</div></div>
+
+<div class="wrap">
+<!-- ============ HOME ============ -->
+<section class="pane" data-pane="home">
+  <div class="cover">
+    <p class="eyebrow">吴恩达 · AI for Everyone · 中文学习版</p>
+    <h1>第一章　什么是 AI</h1>
+    <p class="sub">5 天学完，每天 20 分钟左右。原课本章是 9 段视频，共约 70 分钟。</p>
+    <div class="how">
+      <b>每天这样学</b>
+      <ol>
+        <li><b>热身</b>：先回忆上一天的内容。没记住的题会进错题本，之后几天还会再出现。</li>
+        <li><b>今天学</b>：完整的讲解和图，最后用“一句话记住”收个尾。</li>
+        <li><b>马上试</b>：两三道小题，做完马上看解析。</li>
+        <li><b>用到你身上</b>：拿你自己的工作做一个小练习。</li>
+      </ol>
+      <p style="margin:.5rem 0 0;color:var(--muted);font-size:.85rem">带虚线下划线的词点一下能看解释。灰色小字是原课出处，点一下会打开官网上对应的那段视频，方便你对照。棕色框是补充讲解，不是吴恩达的原话。“想深入”的内容可以跳过。</p>
+    </div>
+    <button class="today" id="go-today">开始今天的学习</button>
+  </div>
+</section>
+
+<!-- ============ DAY 1 ============ -->
+<section class="pane day" data-pane="1" hidden>
+  <p class="kicker">第 1 天 · 约 20 分钟</p>
+  <h2>AI 到底是什么，监督学习怎么工作</h2>
+  <ul class="goals">
+    <li>分清“只会一件事的 AI”、生成式 AI 和通用人工智能</li>
+    <li>用“输入 A → 输出 B”描述一个 AI 应用，包括 ChatGPT</li>
+    <li>说出这几年 AI 突然变强的两个原因</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：先猜一猜<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d1w1" data-day="1">
+      <p class="q">先别往下看：你觉得目前 AI 最赚钱的一种用途是什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>吴恩达说，监督学习里最赚钱的可能是<b>在线广告</b>：根据广告和用户的信息，预测用户会不会点击。他自己也说，这不算最激动人心的应用，但经济影响非常大。先猜再学，记得更牢。</div>
+    </div>
+    <div class="recall" data-id="d1w2" data-day="1">
+      <p class="q">ChatGPT 这类生成式 AI，在 AI 预期创造的全部价值里大约占多少？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>大约<b>两成左右</b>。下面会讲剩下的大头来自哪里。</div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>先给 AI 降降温</h3>
+    <p>吴恩达开课先摆出一组数字：麦肯锡全球研究院估计，到 2033 年，AI 每年会带来 13–22 万亿美元的经济价值。其中生成式 AI，也就是能写文字、画图、生成声音的那类技术，预计贡献 5–6 万亿。<span class="key">更大的一块来自其他类型的 AI，比如监督学习</span>，这也是这门课重点讲的东西。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" target="_blank" rel="noopener" data-v="01_week-1-introduction" data-label="Introduction" data-t="0:44">视频 · Introduction</a></p>
+    <p>这些价值也不只在软件行业。AI 已经在软件行业创造了很多价值，但麦肯锡认为，未来还有很大一部分价值会出现在软件行业之外：零售、旅游、交通、汽车、材料、制造业。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" target="_blank" rel="noopener" data-v="01_week-1-introduction" data-label="Introduction" data-t="1:27">视频 · Introduction</a></p>
+    <p>吴恩达说，他很难举出一个未来几年不会被 AI 明显影响的行业。他和朋友玩过一个游戏，比谁能说出一个不受影响的行业，他想到的最好答案是做饭，因为他想不出怎么用 AI 或机器人给人做一桌菜。有一次他在台上这么说，台下一位做机器人研究的教授朋友站起来说：大多数人的发型，我的机器人确实剪不了；但你吴恩达的发型，它能剪。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" target="_blank" rel="noopener" data-v="01_week-1-introduction" data-label="Introduction" data-t="1:46">视频 · Introduction</a></p>
+
+    <h3>“AI”这个词，其实指了好几件事</h3>
+    <p>吴恩达认为，围绕 AI 的很多炒作是没有必要的，一个原因是大家把不同的东西都叫 AI：<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" target="_blank" rel="noopener" data-v="01_week-1-introduction" data-label="Introduction" data-t="2:26">视频 · Introduction</a></p>
+    <ul>
+      <li><b>只会一件事的 AI</b>（也叫狭义人工智能）：智能音箱、自动驾驶、网页搜索，以及农业和工厂里的 AI。他把它们比作“只会一个把戏的小马”，但只要把戏找对了，价值就非常大。他说，今天 AI 创造的价值，很大一部分来自这一类。</li>
+      <li><b>生成式 AI</b>：ChatGPT 这类工具越来越通用，能当文字编辑、头脑风暴的搭档、写摘要的助手，做很多不同的事。</li>
+      <li><b>通用人工智能</b>（AGI）：能做人类能做的任何脑力工作，甚至超过人类。很多人担心“机器人统治人类”，担心的就是它。</li>
+    </ul>
+    <p>他的判断是：前两类的进展是真实的，但它们只是朝通用人工智能迈出的“很小的几步”。通用人工智能还需要好几次技术突破，可能要几十年甚至几百年，他认为自己这辈子肯定看不到，所以没必要为它过度焦虑。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" target="_blank" rel="noopener" data-v="01_week-1-introduction" data-label="Introduction" data-t="3:40">视频 · Introduction</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>分清这几类有什么用？下次看到“AI 做到了某某事”的新闻，你可以先问一句：这是哪一类 AI 做到的？一个只会识别划痕的系统再准，也不代表它能写报告；ChatGPT 能写报告，也不代表它离“像人一样思考”已经很近。很多误判，都是把这几类混为一谈造成的。</div>
+
+    <h3>监督学习：看到 A，给出 B</h3>
+    <p>吴恩达说，这一轮 AI 热潮背后最主要的工具是机器学习，而最常用的机器学习叫<b>监督学习</b>：学会从输入 A 到输出 B 的<button class="term" data-def="对应关系：给定一个 A，就有一个 B 跟它对应。">映射</button>。他举了这些例子：<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" target="_blank" rel="noopener" data-v="02_machine-learning" data-label="Machine Learning" data-t="0:17">视频 · Machine Learning</a></p>
+    <ul>
+      <li>一封邮件 → 是不是垃圾邮件（是记 1，不是记 0）。这就是垃圾邮件过滤器的核心。</li>
+      <li>一段录音 → 对应的文字。这是语音识别。</li>
+      <li>一句英文 → 中文或西班牙文。这是机器翻译。</li>
+      <li>广告的信息加上用户的信息 → 用户会不会点击。把用户最可能点的广告推给他，非常赚钱。</li>
+      <li>车上的摄像头画面和雷达数据 → 周围其他车辆的位置，好让自动驾驶的车避开它们。</li>
+      <li>生产线上刚做好的手机的照片 → 有没有划痕、凹坑等缺陷。这能帮工厂减少次品。</li>
+    </ul>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span><p>具体怎么做？你要准备大量已经知道答案的例子，也就是成对的 (A, B)。比如一万封邮件，每封都已经<button class="term" data-def="给数据配上“标准答案”，也就是 B。比如在每封邮件旁边注明“是”或“不是”垃圾邮件。">标注</button>好“是”或“不是”垃圾邮件。AI 在这些例子上反复调整自己，直到看到一封没见过的新邮件，也能给出靠谱的判断。这个过程叫<button class="term" data-def="让 AI 在大量 (A, B) 例子上反复调整自己的过程。训练好以后得到的那个能用的系统，通常叫“模型”。">训练</button>。</p></div>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgNDIwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIj4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImFycm93IiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iNyIgcmVmWD0iMTAiIHJlZlk9IjMuNSIgb3JpZW50PSJhdXRvIj4KICAgICAgPHBvbHlnb24gcG9pbnRzPSIwIDAsIDEwIDMuNSwgMCA3IiBmaWxsPSIjNGE1NTY4Ii8+CiAgICA8L21hcmtlcj4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYm94R3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZWJmNGZmIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTJlOGYwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjgwIiBoZWlnaHQ9IjQyMCIgZmlsbD0iI2ZmZmZmZiIgcng9IjgiLz4KICA8dGV4dCB4PSIzNDAiIHk9IjMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWExYTJlIj7nm5HnnaPlrabkuaDvvJpBIOKGkiBCIOaYoOWwhDwvdGV4dD4KICA8dGV4dCB4PSIzNDAiIHk9IjUyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjY2Ij4iVGhlIG1vc3QgY29tbW9ubHkgdXNlZCB0eXBlIG9mIG1hY2hpbmUgbGVhcm5pbmcgbGVhcm5zIEEgdG8gQiBtYXBwaW5ncyIg4oCUIOWQtOaBqei+vjwvdGV4dD4KCiAgPCEtLSBSb3cgMTogRW1haWwg4oaSIFNwYW0gLS0+CiAgPHJlY3QgeD0iNDAiIHk9Ijc4IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0idXJsKCNib3hHcmFkKSIgc3Ryb2tlPSIjYTBhZWMwIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIxMzAiIHk9IjEwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzJkMzc0OCI+QTog6YKu5Lu25YaF5a65PC90ZXh0PgogIDx0ZXh0IHg9IjEzMCIgeT0iMTE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjNzE4MDk2Ij4i5oGt5Zac5Lit5aWWLi4uIiI8L3RleHQ+CiAgPGxpbmUgeDE9IjIzMCIgeTE9IjEwMyIgeDI9IjI4MCIgeTI9IjEwMyIgc3Ryb2tlPSIjNGE1NTY4IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHJlY3QgeD0iMjkwIiB5PSI3OCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI1MCIgcng9IjYiIGZpbGw9IiNjNmY2ZDUiIHN0cm9rZT0iIzM4YTE2OSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iMzgwIiB5PSIxMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMyMjU0M2QiPkI6IOaYr+WQpuWeg+WcvumCruS7tjwvdGV4dD4KICA8dGV4dCB4PSIzODAiIHk9IjExOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzI3Njc0OSI+MCDmiJYgMTwvdGV4dD4KICA8dGV4dCB4PSI1MjAiIHk9IjEwNyIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzcxODA5NiI+4oaSIOWeg+WcvumCruS7tui/h+a7pDwvdGV4dD4KCiAgPCEtLSBSb3cgMjogQXVkaW8g4oaSIFRleHQgLS0+CiAgPHJlY3QgeD0iNDAiIHk9IjE0OCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI1MCIgcng9IjYiIGZpbGw9InVybCgjYm94R3JhZCkiIHN0cm9rZT0iI2EwYWVjMCIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iMTMwIiB5PSIxNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMyZDM3NDgiPkE6IOmfs+mikeeJh+autTwvdGV4dD4KICA8dGV4dCB4PSIxMzAiIHk9IjE4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzcxODA5NiI+5rOi5b2i5pWw5o2uPC90ZXh0PgogIDxsaW5lIHgxPSIyMzAiIHkxPSIxNzMiIHgyPSIyODAiIHkyPSIxNzMiIHN0cm9rZT0iIzRhNTU2OCIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxyZWN0IHg9IjI5MCIgeT0iMTQ4IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0iI2M2ZjZkNSIgc3Ryb2tlPSIjMzhhMTY5IiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIzODAiIHk9IjE3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzIyNTQzZCI+Qjog5paH5a2X6L2s5b2VPC90ZXh0PgogIDx0ZXh0IHg9IjM4MCIgeT0iMTg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMjc2NzQ5Ij4i5LuK5aSp5aSp5rCU5b6I5aW9IjwvdGV4dD4KICA8dGV4dCB4PSI1MjAiIHk9IjE3NyIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzcxODA5NiI+4oaSIOivremfs+ivhuWIqzwvdGV4dD4KCiAgPCEtLSBSb3cgMzogRW5nbGlzaCDihpIgQ2hpbmVzZSAtLT4KICA8cmVjdCB4PSI0MCIgeT0iMjE4IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0idXJsKCNib3hHcmFkKSIgc3Ryb2tlPSIjYTBhZWMwIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIxMzAiIHk9IjI0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzJkMzc0OCI+QTog6Iux5paH5paH5pysPC90ZXh0PgogIDx0ZXh0IHg9IjEzMCIgeT0iMjU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjNzE4MDk2Ij4iSGVsbG8gd29ybGQiPC90ZXh0PgogIDxsaW5lIHgxPSIyMzAiIHkxPSIyNDMiIHgyPSIyODAiIHkyPSIyNDMiIHN0cm9rZT0iIzRhNTU2OCIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxyZWN0IHg9IjI5MCIgeT0iMjE4IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0iI2M2ZjZkNSIgc3Ryb2tlPSIjMzhhMTY5IiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIzODAiIHk9IjI0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzIyNTQzZCI+Qjog5Lit5paH57+76K+RPC90ZXh0PgogIDx0ZXh0IHg9IjM4MCIgeT0iMjU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMjc2NzQ5Ij4i5L2g5aW95LiW55WMIjwvdGV4dD4KICA8dGV4dCB4PSI1MjAiIHk9IjI0NyIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzcxODA5NiI+4oaSIOacuuWZqOe/u+ivkTwvdGV4dD4KCiAgPCEtLSBSb3cgNDogSW1hZ2Ug4oaSIERlZmVjdHMgLS0+CiAgPHJlY3QgeD0iNDAiIHk9IjI4OCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI1MCIgcng9IjYiIGZpbGw9InVybCgjYm94R3JhZCkiIHN0cm9rZT0iI2EwYWVjMCIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iMTMwIiB5PSIzMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMyZDM3NDgiPkE6IOS6p+WTgeeFp+eJhzwvdGV4dD4KICA8dGV4dCB4PSIxMzAiIHk9IjMyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzcxODA5NiI+5Lqn57q/5LiK55qE5omL5py6PC90ZXh0PgogIDxsaW5lIHgxPSIyMzAiIHkxPSIzMTMiIHgyPSIyODAiIHkyPSIzMTMiIHN0cm9rZT0iIzRhNTU2OCIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxyZWN0IHg9IjI5MCIgeT0iMjg4IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0iI2M2ZjZkNSIgc3Ryb2tlPSIjMzhhMTY5IiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIzODAiIHk9IjMxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzIyNTQzZCI+Qjog57y66Zm35qOA5rWLPC90ZXh0PgogIDx0ZXh0IHg9IjM4MCIgeT0iMzI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSIjMjc2NzQ5Ij7liJLnl5Uv5Ye555eVL+WujOWlvTwvdGV4dD4KICA8dGV4dCB4PSI1MjAiIHk9IjMxNyIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzcxODA5NiI+4oaSIOWItumAoOi0qOajgDwvdGV4dD4KCiAgPCEtLSBLZXkgaW5zaWdodCAtLT4KICA8cmVjdCB4PSI0MCIgeT0iMzYwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQyIiByeD0iNiIgZmlsbD0iI2ZlZmNiZiIgc3Ryb2tlPSIjZDY5ZTJlIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIzNDAiIHk9IjM4MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzc0NDIxMCI+5qC45b+D5rSe5a+f77yaQSDlkowgQiDnlLHkvaDlrprkuYkg4oCUIOWQjOagt+eahOaVsOaNruWPr+S7peacieS4jeWQjOeahCBB4oaSQiDnu4TlkIjvvIzlj5blhrPkuo7kuJrliqHpl67popg8L3RleHQ+CiAgPHRleHQgeD0iMzQwIiB5PSIzOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM5NzVhMTYiPumcgOimge+8mui2s+Wkn+WkmuaIkOWvueeahCAoQSwgQikg5qC35pysPC90ZXh0Pgo8L3N2Zz4K" alt="监督学习 A→B 映射示意图"><figcaption>同一个思路，换不同的 A 和 B，就是不同的 AI 应用</figcaption></figure>
+
+    <h3>ChatGPT 也是 A→B</h3>
+    <p>很多人以为 ChatGPT 是完全不同的另一种东西。吴恩达在课上专门讲了：<span class="key">大语言模型的核心也是监督学习</span>。它从海量文字里学一件事：给出前面几个词，预测下一个词。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" target="_blank" rel="noopener" data-v="02_machine-learning" data-label="Machine Learning" data-t="2:14">视频 · Machine Learning</a></p>
+    <p>他用一句话举例：“我最喜欢的饮料是荔枝珍珠奶茶。”这一句话可以拆成好几组 A→B：<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" target="_blank" rel="noopener" data-v="02_machine-learning" data-label="Machine Learning" data-t="2:57">视频 · Machine Learning</a></p>
+    <ul>
+      <li>A =“我最喜欢的饮料” → B =“是”</li>
+      <li>A =“我最喜欢的饮料是” → B =“荔枝”</li>
+      <li>A =“我最喜欢的饮料是荔枝” → B =“珍珠奶茶”</li>
+    </ul>
+    <p>用几千亿、甚至上万亿个词这样训练之后，你给它一段开头，也就是“提示词”，它就能一个词接一个词地往下写。他也说明了，这里省略了一些细节，比如模型怎样学会听从指令、怎样减少歧视或有害的内容；但核心就是在大量数据上做“预测下一个词”的监督学习。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" target="_blank" rel="noopener" data-v="02_machine-learning" data-label="Machine Learning" data-t="3:45">视频 · Machine Learning</a></p>
+
+    <h3>为什么最近几年突然变强</h3>
+    <p>监督学习的想法已经存在几十年了，为什么最近几年才突然火起来？吴恩达用一张图来解释。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" target="_blank" rel="noopener" data-v="02_machine-learning" data-label="Machine Learning" data-t="4:59">视频 · Machine Learning</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgNDAwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sJ1BpbmdGYW5nIFNDJywnTm90byBTYW5zIENKSyBTQycsJ01pY3Jvc29mdCBZYUhlaScsc2Fucy1zZXJpZiI+CjxyZWN0IHdpZHRoPSI2ODAiIGhlaWdodD0iNDAwIiBmaWxsPSIjZmZmZmZmIi8+Cjx0ZXh0IHg9IjM0MCIgeT0iMzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxODIwMWQiPuS4uuS7gOS5iOacgOi/keWHoOW5tCBBSSDnqoHnhLblj5jlvLo8L3RleHQ+Cjx0ZXh0IHg9IjM0MCIgeT0iNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM2NDcwNmIiPuaVsOaNrui2iuadpei2iuWkmu+8jOWPquacieWkp+Wei+elnue7j+e9kee7nOiDveS4gOebtOaKiuWug+S7rOeUqOi1t+adpTwvdGV4dD4KPGxpbmUgeDE9IjcwIiB5MT0iMzQwIiB4Mj0iNTYwIiB5Mj0iMzQwIiBzdHJva2U9IiMxODIwMWQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSI3MCIgeTE9IjM0MCIgeDI9IjcwIiB5Mj0iODAiIHN0cm9rZT0iIzE4MjAxZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHBvbHlnb24gcG9pbnRzPSI1NjAsMzM1IDU3MCwzNDAgNTYwLDM0NSIgZmlsbD0iIzE4MjAxZCIvPgo8cG9seWdvbiBwb2ludHM9IjY1LDgwIDcwLDcwIDc1LDgwIiBmaWxsPSIjMTgyMDFkIi8+Cjx0ZXh0IHg9IjU2MCIgeT0iMzY2IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMTgyMDFkIj7mlbDmja7ph48g4oaSPC90ZXh0Pgo8dGV4dCB4PSI1MiIgeT0iMjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMTgyMDFkIiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgNTIgMjEwKSI+QUkg55qE6KGo546wIOKGkjwvdGV4dD4KPHBhdGggZD0iTTcyLDMzMCBDMTcwLDI2MiAyNTAsMjUyIDU0MCwyNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhYTM5ZiIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik03MiwzMzIgQzE5MCwyNTAgMjkwLDIyNCA1NDAsMjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3ZmI4YTYiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNNzIsMzM0IEMyMjAsMjMwIDM2MCwxNzAgNTQwLDE1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2M4Zjc4IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTcyLDMzNiBDMjUwLDIyMCA0MDAsMTQwIDU0MCw4NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTQ2YzVhIiBzdHJva2Utd2lkdGg9IjQiLz4KPHRleHQgeD0iNTQ4IiB5PSIyNTUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM2NDcwNmIiPuS8oOe7nyBBSTwvdGV4dD4KPHRleHQgeD0iNTQ4IiB5PSIyMjUiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMzYzhmNzgiPuWwj+Wei+elnue7j+e9kee7nDwvdGV4dD4KPHRleHQgeD0iNTQ4IiB5PSIxNjMiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMyZjdkNjciPuS4reWei+elnue7j+e9kee7nDwvdGV4dD4KPHRleHQgeD0iNTQ4IiB5PSI5MSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE0NmM1YSI+5aSn5Z6L56We57uP572R57ucPC90ZXh0Pgo8dGV4dCB4PSIzMDAiIHk9IjI5NiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY0NzA2YiI+5Yiw5LiA5a6a56iL5bqm5bCx5LiN5YaN5rao5LqGPC90ZXh0Pgo8dGV4dCB4PSIzNDAiIHk9IjEzMiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE0NmM1YSI+5pWw5o2u6LaK5aSa77yM6LaK5aW9PC90ZXh0Pgo8L3N2Zz4K" alt="数据量与 AI 表现的关系示意图"><figcaption>根据课上的讲解重画的示意图，曲线形状只表示趋势</figcaption></figure>
+    <p>横轴是某个任务能用的数据量，纵轴是 AI 的表现。过去几十年，互联网和电脑普及了，纸质记录也变成了电子记录，能用的数据越来越多。但传统的 AI 方法有个上限：数据多到一定程度，表现就不再明显提升了，比如自动驾驶和视觉检测。小型神经网络比传统方法好一些；中型的又能多涨一段；<span class="key">大型神经网络则会随着数据增加一直变好</span>。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" target="_blank" rel="noopener" data-v="02_machine-learning" data-label="Machine Learning" data-t="5:17">视频 · Machine Learning</a></p>
+    <p>所以想做到最好的效果，最关键的是三样东西：大量的数据、很大的神经网络，再加上顶尖的算法人才。更快的电脑和 GPU 这类专用芯片，让很多公司都训练得起大网络，而不只是几家科技巨头。生成式 AI 这几年的突破，同样来自把数据和模型规模一起做大。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" target="_blank" rel="noopener" data-v="02_machine-learning" data-label="Machine Learning" data-t="7:20">视频 · Machine Learning</a></p>
+    <p>为什么表现好坏这么要紧？吴恩达说，对语音识别、在线广告、自动驾驶这类应用来说，准确率越高，产品越容易被人接受，对公司越值钱，对用户也越有用。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" target="_blank" rel="noopener" data-v="02_machine-learning" data-label="Machine Learning" data-t="6:55">视频 · Machine Learning</a></p>
+    
+
+    <div class="recap"><b>一句话记住</b>AI 价值的大头来自“看到 A，给出 B”的监督学习，ChatGPT 本质上也是它。数据多、网络大，效果才会好。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d1q1" data-day="1" data-answer="c">
+      <p class="q">下面哪一个<b>不是</b>典型的监督学习问题？</p>
+      <button class="opt" data-k="a">根据房子的面积和卧室数，预测房价</button>
+      <button class="opt" data-k="b">根据用户的购买记录，预测他会不会买某件商品</button>
+      <button class="opt" data-k="c">让电脑自己和自己下围棋，越下越强</button>
+      <div class="explain" hidden><b>答案：第三个。</b>前两个都有明确的 A 和 B，可以用历史数据训练。下围棋靠的是和自己对弈、根据输赢调整，属于另一类方法（强化学习），不是从带答案的 (A, B) 样本里学。</div>
+    </div>
+    <div class="quiz" data-id="d1q2" data-day="1" data-answer="b">
+      <p class="q">ChatGPT 这类大语言模型在训练时，学的 A 和 B 是什么？</p>
+      <button class="opt" data-k="a">A 是人提的问题，B 是专家写好的标准答案</button>
+      <button class="opt" data-k="b">A 是前面的一段文字，B 是紧接着的下一个词</button>
+      <button class="opt" data-k="c">A 是一张图片，B 是图片的描述</button>
+      <div class="explain" hidden><b>答案：前面的文字 → 下一个词。</b>一句话能拆出很多组这样的 (A, B)，所以互联网上的海量文字都能拿来训练。</div>
+    </div>
+    <div class="quiz" data-id="d1q3" data-day="1" data-answer="b">
+      <p class="q">按吴恩达那张图，数据越来越多时，大型神经网络为什么比传统方法更占优势？</p>
+      <button class="opt" data-k="a">传统方法数据一多，表现反而会下降</button>
+      <button class="opt" data-k="b">传统方法到一定程度就不再提升，大型神经网络还能继续变好</button>
+      <button class="opt" data-k="c">大型神经网络根本不需要数据</button>
+      <div class="explain" hidden><b>答案：传统方法会“到顶”。</b>传统方法不是变差，而是用不上更多的数据了；大型神经网络能把多出来的数据继续转化成更好的表现。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>写下你工作里 2 个“看到 X，就决定 Y”的判断。每个标出 A 和 B，再想一想：有没有历史记录可以拿来当数据？</p>
+    <textarea data-note="d1" placeholder="例：A = 客户的留言内容 → B = 是不是投诉。历史记录：客服系统里有过去一年的留言，但没人标过哪些是投诉。"></textarea>
+    <div class="saved" data-saved="d1"></div>
+    <details><summary>参考思路（以餐饮店为例）</summary><div class="in">
+      <ul>
+        <li>A = 历史订单、日期、天气预报 → B = 明天每道菜大概卖多少</li>
+        <li>A = 食材照片 → B = 新不新鲜</li>
+        <li>A = 历史客流、节假日 → B = 每个时段需要几个人</li>
+      </ul>
+      检查两点：A 的数据你拿得到，B 有清楚的定义。两点都满足，才是适合监督学习的问题。
+    </div></details>
+  </div>
+
+  <details class="deep"><summary>想深入<span class="skip">可跳过 · 约 3 分钟</span></summary><div class="in">
+    <p><b>亲眼看看“预测下一个词”。</b>打开任意一个聊天 AI，发给它这句话：</p>
+    <p style="background:#fff;padding:.5rem .7rem;border-radius:.4rem;border:1px solid var(--line)">请把“今天下班以后，我想去”这句话接着往下写 5 种不同的说法，每种只写几个字，再告诉我你为什么会想到这几种。</p>
+    <p>你会发现，它给出的都是“在大量文字里，这几个字后面最常出现的说法”。这就是吴恩达讲的大语言模型的核心。</p>
+    <p style="color:var(--muted);font-size:.85rem">这是补充练习，不是课程内容。</p>
+  </div></details>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI，让它用你的例子再讲一遍。</span>
+    <button class="copy" data-prompt="我在学吴恩达《AI for Everyone》第一章。今天学了：AI 的价值大部分来自监督学习，也就是学会从输入 A 到输出 B 的映射；ChatGPT 的核心也是监督学习，在大量文字上学“预测下一个词”；数据多、神经网络大，效果才会好。我的工作是：______。请用我工作里的例子，帮我找出 3 个可以写成 A→B 的判断，并告诉我每个需要什么样的数据。最后出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="1">完成第 1 天</button>
+  <p class="next-note" data-next="1" hidden>明天学：数据到底是什么，从哪里来，有哪些常见误区。</p>
+</section>
+
+<!-- ============ DAY 2 ============ -->
+<section class="pane day" data-pane="2" hidden>
+  <p class="kicker">第 2 天 · 约 18 分钟</p>
+  <h2>数据：AI 的原材料</h2>
+  <ul class="goals">
+    <li>看出一张表里哪列是 A、哪列是 B</li>
+    <li>说出获取数据的四种办法</li>
+    <li>避开两种常见的数据误区</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 1 天<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d2w1" data-day="2">
+      <p class="q">用一句话说说：监督学习在做什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>学会从输入 A 到输出 B 的对应关系，靠的是大量带答案的 (A, B) 样本。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d2w2" data-day="2">
+      <p class="q">这几年 AI 突然变强，最关键的是哪两样东西？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>大量的数据，加上很大的神经网络。传统方法数据多了也不再提升，大型神经网络能继续变好。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="review-slot" data-day="2"></div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">7 分钟</span></div>
+
+    <h3>数据，往往就是一张表</h3>
+    <p>吴恩达用房价举例。假设你想做一个帮人给房子定价的系统，手上有一张表，记着每套房子的面积和售价。你决定哪列当输入 A、哪列当输出 B，AI 就去学从 A 到 B 的对应关系。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" target="_blank" rel="noopener" data-v="03_what-is-data" data-label="What is data?" data-t="0:11">视频 · What is data?</a></p>
+    <table><caption>示意数据，帮助理解，不是课上的原始数字</caption><tr><th>面积（平方英尺）</th><th>卧室数</th><th>房价（美元）</th></tr><tr><td>1,500</td><td>2</td><td>300,000</td></tr><tr><td>2,000</td><td>3</td><td>400,000</td></tr><tr><td>2,500</td><td>3</td><td>500,000</td></tr></table>
+    <p>A 可以只用面积，也可以再加上卧室数，B 还是房价。<span class="key">哪列当 A、哪列当 B，由你的业务需要决定</span>，而这些数据往往是你的业务独有的。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" target="_blank" rel="noopener" data-v="03_what-is-data" data-label="What is data?" data-t="0:57">视频 · What is data?</a></p>
+    <p>反过来用也可以：如果 A 是你的预算，B 是房子的面积，你就得到了另一个工具，它告诉你这点预算能买多大的房子。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" target="_blank" rel="noopener" data-v="03_what-is-data" data-label="What is data?" data-t="1:44">视频 · What is data?</a></p>
+    <p>图片也能做成这样的数据。比如你想做一个手机 App，自动给猫的照片打标签：A 是一张张照片，B 是“是不是猫”。吴恩达笑着说，机器学习圈一直拿猫举例，部分原因是他在谷歌带过一个项目，让 AI 从 YouTube 视频里自己学会了认猫。他还顺便向爱狗的人道了个歉。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" target="_blank" rel="noopener" data-v="03_what-is-data" data-label="What is data?" data-t="2:11">视频 · What is data?</a></p>
+
+    <h3>数据从哪里来</h3>
+    <p>课上讲了四种办法：<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" target="_blank" rel="noopener" data-v="03_what-is-data" data-label="What is data?" data-t="3:20">视频 · What is data?</a></p>
+    <ol>
+      <li><b>人工标注。</b>一张张看图，标上“是猫”或“不是猫”。真要做出好用的识别器，需要几百、几千张，而不是几张。这是被验证过的老办法。</li>
+      <li><b>记录用户的行为。</b>电商网站给不同用户报不同的价格，记下他们买没买。每条记录包括用户 ID、访问时间、报价、是否购买。用户正常用网站，数据就产生了。</li>
+      <li><b>记录机器的运行。</b>工厂里记下每台机器的编号、温度、压力、有没有坏，就能用来提前预测故障，做<button class="term" data-def="根据机器的运行数据，提前预测它可能什么时候出故障，在坏之前就安排检修。">预测性维护</button>。</li>
+      <li><b>下载，或者找合作方。</b>网上有很多公开的数据集，涵盖图像、自动驾驶、语音识别、医学影像等，但要注意许可和版权；也可以从合作方那里拿，比如一家早就记录了机器数据的工厂。</li>
+    </ol>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>对普通公司来说，第 2、3 种往往最值得先看一看：你们的下单系统、考勤系统、设备日志、客服工单，可能一直在记录数据，只是没人把它们当作 AI 的原材料。</div>
+
+    <h3>两种常见的误区</h3>
+    <p><b>误区一：先攒三年数据，再开始做 AI。</b>有的 CEO 打算先花三年建设 IT 团队、收集数据，然后再找 AI 团队。吴恩达认为这是很糟糕的策略。更好的做法是尽早把手上已有的数据交给 AI 团队，让他们反过来告诉 IT 团队该收集什么。比如工厂原来每 10 分钟记一次机器数据，改成每分钟记一次，预测故障的效果可能会好很多。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" target="_blank" rel="noopener" data-v="03_what-is-data" data-label="What is data?" data-t="6:30">视频 · What is data?</a></p>
+    <p><b>误区二：数据多，就一定值钱。</b>数据越多越好，但不会自动变成价值。吴恩达见过一家公司为了数据收购了好几家医疗公司，几年之后，工程师仍然没找到把这些数据变成价值的办法。所以，没有 AI 团队帮你评估之前，别在囤数据上投入太多。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" target="_blank" rel="noopener" data-v="03_what-is-data" data-label="What is data?" data-t="7:38">视频 · What is data?</a></p>
+
+    <h3>数据往往很乱</h3>
+    <p>真实的数据经常有错：比如有套房子的售价记成了 1 美元，显然不对；还有缺失值，表里有些格子写着“不知道”。把这样的数据直接交给 AI，它就会学到错的东西。所以 AI 团队要先清理数据，或者想办法处理这些错误和空缺。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" target="_blank" rel="noopener" data-v="03_what-is-data" data-label="What is data?" data-t="8:47">视频 · What is data?</a></p>
+
+    <h3>两类数据</h3>
+    <ul>
+      <li><b>非结构化数据</b>：图片、声音、文字。人看一眼、听一下就能明白。每一种都有专门的 AI 技术来处理，比如在图片里认猫、在录音里识别语音、在邮件里识别垃圾邮件。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" target="_blank" rel="noopener" data-v="03_what-is-data" data-label="What is data?" data-t="9:31">视频 · What is data?</a></li>
+      <li><b>结构化数据</b>：像电子表格那样一行一列的数据。处理它的技术和非结构化数据不太一样。</li>
+    </ul>
+    <p>目前，生成式 AI 主要用来生成非结构化数据，也就是文字、图片和声音；而监督学习在两类数据上都很好用。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" target="_blank" rel="noopener" data-v="03_what-is-data" data-label="What is data?" data-t="10:15">视频 · What is data?</a></p>
+
+    <div class="recap"><b>一句话记住</b>哪列当 A、哪列当 B，由你的业务决定。数据要尽早交给 AI 团队评估，别囤着等，也别以为数据多就一定值钱。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d2q1" data-day="2" data-answer="b">
+      <p class="q">同一张房屋表，有人想用“A = 预算，B = 能买到的面积”。这样可以吗？</p>
+      <button class="opt" data-k="a">不行，A 必须是房子本身的属性</button>
+      <button class="opt" data-k="b">可以，A 和 B 怎么选由业务需要决定</button>
+      <div class="explain" hidden><b>答案：可以。</b>这正是吴恩达举的例子：把 A 和 B 对调，同一份数据就变成了另一个工具。</div>
+    </div>
+    <div class="quiz" data-id="d2q2" data-day="2" data-answer="b">
+      <p class="q">一位 CEO 说：“我们先花三年把数据攒齐，再成立 AI 团队。”吴恩达会怎么建议？</p>
+      <button class="opt" data-k="a">很好，数据越全越好</button>
+      <button class="opt" data-k="b">现在就把已有数据交给 AI 团队，让他们告诉你该收集什么</button>
+      <button class="opt" data-k="c">直接收购几家有数据的公司</button>
+      <div class="explain" hidden><b>答案：现在就交给 AI 团队。</b>攒三年再开始是他点名批评的做法；收购公司囤数据，他也举过“几年都没变成价值”的例子。</div>
+    </div>
+    <div class="quiz" data-id="d2q3" data-day="2" data-answer="b">
+      <p class="q">下面哪个是结构化数据？</p>
+      <button class="opt" data-k="a">客服的通话录音</button>
+      <button class="opt" data-k="b">一张记录订单号、金额、下单时间的表格</button>
+      <button class="opt" data-k="c">用户上传的商品照片</button>
+      <div class="explain" hidden><b>答案：订单表格。</b>一行一列、像电子表格一样的是结构化数据；录音和照片是非结构化数据。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>打开你最常用的一张表格（Excel 就行），找出两种不同的 A→B 用法。再扫一眼：表里有没有明显的错误或空白？如果某个 B 表里没有，记一笔“需要补数据”。</p>
+    <textarea data-note="d2" placeholder="例：客户订单表。用法 1：A = 历史购买品类 → B = 下次会买什么。用法 2：……"></textarea>
+    <div class="saved" data-saved="d2"></div>
+    <details><summary>参考思路（客户订单表）</summary><div class="in">
+      <ul>
+        <li>推荐：A = 客户买过的品类 → B = 下次可能买什么</li>
+        <li>风控：A = 金额、下单时间、收货地址改了几次 → B = 是不是欺诈。需要历史上标过的欺诈记录。</li>
+        <li>客服：A = 订单问题类型、金额 → B = 会不会投诉。需要投诉记录。</li>
+      </ul>
+      常见的问题：金额为 0 或者为负数、日期格式不统一、关键字段空着。这些都要先清理。
+    </div></details>
+  </div>
+
+  <details class="deep"><summary>想深入<span class="skip">可跳过 · 约 3 分钟</span></summary><div class="in">
+    <p><b>给你身边的数据做个盘点。</b>列出你工作中会自动产生记录的系统，每个写一句：它记了什么、记得多频繁、有没有可以当 B 的“结果”字段。</p>
+    <table>
+      <tr><th>系统</th><th>记了什么</th><th>有没有“结果”</th></tr>
+      <tr><td>下单系统</td><td>谁、什么时候、买了什么、多少钱</td><td>有：买没买、退没退</td></tr>
+      <tr><td>客服工单</td><td>问题描述、处理人、处理时长</td><td>有时有：满意度、是否升级</td></tr>
+      <tr><td>设备日志</td><td>温度、压力、运行时间</td><td>要配合维修记录才有：坏没坏</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:.85rem">这是补充练习，不是课程内容。</p>
+  </div></details>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+    <button class="copy" data-prompt="我在学吴恩达《AI for Everyone》第一章。今天学了：一张数据表里哪列当输入 A、哪列当输出 B 由业务需要决定；数据可以靠人工标注、记录用户行为、记录机器运行、下载或找合作方来获得；不要先攒三年数据再做 AI，也不要以为数据多就一定值钱；真实数据常有错误和空缺。我手上有一张表，列名是：______。请帮我找出 2 种不同的 A→B 用法，指出这张表可能存在的数据问题。最后出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="2">完成第 2 天</button>
+  <p class="next-note" data-next="2" hidden>明天学：机器学习、数据科学、深度学习怎么区分，以及什么才算 AI 公司。</p>
+</section>
+
+<!-- ============ DAY 3 ============ -->
+<section class="pane day" data-pane="3" hidden>
+  <p class="kicker">第 3 天 · 约 20 分钟</p>
+  <h2>几个容易混的词，以及什么才算 AI 公司</h2>
+  <ul class="goals">
+    <li>分清机器学习、数据科学、深度学习</li>
+    <li>说出“AI 公司”和“用了 AI 的公司”的差别</li>
+    <li>知道一家公司变成 AI 公司的头几步</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 2 天<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d3w1" data-day="3">
+      <p class="q">同一张数据表，哪列当 A、哪列当 B，由什么决定？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>由你的业务需要决定。同一张表可以有好几种 A→B 的用法，比如房屋表既能估价，也能告诉你预算能买多大的房子。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d3w2" data-day="3">
+      <p class="q">吴恩达为什么反对“先攒三年数据，再开始做 AI”？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>应该尽早把已有数据交给 AI 团队，由他们告诉 IT 团队该收集什么、怎么收集，比如把机器数据从每 10 分钟记一次改成每分钟一次。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="review-slot" data-day="3"></div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>同一张表，两种用法</h3>
+    <p>还是房子的例子。这次表里记着面积、卧室数、卫生间数、是否新装修，还有售价。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" target="_blank" rel="noopener" data-v="04_the-terminology-of-ai" data-label="The terminology of AI" data-t="0:23">视频 · The terminology of AI</a></p>
+    <ul>
+      <li><b>机器学习</b>：做一个手机 App，输入房子的属性（A），输出估价（B）。它的产出是一个随时都能运行的软件，有人用就给结果。服务大量用户的系统，通常都是机器学习。</li>
+      <li><b>数据科学</b>：让团队分析这张表、找规律。比如发现同样面积下，三居室比两居室贵；新装修的房子大约贵 15%。这些结论可以帮你做决定：该盖两居还是三居？装修值不值得？它的产出是供决策用的洞察。</li>
+    </ul>
+    <p>广告也一样。机器学习的例子：广告平台预测你会不会点某条广告，这个系统一直在运行，带来大量收入。数据科学的例子：分析发现旅游行业很少买广告，管理层于是派更多销售人员去跑旅游行业的客户。<span class="key">一家公司往往两种项目都有，也都很有价值。</span><a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" target="_blank" rel="noopener" data-v="04_the-terminology-of-ai" data-label="The terminology of AI" data-t="3:36">视频 · The terminology of AI</a></p>
+    <p>吴恩达也承认，两者的边界很模糊，业内的叫法并不统一，他讲的是最常见的定义。比较正式的说法是：<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" target="_blank" rel="noopener" data-v="04_the-terminology-of-ai" data-label="The terminology of AI" data-t="2:15">视频 · The terminology of AI</a></p>
+    <ul>
+      <li><b>机器学习</b>：让计算机不用被明确编程就能学习的研究领域。这个定义来自 Arthur Samuel，他写的国际象棋程序后来下得比他自己还好。</li>
+      <li><b>数据科学</b>：从数据中提取知识和洞察的学问。产出常常是一份给管理层或产品团队的汇报。</li>
+    </ul>
+
+    <h3>神经网络和深度学习</h3>
+    <p>把房子的四个属性输入一个神经网络，它输出估价。叫“人工”神经网络，是为了和大脑里的生物神经网络区分开。它由很多人工神经元组成，神经元之间互相传递信息。粗略地说，<span class="key">它就是一个很大的数学公式，从输入算出输出</span>。具体原理第 5 天再讲。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" target="_blank" rel="noopener" data-v="04_the-terminology-of-ai" data-label="The terminology of AI" data-t="4:43">视频 · The terminology of AI</a></p>
+    <p>现在记住两点就够了：神经网络是学习 A→B 映射非常有效的方法；“神经网络”和“深度学习”基本是一个意思，“神经网络”是老叫法，“深度学习”是后来流行起来的、更好听的名字。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" target="_blank" rel="noopener" data-v="04_the-terminology-of-ai" data-label="The terminology of AI" data-t="6:32">视频 · The terminology of AI</a></p>
+    <p>神经网络最初确实受到大脑的启发，但实际运作和大脑几乎没有关系，所以拿它和大脑类比时要很小心。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" target="_blank" rel="noopener" data-v="04_the-terminology-of-ai" data-label="The terminology of AI" data-t="7:00">视频 · The terminology of AI</a></p>
+    <p>你可能还听过生成式 AI、无监督学习、强化学习、图模型、规划、知识图谱这些词。它们都是让计算机表现出智能的其他工具，现在不用掌握，有些后面会讲到。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" target="_blank" rel="noopener" data-v="04_the-terminology-of-ai" data-label="The terminology of AI" data-t="7:39">视频 · The terminology of AI</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgMzgwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYWlHcmFkIiBjeD0iMC4zNSIgY3k9IjAuMzUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZWJmOGZmIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjYmVlM2Y4Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJtbEdyYWQiIGN4PSIwLjM1IiBjeT0iMC4zNSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlNmZmZmEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNiMmY1ZWEiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImRsR3JhZCIgY3g9IjAuMzUiIGN5PSIwLjM1Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2YwZmZmNCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2M2ZjZkNSIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZHNHcmFkIiBjeD0iMC4zNSIgY3k9IjAuMzUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmVmY2JmIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmFmMDg5Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjgwIiBoZWlnaHQ9IjM4MCIgZmlsbD0iI2ZmZmZmZiIgcng9IjgiLz4KICA8dGV4dCB4PSIzNDAiIHk9IjMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWExYTJlIj5BSSDmnK/or63lhbPns7vlhajmma88L3RleHQ+CgogIDwhLS0gQUkgKG91dGVyIGNpcmNsZSkgLS0+CiAgPGVsbGlwc2UgY3g9IjMxMCIgY3k9IjIxMCIgcng9IjEzMCIgcnk9IjEwMCIgZmlsbD0idXJsKCNhaUdyYWQpIiBzdHJva2U9IiMzMTgyY2UiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjMxMCIgeT0iMjA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmI2Y2IwIj7kurrlt6Xmmbrog708L3RleHQ+CiAgPHRleHQgeD0iMzEwIiB5PSIyMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM0YTU1NjgiPkFydGlmaWNpYWwgSW50ZWxsaWdlbmNlPC90ZXh0PgoKICA8IS0tIE1MIChtaWRkbGUgY2lyY2xlKSAtLT4KICA8ZWxsaXBzZSBjeD0iMzEwIiBjeT0iMjAwIiByeD0iOTUiIHJ5PSI3MCIgZmlsbD0idXJsKCNtbEdyYWQpIiBzdHJva2U9IiMzMTk3OTUiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjMxMCIgeT0iMTk3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjM0ZTUyIj7mnLrlmajlrabkuaA8L3RleHQ+CiAgPHRleHQgeD0iMzEwIiB5PSIyMTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM0YTU1NjgiPk1hY2hpbmUgTGVhcm5pbmc8L3RleHQ+CiAgPHRleHQgeD0iMzEwIiB5PSIyMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzcxODA5NiI+QeKGkkIg5pig5bCEIMK3IOebkeedo+WtpuS5oDwvdGV4dD4KCiAgPCEtLSBETCAoaW5uZXIgY2lyY2xlKSAtLT4KICA8ZWxsaXBzZSBjeD0iMzEwIiBjeT0iMTk1IiByeD0iNjIiIHJ5PSI0NSIgZmlsbD0idXJsKCNkbEdyYWQpIiBzdHJva2U9IiMzOGExNjkiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjMxMCIgeT0iMTkzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjI1NDNkIj7mt7HluqblrabkuaA8L3RleHQ+CiAgPHRleHQgeD0iMzEwIiB5PSIyMDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM0YTU1NjgiPkRlZXAgTGVhcm5pbmc8L3RleHQ+CiAgPHRleHQgeD0iMzEwIiB5PSIyMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzcxODA5NiI+56We57uP572R57ucPC90ZXh0PgoKICA8IS0tIERTIChpbnRlcnNlY3RpbmcgZWxsaXBzZSkgLS0+CiAgPGVsbGlwc2UgY3g9IjQzMCIgY3k9IjI2MCIgcng9IjEwMCIgcnk9Ijc1IiBmaWxsPSJ1cmwoI2RzR3JhZCkiIHN0cm9rZT0iI2Q2OWUyZSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjg1Ii8+CiAgPHRleHQgeD0iNDMwIiB5PSIyNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM3NDQyMTAiPuaVsOaNruenkeWtpjwvdGV4dD4KICA8dGV4dCB4PSI0MzAiIHk9IjI3MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzRhNTU2OCI+RGF0YSBTY2llbmNlPC90ZXh0PgogIDx0ZXh0IHg9IjQzMCIgeT0iMjg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkiIGZpbGw9IiM3MTgwOTYiPuWIhuaekOa0nuWvnyDCtyDmiqXlkYogwrcg5Yaz562W5pSv5oyBPC90ZXh0PgoKICA8IS0tIEludGVyc2VjdGlvbiBsYWJlbCAtLT4KICA8dGV4dCB4PSIzNzUiIHk9IjI5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI5IiBmaWxsPSIjOTc1YTE2IiBmb250LXN0eWxlPSJpdGFsaWMiPuaVsOaNruenkeWtpuaoqui3qOWFtuS4re+8jOWAn+eUqCBBSSDlkozmnLrlmajlrabkuaDnmoTlt6Xlhbc8L3RleHQ+CgogIDwhLS0gS2V5IGRpc3RpbmN0aW9ucyAocmlnaHQgc2lkZSkgLS0+CiAgPHJlY3QgeD0iNTU1IiB5PSI3NSIgd2lkdGg9IjExMCIgaGVpZ2h0PSI0OCIgcng9IjYiIGZpbGw9IiNlYmY0ZmYiIHN0cm9rZT0iIzkwY2RmNCIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iNjEwIiB5PSI5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzJiNmNiMCI+TUwgPSDov5DooYzns7vnu588L3RleHQ+CiAgPHRleHQgeD0iNjEwIiB5PSIxMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzRhNTU2OCI+6L2v5Lu2IMK3IEFQSSDCtyDmjIHnu63ov5DooYw8L3RleHQ+CgogIDxyZWN0IHg9IjU1NSIgeT0iMTM4IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iI2ZlZmNiZiIgc3Ryb2tlPSIjZjZlMDVlIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSI2MTAiIHk9IjE1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzc0NDIxMCI+RFMgPSDliIbmnpDmiqXlkYo8L3RleHQ+CiAgPHRleHQgeD0iNjEwIiB5PSIxNzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzRhNTU2OCI+UFBUIMK3IOa0nuWvnyDCtyDkvpvlhrPnrZbnlKg8L3RleHQ+CgogIDxyZWN0IHg9IjU1NSIgeT0iMjQwIiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjQ4IiByeD0iNiIgZmlsbD0iI2YwZmZmNCIgc3Ryb2tlPSIjOWFlNmI0IiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSI2MTAiIHk9IjI2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzIyNTQzZCI+REwgPSDmt7HlsYLnvZHnu5w8L3RleHQ+CiAgPHRleHQgeD0iNjEwIiB5PSIyNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzRhNTU2OCI+5Zu+5YOPIMK3IOivremfsyDCtyBOTFA8L3RleHQ+Cgo8L3N2Zz4K" alt="AI 术语关系图"><figcaption>AI 包含机器学习，机器学习包含深度学习；数据科学横跨其中</figcaption></figure>
+    <p>它们的关系是：AI 是最大的一圈，是让计算机表现出智能的一大堆工具；机器学习可能是其中最大的一块，但 AI 里还有别的工具；在机器学习里，神经网络也就是深度学习，是现在最重要的部分，但也不是全部。数据科学比较特殊，吴恩达把它看作横跨这些领域的一块：它借用 AI、机器学习、深度学习里的很多工具，也有自己的一套，用来回答业务问题。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" target="_blank" rel="noopener" data-v="04_the-terminology-of-ai" data-label="The terminology of AI" data-t="8:17">视频 · The terminology of AI</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>分不清的时候，看产出：一直在跑的软件，是机器学习；一份结论，是数据科学。“深度学习”说的是用什么方法，不是产出什么。</div>
+
+    <h3>什么才算 AI 公司</h3>
+    <p>吴恩达曾经带领谷歌大脑团队和微软的 AI 团队。他先拿互联网打了个比方：一家商场建个网站卖东西，并不会因此变成互联网公司。他遇到过一位零售企业的 CEO，坚持说自己在网站上卖东西和亚马逊没区别，他不同意。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" target="_blank" rel="noopener" data-v="05_what-makes-an-ai-company" data-label="What makes an AI company?" data-t="0:12">视频 · What makes an AI company?</a></p>
+    <p>互联网公司，是把互联网擅长的事做好的公司：<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" target="_blank" rel="noopener" data-v="05_what-makes-an-ai-company" data-label="What makes an AI company?" data-t="1:17">视频 · What makes an AI company?</a></p>
+    <ul>
+      <li><b>到处做 <button class="term" data-def="同时上线两个版本，分给不同的用户，比较哪个效果更好。">A/B 测试</button></b>：同时上线两个版本的网页，看哪个效果好，所以学得飞快。商场没法同时开两个版本，通常一个季度或半年才能调整一次。</li>
+      <li><b>统一的数据仓库</b>：把散落在各部门的数据集中到一处，方便工程师一起分析。</li>
+      <li><b>决策下放</b>：很多决定从 CEO 下放给工程师和产品经理，因为他们最懂技术、产品和用户。</li>
+    </ul>
+    <p>同样，<span class="key">往系统里加几个神经网络，并不会让公司变成 AI 公司</span>。AI 公司有这些特征：<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" target="_blank" rel="noopener" data-v="05_what-makes-an-ai-company" data-label="What makes an AI company?" data-t="2:42">视频 · What makes an AI company?</a></p>
+    <ul>
+      <li><b>有策略地获取数据</b>：大型科技公司有时会推出不赚钱的免费产品，只为收集数据，再在别的地方变现。吴恩达说，他带过的战略团队就这样做过。</li>
+      <li><b>统一的<button class="term" data-def="把公司各处的数据集中存放、可以统一查询的地方。">数据仓库</button></b>：如果数据分散在几十个由不同高管管着的数据库里，工程师就没法把它们放在一起找规律。所以很多优秀的 AI 公司很早就把数据集中起来，同时遵守隐私保护和欧洲 GDPR 这类法规。</li>
+      <li><b>善于发现自动化的机会</b>：能识别出哪些工作可以用 A→B 的监督学习来替代。</li>
+      <li><b>新的岗位和分工</b>：比如机器学习工程师（MLE）这样的新角色，以及新的团队分工方式。</li>
+    </ul>
+
+    <h3>怎样变成 AI 公司</h3>
+    <p>吴恩达说这不是什么神秘的事，而是大多数大公司都能照着走的系统化过程。十年前，谷歌、百度、Facebook、微软也还不是今天这样的 AI 公司。他总结了一份“AI 转型手册”，第三周会细讲，这里先简单过一遍五步：<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" target="_blank" rel="noopener" data-v="05_what-makes-an-ai-company" data-label="What makes an AI company?" data-t="4:45">视频 · What makes an AI company?</a></p>
+    <ol>
+      <li><b>先做几个试点项目</b>，积累势头，弄清 AI 能做什么、不能做什么，以及做 AI 项目是什么感觉。可以自己做，也可以找外部团队。</li>
+      <li><b>广泛开展 AI 培训</b>：不只培训工程师，也培训经理、部门负责人和高管。</li>
+      <li><b>建立自己的 AI 团队</b>：试点可以外包，但最终要有公司内部的团队。</li>
+      <li><b>制定 AI 战略</b>：等公司对 AI 有了更多了解之后再定。</li>
+      <li><b>统一对内对外的沟通</b>：让员工、客户和投资人都明白公司准备怎么做 AI。</li>
+    </ol>
+
+    <div class="recap"><b>一句话记住</b>机器学习交付系统，数据科学交付结论。AI 公司不是“用上了 AI”，而是围绕 AI 能做的事去组织数据、岗位和决策。先试点，后战略。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d3q1" data-day="3" data-answer="a">
+      <p class="q">银行想<b>实时</b>判断每一笔刷卡是不是盗刷。这更像哪一种？</p>
+      <button class="opt" data-k="a">机器学习</button>
+      <button class="opt" data-k="b">数据科学</button>
+      <div class="explain" hidden><b>答案：机器学习。</b>需要一个对每笔交易都自动运行的系统。如果是“分析去年的盗刷集中在哪些地区、哪些时段”，那才是数据科学。</div>
+    </div>
+    <div class="quiz" data-id="d3q2" data-day="3" data-answer="b">
+      <p class="q">电商想搞清楚：上季度华东区的退货率为什么突然升高？</p>
+      <button class="opt" data-k="a">机器学习</button>
+      <button class="opt" data-k="b">数据科学</button>
+      <div class="explain" hidden><b>答案：数据科学。</b>要回答的是“为什么”，产出是一份分析结论，不需要一个一直运行的系统。</div>
+    </div>
+    <div class="quiz" data-id="d3q3" data-day="3" data-answer="b">
+      <p class="q">一家零售企业买了一套第三方 AI 客服系统，就宣布“我们是 AI 公司了”。按吴恩达的标准：</p>
+      <button class="opt" data-k="a">算，用上 AI 就算</button>
+      <button class="opt" data-k="b">还不算，要看它是否围绕 AI 去获取和打通数据、发现自动化机会、设立新岗位</button>
+      <div class="explain" hidden><b>答案：还不算。</b>就像商场建个网站不等于成了互联网公司。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>按课上 AI 公司的四个特征，给你所在的公司或团队各打 0–5 分：有没有计划地获取数据？数据是不是集中在一处、各部门都能用？大家能不能发现可以自动化的工作？有没有 AI 相关的岗位？然后想一想：哪一项最弱，先补哪一项最划算？</p>
+    <textarea data-note="d3" placeholder="例：获取数据 2 分；数据集中 1 分（各部门各管各的表）；发现自动化 3 分；AI 岗位 0 分。最想先补：数据集中。"></textarea>
+    <div class="saved" data-saved="d3"></div>
+    <details><summary>参考思路</summary><div class="in">
+      打分本身不重要，重要的是找出卡点。课上提到，数据分散在不同高管手里时，工程师根本没法把它们放在一起找规律，所以“数据集中”经常是后面几项的前提。另外记住吴恩达的顺序：先做一两个试点项目，再谈战略。
+    </div></details>
+  </div>
+
+  <details class="deep"><summary>想深入<span class="skip">可跳过 · 约 3 分钟</span></summary><div class="in">
+    <table>
+      <tr><th>词</th><th>一句话</th><th>典型产出</th></tr>
+      <tr><td>AI</td><td>让计算机表现出智能的一大堆工具</td><td>各种智能系统</td></tr>
+      <tr><td>机器学习</td><td>不用明确编程，让计算机从数据中学</td><td>一直运行的软件</td></tr>
+      <tr><td>监督学习</td><td>机器学习的一种，从带答案的 (A, B) 里学</td><td>分类器、预测器</td></tr>
+      <tr><td>深度学习 / 神经网络</td><td>学 A→B 很有效的方法，两个词基本同义</td><td>图像、语音识别等</td></tr>
+      <tr><td>数据科学</td><td>从数据里提取知识和洞察</td><td>分析报告、汇报</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:.85rem">这张速查表是根据课程内容整理的。</p>
+  </div></details>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+    <button class="copy" data-prompt="我在学吴恩达《AI for Everyone》第一章。今天学了：机器学习的产出是一直运行的软件，数据科学的产出是供决策用的洞察；神经网络和深度学习基本同义；AI 公司的特征是有策略地获取数据、统一的数据仓库、善于发现自动化机会、有新的岗位；变成 AI 公司要先做试点，再建团队和培训，再定战略。我所在的公司是：______。请帮我判断我们离 AI 公司还差在哪，并建议一个可以先做的试点项目。最后出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="3">完成第 3 天</button>
+  <p class="next-note" data-next="3" hidden>明天学：AI 能做什么，不能做什么。</p>
+</section>
+
+<!-- ============ DAY 4 ============ -->
+<section class="pane day" data-pane="4" hidden>
+  <p class="kicker">第 4 天 · 约 20 分钟</p>
+  <h2>AI 能做什么，不能做什么</h2>
+  <ul class="goals">
+    <li>用两条经验初步判断一个 AI 项目可不可行</li>
+    <li>说出机器学习容易失败的三种情况</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 3 天<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d4w1" data-day="4">
+      <p class="q">机器学习和数据科学，最简单的区分方法是什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>看产出：一直在跑的软件是机器学习，一份供决策用的结论是数据科学。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d4w2" data-day="4">
+      <p class="q">按吴恩达的 AI 转型手册，第一步该做什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>先做几个试点项目，弄清 AI 能做什么、不能做什么。战略是第四步，排在建团队和培训之后。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="review-slot" data-day="4"></div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">8 分钟</span></div>
+
+    <h3>为什么要先学会判断</h3>
+    <p>吴恩达的团队在承诺做一个 AI 项目之前，会先做<button class="term" data-def="正式立项前的技术评估：看手上的数据，看 A 和 B 分别是什么，判断 AI 到底能不能做到。">技术尽职调查</button>：看数据，看 A 和 B，判断 AI 到底能不能做到。他见过一些 CEO 对 AI 期望过高，逼着工程师去做当前 AI 做不到的事。部分原因是媒体和学术界大多报道成功的案例，很少报道失败，让人以为 AI 什么都能做。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="06_what-machine-learning-can-and-cannot-do" data-label="What ML can and cannot do" data-t="0:10">视频 · What ML can and cannot do</a></p>
+
+    <h3>一秒规则</h3>
+    <p>他给了一条不完美、但很好用的经验：<span class="key">一个人想十秒钟左右就能做出的判断，现在或者很快就能用监督学习自动化。</span><a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="06_what-machine-learning-can-and-cannot-do" data-label="What ML can and cannot do" data-t="1:17">视频 · What ML can and cannot do</a></p>
+    <ul>
+      <li>判断周围其他车辆的位置</li>
+      <li>看一眼手机，判断有没有划痕</li>
+      <li>把听到的话转成文字，也就几秒钟的事</li>
+    </ul>
+
+    <h3>反例：预测股价</h3>
+    <p>只给你一只股票过去的价格，让你预测一个月后的价格。人想一秒想不出来，机器学习也基本做不准。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="06_what-machine-learning-can-and-cannot-do" data-label="What ML can and cannot do" data-t="2:06">视频 · What ML can and cannot do</a></p>
+    <p>比如用一条直线去拟合过去的价格，选的时间段不同，画出来的线可能差别很大，预测结果也完全不同。根本原因是：过去的价格对未来价格的预测作用很弱，股价本身太随机了。有的交易员会去找别的输入，比如合法获取的网站流量、门店客流，用来估计公司的销售额，但这些数据往往复杂又昂贵，也改变不了市场本身的随机性。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="06_what-machine-learning-can-and-cannot-do" data-label="What ML can and cannot do" data-t="2:45">视频 · What ML can and cannot do</a></p>
+
+    <h3>判断可行性的两条经验</h3>
+    <ol>
+      <li><b>概念越简单，越可行。</b>“简单”没有严格的定义，但如果人花不到一秒、或者几秒就能得出结论，通常说明它够简单。从车窗里看出周围的车：简单。想出巧妙的信号来预测一家公司的销售额：不简单。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="06_what-machine-learning-can-and-cannot-do" data-label="What ML can and cannot do" data-t="4:23">视频 · What ML can and cannot do</a></li>
+      <li><b>数据越多，越可行。</b>这里的数据指 A 和 B 都要有。做手机划痕检测，A 是手机照片，B 是“有划痕”或“没划痕”的标签；有几千张标好的照片，做出准确的检测器就容易得多。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="06_what-machine-learning-can-and-cannot-do" data-label="What ML can and cannot do" data-t="5:02">视频 · What ML can and cannot do</a></li>
+    </ol>
+    <p>吴恩达在这一节最后说：<span class="key">AI 是新的电力，正在改变每个行业，但它不是魔法，做不了所有事。</span>他还预计，到 2030 年 AI 会取代一半的白领工作。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="06_what-machine-learning-can-and-cannot-do" data-label="What ML can and cannot do" data-t="5:43">视频 · What ML can and cannot do</a></p>
+
+    <h3>再看四个例子</h3>
+    <p>只靠自己做项目来积累判断力太慢了：一年做一个新项目，看三个例子就要三年。所以他直接给出了几组对比。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="07_more-examples" data-label="More examples" data-t="0:03">视频 · More examples</a></p>
+    <ul>
+      <li><b>自动驾驶看出周围的车：可行。</b>输入摄像头画面，可能再加上雷达或激光雷达的数据，输出周围车辆的位置。行业已经收集了足够的数据，算法也做得不错。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="07_more-examples" data-label="More examples" data-t="0:44">视频 · More examples</a></li>
+      <li><b>看懂行人对车做的手势：今天还做不到。</b>比如施工工人示意停车、搭车的人招手、骑车的人示意左转。难在三点：手势五花八门，要收集成千上万人的视频非常难；从手势判断意图本身就复杂，人有时也会看错；开车关乎安全，“停还是走”必须判断得极其准确。有一万张左右车辆的照片，很多团队就能做出基本可用的车辆检测；可就算收集到一万个人做手势的视频，也很难把手势意图识别到安全驾驶需要的准确度。所以自动驾驶团队会用 AI 识别车辆，但不会只靠 AI 去理解各种手势。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="07_more-examples" data-label="More examples" data-t="1:26">视频 · More examples</a></li>
+      <li><b>从胸部 X 光片判断有没有肺炎：可行。</b><a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="07_more-examples" data-label="More examples" data-t="3:58">视频 · More examples</a></li>
+      <li><b>只读教科书学会诊断肺炎：做不到。</b>一位年轻医生读几段教材、看几十张图就能学会。但如果手上只有十来张图和几段文字，连怎么把它变成一个有清晰 A 和 B 的 AI 问题都不清楚。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="07_more-examples" data-label="More examples" data-t="4:18">视频 · More examples</a></li>
+    </ul>
+
+    <h3>一个容易被忽视的弱点</h3>
+    <p>用一家医院的高质量 X 光片训练出来的肺炎模型，拿到另一家医院可能就不灵了：那边拍片时病人可能躺得歪一点，片子上可能有划痕，或者有别的东西挡着。好的团队能缓解这个问题，但并不容易。医生一看就知道“只是病人躺歪了”，<span class="key">AI 遇到和训练时不一样的新数据，往往没那么稳。</span><a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="07_more-examples" data-label="More examples" data-t="5:30">视频 · More examples</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgMzYwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sJ1BpbmdGYW5nIFNDJywnTm90byBTYW5zIENKSyBTQycsJ01pY3Jvc29mdCBZYUhlaScsc2Fucy1zZXJpZiI+CjxyZWN0IHdpZHRoPSI2ODAiIGhlaWdodD0iMzYwIiBmaWxsPSIjZmZmZmZmIi8+Cjx0ZXh0IHg9IjM0MCIgeT0iMzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxODIwMWQiPuacuuWZqOWtpuS5oOS7gOS5iOaXtuWAmeWuueaYk+aIkOWKn++8jOS7gOS5iOaXtuWAmeWuueaYk+Wksei0pTwvdGV4dD4KPHJlY3QgeD0iMjQiIHk9IjU0IiB3aWR0aD0iMzA2IiBoZWlnaHQ9IjI4NiIgcng9IjEwIiBmaWxsPSIjZGZmMWVhIiBzdHJva2U9IiMxNDZjNWEiLz4KPHJlY3QgeD0iMzUwIiB5PSI1NCIgd2lkdGg9IjMwNiIgaGVpZ2h0PSIyODYiIHJ4PSIxMCIgZmlsbD0iI2Y3ZTNkZiIgc3Ryb2tlPSIjYTYzZDMyIi8+Cjx0ZXh0IHg9IjE3NyIgeT0iODYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNDZjNWEiPuWuueaYk+aIkOWKnzwvdGV4dD4KPHRleHQgeD0iNTAzIiB5PSI4NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2E2M2QzMiI+5a655piT5aSx6LSlPC90ZXh0Pgo8ZyBmb250LXNpemU9IjE0IiBmaWxsPSIjMTgyMDFkIj4KPHRleHQgeD0iNDQiIHk9IjEyMiI+4pyTIOamguW/teeugOWNle+8muS6uuS4gOenkuW3puWPs+WwseiDveWIpOaWrTwvdGV4dD4KPHRleHQgeD0iNDQiIHk9IjE1MiI+4pyTIOaVsOaNruWkmu+8mkEg5ZKMIEIg6YO95pyJ5aSn6YeP5qC35pysPC90ZXh0Pgo8dGV4dCB4PSIzNzAiIHk9IjEyMiI+4pyXIOimgeS7juW+iOWwkeeahOaVsOaNrumHjOWtpuWkjeadgueahOamguW/tTwvdGV4dD4KPHRleHQgeD0iMzcwIiB5PSIxNTIiPuKclyDpgYfliLDlkozorq3nu4Pml7bkuI3kuIDmoLfnmoTmlrDmlbDmja48L3RleHQ+Cjx0ZXh0IHg9IjM3MCIgeT0iMTgyIj7inJcg5LqL5oOF5pys6Lqr5b6I6ZqP5py677yM6L+H5Y675LiN6IO96aKE56S65pyq5p2lPC90ZXh0Pgo8L2c+CjxsaW5lIHgxPSI0NCIgeTE9IjIwOCIgeDI9IjMxMCIgeTI9IjIwOCIgc3Ryb2tlPSIjOWZjZmJmIi8+CjxsaW5lIHgxPSIzNzAiIHkxPSIyMDgiIHgyPSI2MzYiIHkyPSIyMDgiIHN0cm9rZT0iI2UwYjNhYiIvPgo8dGV4dCB4PSI0NCIgeT0iMjM0IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjQ3MDZiIj7or77kuIrnmoTkvovlrZA8L3RleHQ+Cjx0ZXh0IHg9IjM3MCIgeT0iMjM0IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjQ3MDZiIj7or77kuIrnmoTkvovlrZA8L3RleHQ+CjxnIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMxODIwMWQiPgo8dGV4dCB4PSI0NCIgeT0iMjYyIj7CtyDoh6rliqjpqb7pqbbnnIvlh7rlkajlm7TnmoTovaY8L3RleHQ+Cjx0ZXh0IHg9IjQ0IiB5PSIyODgiPsK3IOeci+S4gOecvOaJi+acuuacieayoeacieWIkueXlTwvdGV4dD4KPHRleHQgeD0iNDQiIHk9IjMxNCI+wrcg5LuO6IO46YOoIFgg5YWJ54mH5Yik5pat6IK654KOPC90ZXh0Pgo8dGV4dCB4PSIzNzAiIHk9IjI2MiI+wrcg55yL5oeC6KGM5Lq65a+56L2m5YGa55qE5omL5Yq/PC90ZXh0Pgo8dGV4dCB4PSIzNzAiIHk9IjI4OCI+wrcg5Y+q6K+75pWZ5p2Q44CB55yL5Y2B5Yeg5byg5Zu+5a2m6K+K5patPC90ZXh0Pgo8dGV4dCB4PSIzNzAiIHk9IjMxNCI+wrcg5Y+q5Yet5Y6G5Y+y5Lu35qC86aKE5rWL6IKh5Lu3PC90ZXh0Pgo8L2c+Cjwvc3ZnPgo=" alt="机器学习容易成功和容易失败的情况"><figcaption>根据这两节课的内容整理</figcaption></figure>
+    <p>他最后提醒：即使是经验丰富的人，也常常没法一眼判断一个项目可不可行，往往要花几周做技术评估。这些例子是为了帮你想象：在自己的公司里，哪些项目值得去试。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" target="_blank" rel="noopener" data-v="07_more-examples" data-label="More examples" data-t="7:13">视频 · More examples</a></p>
+
+    <div class="recap"><b>一句话记住</b>概念简单、数据又多，就容易成功；要从很少的数据里学复杂的东西、遇到没见过的数据、或者事情本身很随机，就容易失败。一秒规则用来初筛，正式立项还要做技术评估。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d4q1" data-day="4" data-answer="a">
+      <p class="q">从安检机的 X 光图像里，自动识别出刀具。按今天的两条经验：</p>
+      <button class="opt" data-k="a">大概率可行</button>
+      <button class="opt" data-k="b">很难</button>
+      <div class="explain" hidden><b>答案：大概率可行。</b>看图认出某类物品，是人一眼就能做的简单判断；安检图像也能大量收集和标注。</div>
+    </div>
+    <div class="quiz" data-id="d4q2" data-day="4" data-answer="b">
+      <p class="q">只根据过去一年的股价，预测下个月的股价：</p>
+      <button class="opt" data-k="a">数据够多就能做准</button>
+      <button class="opt" data-k="b">很难做准，过去的价格对未来的预测作用很弱</button>
+      <div class="explain" hidden><b>答案：很难。</b>问题不在数据量，而在 A 本身就不太能预示 B。</div>
+    </div>
+    <div class="quiz" data-id="d4q3" data-day="4" data-answer="b">
+      <p class="q">一家医院训练好的肺炎模型，拿到另一家医院去用，效果变差了。最可能的原因是：</p>
+      <button class="opt" data-k="a">模型用久了会过期</button>
+      <button class="opt" data-k="b">新医院的片子和训练时的不一样，比如角度不同、有划痕</button>
+      <button class="opt" data-k="c">另一家医院的医生不会用</button>
+      <div class="explain" hidden><b>答案：数据不一样了。</b>这就是吴恩达说的“容易被忽视的弱点”：AI 遇到和训练数据不同的新数据，表现会变差。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">7 分钟</span></div>
+    <p>列出你工作中经常要做的 5 个判断。每个问自己两个问题：概念简单吗（人一秒左右能判断吗）？数据够吗（A 和 B 都有大量记录吗）？据此标上“AI 可行”或“AI 很难”。</p>
+    <textarea data-note="d4" placeholder="例：1. 这条留言是不是投诉：简单；有历史留言，但没标过 → 先补标签再做。2. 这条投诉该不该赔：复杂，样本少 → 很难。"></textarea>
+    <div class="saved" data-saved="d4"></div>
+    <details><summary>参考思路（客服主管）</summary><div class="in">
+      <ul>
+        <li>“这条留言是不是投诉”：概念简单。如果有几千条标过的历史留言，可行。</li>
+        <li>“这条投诉该不该赔偿”：要结合政策、合同和具体情况，概念复杂，类似的案例也不多，很难。</li>
+        <li>“下个季度投诉量会不会上升”：要看影响因素能不能提前知道，不能只看过去的投诉量，有点像股价的例子。</li>
+      </ul>
+      这个练习的目的，是养成用这两条经验重新看自己工作的习惯，标得准不准不是重点。
+    </div></details>
+  </div>
+
+  <details class="deep"><summary>想深入<span class="skip">可跳过 · 约 3 分钟</span></summary><div class="in">
+    <p><b>一份简单的立项前自查清单</b>，由今天的内容整理而来：</p>
+    <ol>
+      <li>A 是什么？做判断的那一刻，这些信息拿得到吗？</li>
+      <li>B 是什么？定义清楚吗？有没有历史上的 B？</li>
+      <li>成对的 (A, B) 有多少条？</li>
+      <li>人看到 A，大概多久能给出 B？</li>
+      <li>将来遇到的数据，会不会和现在的数据不一样？比如换了设备、换了地区、换了客户群。</li>
+    </ol>
+    <p style="color:var(--muted);font-size:.85rem">这份清单是补充整理，不是课程原文。正式评估要交给工程师做。</p>
+  </div></details>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+    <button class="copy" data-prompt="我在学吴恩达《AI for Everyone》第一章。今天学了：人一秒左右能做的判断，现在或很快能用监督学习自动化；概念越简单、数据（A 和 B）越多，越可行；机器学习在“从很少的数据学复杂概念”“遇到和训练时不同的新数据”“事情本身很随机（比如股价）”时容易失败。我工作中经常要做这些判断：______。请帮我逐个判断适不适合交给 AI，说明理由。最后出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="4">完成第 4 天</button>
+  <p class="next-note" data-next="4" hidden>明天学：神经网络到底是什么。学完就能做章末小测。</p>
+</section>
+
+<!-- ============ DAY 5 ============ -->
+<section class="pane day" data-pane="5" hidden>
+  <p class="kicker">第 5 天 · 约 18 分钟</p>
+  <h2>神经网络到底是什么</h2>
+  <ul class="goals">
+    <li>用 T 恤的例子讲清神经网络怎样从 A 算出 B</li>
+    <li>说出识别人脸时，神经网络一层层学到了什么</li>
+    <li>明白为什么“中间学什么”不用你操心</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 4 天<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d5w1" data-day="5">
+      <p class="q">判断一个机器学习项目可不可行，课上给了哪两条经验？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>概念越简单（人一秒左右能判断）越可行；数据越多（A 和 B 都要有）越可行。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d5w2" data-day="5">
+      <p class="q">机器学习有一个“容易被忽视的弱点”，是什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>遇到和训练数据不一样的新数据时，表现会变差。比如换了一家医院，X 光片的角度、质量不同。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="review-slot" data-day="5"></div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">7 分钟</span></div>
+
+    <h3>最简单的神经网络</h3>
+    <p>吴恩达先说，“深度学习”和“神经网络”这两个词几乎可以互换。它们都很有用，但也被蒙上了太多炒作和神秘感。这一节就是要讲清楚它们到底是什么。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" target="_blank" rel="noopener" data-v="08_deep-learning-part-1" data-label="Deep learning, Part 1" data-t="0:03">视频 · Deep learning, Part 1</a></p>
+    <p>假设你开了一家卖 T 恤的网店，想预测定某个价格能卖出多少件。一般来说，价格越高卖得越少，把数据画出来，是一条往下走的直线。但销量不可能是负数，所以这条线降到零就平了：价格高到一定程度，几乎没人买。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" target="_blank" rel="noopener" data-v="08_deep-learning-part-1" data-label="Deep learning, Part 1" data-t="0:23">视频 · Deep learning, Part 1</a></p>
+    <p>这条线，就是<span class="key">最简单的神经网络</span>：输入是价格（A），输出是估计的销量（B）。算出这条线的那个小单元，叫一个“人工神经元”。吴恩达把它比作一块乐高积木：神经网络，就是把很多块这样的积木搭在一起。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" target="_blank" rel="noopener" data-v="08_deep-learning-part-1" data-label="Deep learning, Part 1" data-t="1:03">视频 · Deep learning, Part 1</a></p>
+
+    <h3>多加几个因素</h3>
+    <p>实际上，销量不只看价格，还受运费、每周的营销投入、面料（是厚实昂贵的纯棉，还是便宜轻薄的料子）影响。吴恩达搭了一个小网络：<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" target="_blank" rel="noopener" data-v="08_deep-learning-part-1" data-label="Deep learning, Part 1" data-t="2:15">视频 · Deep learning, Part 1</a></p>
+    <ul>
+      <li><b>“负担得起”神经元</b>：顾客很在乎买不买得起，这主要取决于价格和运费。</li>
+      <li><b>“知名度”神经元</b>：顾客知不知道你在卖这件 T 恤，主要取决于营销投入。</li>
+      <li><b>“感知质量”神经元</b>：顾客觉得质量好不好，会受营销（宣传它是高品质 T 恤）、价格（贵的东西常被认为更好）和面料的影响。</li>
+    </ul>
+    <p>最后一个神经元把这三个中间结果合起来，输出估计的销量。整个网络学的，就是从 4 个输入（A）到销量（B）的对应关系。这个例子只有 4 个神经元，实际用的网络常常有成千上万个，甚至更多。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" target="_blank" rel="noopener" data-v="08_deep-learning-part-1" data-label="Deep learning, Part 1" data-t="4:18">视频 · Deep learning, Part 1</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgNDAwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sJ1BpbmdGYW5nIFNDJywnTm90byBTYW5zIENKSyBTQycsJ01pY3Jvc29mdCBZYUhlaScsc2Fucy1zZXJpZiI+CjxyZWN0IHdpZHRoPSI2ODAiIGhlaWdodD0iNDAwIiBmaWxsPSIjZmZmZmZmIi8+Cjx0ZXh0IHg9IjM0MCIgeT0iMzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxODIwMWQiPumihOa1iyBUIOaBpOmUgOmHj+eahOWwj+Wei+elnue7j+e9kee7nDwvdGV4dD4KPHRleHQgeD0iMzQwIiB5PSI1NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzY0NzA2YiI+5ZC05oGp6L6+6K++5LiK55qE5L6L5a2Q77yaNCDkuKrovpPlhaXvvIwzIOS4quS4remXtOelnue7j+WFg++8jDEg5Liq6L6T5Ye6PC90ZXh0Pgo8ZyBzdHJva2U9IiNiOWMyYmQiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSI+CjxsaW5lIHgxPSIxNTAiIHkxPSIxMTAiIHgyPSIzMTgiIHkyPSIxMjgiLz48bGluZSB4MT0iMTUwIiB5MT0iMTgwIiB4Mj0iMzE4IiB5Mj0iMTM0Ii8+CjxsaW5lIHgxPSIxNTAiIHkxPSIyNTAiIHgyPSIzMTgiIHkyPSIyMTIiLz4KPGxpbmUgeDE9IjE1MCIgeTE9IjExMCIgeDI9IjMxOCIgeTI9IjI5MCIvPjxsaW5lIHgxPSIxNTAiIHkxPSIyNTAiIHgyPSIzMTgiIHkyPSIyOTQiLz48bGluZSB4MT0iMTUwIiB5MT0iMzIwIiB4Mj0iMzE4IiB5Mj0iMzAwIi8+CjxsaW5lIHgxPSIzNjIiIHkxPSIxMzAiIHgyPSI1MjgiIHkyPSIyMDgiLz48bGluZSB4MT0iMzYyIiB5MT0iMjEyIiB4Mj0iNTI4IiB5Mj0iMjEyIi8+PGxpbmUgeDE9IjM2MiIgeTE9IjI5NiIgeDI9IjUyOCIgeTI9IjIxNiIvPgo8L2c+CjxnIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxODIwMWQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPgo8cmVjdCB4PSI0MCIgeT0iOTAiIHdpZHRoPSIxMTAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjZjBlZWU2IiBzdHJva2U9IiNkOWRkZDYiLz48dGV4dCB4PSI5NSIgeT0iMTE1Ij7ku7fmoLw8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSIxNjAiIHdpZHRoPSIxMTAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjZjBlZWU2IiBzdHJva2U9IiNkOWRkZDYiLz48dGV4dCB4PSI5NSIgeT0iMTg1Ij7ov5DotLk8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSIyMzAiIHdpZHRoPSIxMTAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjZjBlZWU2IiBzdHJva2U9IiNkOWRkZDYiLz48dGV4dCB4PSI5NSIgeT0iMjU1Ij7okKXplIDmipXlhaU8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSIzMDAiIHdpZHRoPSIxMTAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjZjBlZWU2IiBzdHJva2U9IiNkOWRkZDYiLz48dGV4dCB4PSI5NSIgeT0iMzI1Ij7pnaLmlpk8L3RleHQ+CjwvZz4KPGc+CjxjaXJjbGUgY3g9IjM0MCIgY3k9IjEzMCIgcj0iMjIiIGZpbGw9IiNkZmYxZWEiIHN0cm9rZT0iIzE0NmM1YSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjM0MCIgY3k9IjIxMiIgcj0iMjIiIGZpbGw9IiNkZmYxZWEiIHN0cm9rZT0iIzE0NmM1YSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjM0MCIgY3k9IjI5NiIgcj0iMjIiIGZpbGw9IiNkZmYxZWEiIHN0cm9rZT0iIzE0NmM1YSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjU1MCIgY3k9IjIxMiIgcj0iMjIiIGZpbGw9IiMxNDZjNWEiLz4KPC9nPgo8ZyBmb250LXNpemU9IjE0IiBmaWxsPSIjMTQ2YzVhIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KPHRleHQgeD0iMzQwIiB5PSI5OCI+6LSf5ouF5b6X6LW35ZCXPC90ZXh0Pjx0ZXh0IHg9IjM0MCIgeT0iMTgwIj7nn6XlkI3luqY8L3RleHQ+PHRleHQgeD0iMzQwIiB5PSIyNjQiPuaEn+efpei0qOmHjzwvdGV4dD4KPC9nPgo8dGV4dCB4PSI1NTAiIHk9IjE4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE4MjAxZCI+5Lyw6K6h6ZSA6YePPC90ZXh0Pgo8dGV4dCB4PSI5NSIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NDcwNmIiPui+k+WFpSBBPC90ZXh0Pgo8dGV4dCB4PSI1NTAiIHk9IjI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY0NzA2YiI+6L6T5Ye6IEI8L3RleHQ+CjxyZWN0IHg9IjE5NiIgeT0iMzUyIiB3aWR0aD0iMjg4IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2Y4ZWFkYyIvPgo8dGV4dCB4PSIzNDAiIHk9IjM3MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzliNWQyNyI+5Lit6Ze05LiJ5Liq5qaC5b+15LiN55So5L2g5ZGK6K+J5a6D77yM572R57uc5Lya6Ieq5bex5a2mPC90ZXh0Pgo8L3N2Zz4K" alt="预测 T 恤销量的小型神经网络"><figcaption>根据课上的讲解重画</figcaption></figure>
+
+    <h3>最关键的一点：中间那些概念不用你告诉它</h3>
+    <p>听上去好像你得先想清楚“负担得起、知名度、感知质量”是关键因素。其实不用。<span class="key">训练神经网络时，你只需要给它输入 A 和输出 B</span>，中间每个神经元该算什么，包括要不要算出“负担得起”这样的东西，都由学习算法自己摸索。用吴恩达的话说，你要做的就是给它 A 和 B。只要数据足够多、网络足够大，它就能学到非常准确的映射。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" target="_blank" rel="noopener" data-v="08_deep-learning-part-1" data-label="Deep learning, Part 1" data-t="5:11">视频 · Deep learning, Part 1</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>这也解释了为什么第 4 天说“数据越多越可行”：你不告诉它中间该算什么，它只能从大量 (A, B) 的例子里自己琢磨。例子太少，它就容易琢磨错。</div>
+
+    <h3>神经网络怎么“看”一张脸</h3>
+    <p>你看一张照片，看到的是一张脸；电脑看到的是一格一格的<button class="term" data-def="图片上最小的一个点。一张照片由成千上万个像素组成。">像素</button>，每个像素是一个表示亮度的数字。黑白照片每个像素一个数字；彩色照片每个像素三个数字，分别表示红、绿、蓝三种颜色的亮度。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)" target="_blank" rel="noopener" data-v="09_deep-learning-part-2" data-label="Deep learning, Part 2" data-t="0:38">视频 · Deep learning, Part 2</a></p>
+    <p>一张 1000×1000 像素的照片有 100 万个像素：黑白的，就是 100 万个输入数字；彩色的，就是 300 万个。和 T 恤例子的 4 个输入比，规模大了很多，但道理一样：输入一堆数字，输出照片里的人是谁。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)" target="_blank" rel="noopener" data-v="09_deep-learning-part-2" data-label="Deep learning, Part 2" data-t="1:45">视频 · Deep learning, Part 2</a></p>
+    <p>训练好以后，网络里靠前的神经元通常学会检测图中的边缘；往后一点，学会检测脸的局部，比如眼睛、鼻子、脸颊、嘴巴；再往后，学会识别不同的脸型；最后把这些综合起来，输出这个人的身份。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)" target="_blank" rel="noopener" data-v="09_deep-learning-part-2" data-label="Deep learning, Part 2" data-t="2:35">视频 · Deep learning, Part 2</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgNDAwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibGF5ZXJHcmFkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2NjdlZWEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM1YTY3ZDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2ODAiIGhlaWdodD0iNDAwIiBmaWxsPSIjZmZmZmZmIiByeD0iOCIvPgogIDx0ZXh0IHg9IjM0MCIgeT0iMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxYTFhMmUiPuelnue7j+e9kee7nOWmguS9lSLnnIsi5Zu+54mH77ya5Lq66IS46K+G5Yir55qE5bGC5qyh5YyW5a2m5LmgPC90ZXh0PgogIDx0ZXh0IHg9IjM0MCIgeT0iNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjYiPjEwMDDDlzEwMDDlvanoibLlm74gPSAzLDAwMCwwMDDkuKrmlbDlrZcg4oCUIOelnue7j+e9kee7nOiHquWKqOWtpuS5oOWIhuWxgueJueW+gTwvdGV4dD4KCiAgPCEtLSBJbnB1dDogcGl4ZWxzIC0tPgogIDx0ZXh0IHg9IjM0MCIgeT0iNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMyZDM3NDgiPui+k+WFpe+8muWDj+e0oOWAvOefqemYtTwvdGV4dD4KCiAgPCEtLSBHcmlkIHJlcHJlc2VudGluZyBwaXhlbHMgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTcwLCA4NikiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjM0MCIgaGVpZ2h0PSI1MCIgcng9IjQiIGZpbGw9IiNlZGYyZjciIHN0cm9rZT0iI2NiZDVlMCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz4KICAgIDx0ZXh0IHg9IjE3MCIgeT0iMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzRhNTU2OCI+5YOP57SgICgxLDEpOiBSPTIxMCBHPTE4MCBCPTE3MDwvdGV4dD4KICAgIDx0ZXh0IHg9IjE3MCIgeT0iMzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iIzRhNTU2OCI+5YOP57SgICgxLDIpOiBSPTIwNSBHPTE3OCBCPTE2OCB8IC4uLiB8IOWDj+e0oCAoMTAwMCwxMDAwKTogUj04OSBHPTY3IEI9NTU8L3RleHQ+CiAgPC9nPgogIDx0ZXh0IHg9IjM0MCIgeT0iMTQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNzE4MDk2Ij49IDMsMDAwLDAwMCDkuKrmlbDlrZcgKDEwMDDDlzEwMDDDlzMg6YCa6YGTKTwvdGV4dD4KCiAgPCEtLSBMYXllciBwaXBlbGluZSAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMCwgMTcwKSI+CiAgICA8IS0tIExheWVyIDEgLS0+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9Ijc1IiByeD0iOCIgZmlsbD0idXJsKCNsYXllckdyYWQpIiBvcGFjaXR5PSIwLjYiLz4KICAgIDx0ZXh0IHg9Ijc1IiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiI+6Z2g5YmN77ya6L6557yYPC90ZXh0PgogICAgPHRleHQgeD0iNzUiIHk9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkiIGZpbGw9IiNlOGU4ZmYiPuawtOW5s+e6vyDCtyDnq5bnur8gwrcg5pac57q/PC90ZXh0PgogICAgPHRleHQgeD0iNzUiIHk9IjU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkiIGZpbGw9IiNlOGU4ZmYiPuS4jeWQjOaWueWQkeeahOWwj+i+uee8mDwvdGV4dD4KCiAgICA8IS0tIEFycm93IC0tPgogICAgPGxpbmUgeDE9IjE1NSIgeTE9IjM3IiB4Mj0iMTk1IiB5Mj0iMzciIHN0cm9rZT0iIzY2N2VlYSIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgoKICAgIDwhLS0gTGF5ZXIgMiAtLT4KICAgIDxyZWN0IHg9IjIwNSIgeT0iMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI3NSIgcng9IjgiIGZpbGw9InVybCgjbGF5ZXJHcmFkKSIgb3BhY2l0eT0iMC43NSIvPgogICAgPHRleHQgeD0iMjgwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiI+5b6A5ZCO77ya5LqU5a6Y562J5bGA6YOoPC90ZXh0PgogICAgPHRleHQgeD0iMjgwIiB5PSI0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI5IiBmaWxsPSIjZThlOGZmIj7nnLznnZsgwrcg6by75a2QPC90ZXh0PgogICAgPHRleHQgeD0iMjgwIiB5PSI1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI5IiBmaWxsPSIjZThlOGZmIj7ohLjpooogwrcg5Zi05be0PC90ZXh0PgoKICAgIDwhLS0gQXJyb3cgLS0+CiAgICA8bGluZSB4MT0iMzYwIiB5MT0iMzciIHgyPSI0MDAiIHkyPSIzNyIgc3Ryb2tlPSIjNjY3ZWVhIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CgogICAgPCEtLSBMYXllciAzIC0tPgogICAgPHJlY3QgeD0iNDEwIiB5PSIwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9Ijc1IiByeD0iOCIgZmlsbD0idXJsKCNsYXllckdyYWQpIiBvcGFjaXR5PSIwLjkiLz4KICAgIDx0ZXh0IHg9IjQ4NSIgeT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmYiPuWGjeW+gOWQju+8muiEuOeahOW9oueKtjwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4NSIgeT0iNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2U4ZThmZiI+5LiN5ZCM55qE6IS45Z6LPC90ZXh0PgogICAgPHRleHQgeD0iNDg1IiB5PSI1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI5IiBmaWxsPSIjZThlOGZmIj7nlLHlsYDpg6jnu4TlkIjogIzmiJA8L3RleHQ+CiAgPC9nPgoKICA8IS0tIExheWVyIDQgLS0+CiAgPHRleHQgeD0iMzQwIiB5PSIzMDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMyZDM3NDgiPuKshzwvdGV4dD4KICA8cmVjdCB4PSIxOTAiIHk9IjMxMCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSI0MCIgcng9IjgiIGZpbGw9IiM1NTNjOWEiIG9wYWNpdHk9IjAuOSIvPgogIDx0ZXh0IHg9IjM0MCIgeT0iMzI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmIj7mnIDlkI7vvJrovpPlh7rouqvku70g4oaSICLov5nmmK/lvKDkuIkiPC90ZXh0PgogIDx0ZXh0IHg9IjM0MCIgeT0iMzQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkiIGZpbGw9IiNlOGU4ZmYiPuaKiuWJjemdouWtpuWIsOeahOeJueW+gee7vOWQiOi1t+adpTwvdGV4dD4KCiAgPCEtLSBLZXkgaW5zaWdodCAtLT4KICA8cmVjdCB4PSIzMCIgeT0iMzYyIiB3aWR0aD0iNjIwIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZlZmNiZiIgc3Ryb2tlPSIjZDY5ZTJlIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIzNDAiIHk9IjM4MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzc0NDIxMCI+5YWz6ZSu77ya5rKh5pyJ5Lq65ZGK6K+J56We57uP572R57ucIuecvOedm+mVv+S7gOS5iOagtyLigJTigJTlroPoh6rlt7Hku47lpKfph4/moIflpb3ouqvku73nmoTnhafniYfph4zlrablh7rov5nkupvnibnlvoE8L3RleHQ+Cjwvc3ZnPgo=" alt="神经网络分层识别人脸示意图"><figcaption>从像素到边缘，再到五官和整张脸</figcaption></figure>
+    <p><span class="key">没有人教它去找边缘。</span>你不需要知道网络中间发生了什么，只需要提供大量标好的照片，也就是照片配上正确的身份，学习算法会自己决定中间每个神经元该算什么。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)" target="_blank" rel="noopener" data-v="09_deep-learning-part-2" data-label="Deep learning, Part 2" data-t="3:06">视频 · Deep learning, Part 2</a></p>
+    <p>到这里，第一周的课就讲完了。吴恩达说，你现在已经了解机器学习和数据科学是怎么回事；下一周会讲怎样做一个自己的机器学习或数据科学项目。<a class="src" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)" target="_blank" rel="noopener" data-v="09_deep-learning-part-2" data-label="Deep learning, Part 2" data-t="3:29">视频 · Deep learning, Part 2</a></p>
+
+    <div class="recap"><b>一句话记住</b>神经网络就是很多个简单的神经元搭成的大公式。你只给 A 和 B，中间学什么由它自己摸索；数据越多、网络越大，学得越准。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d5q1" data-day="5" data-answer="b">
+      <p class="q">训练一个识别人脸的神经网络，它<b>最靠前</b>的那些神经元最可能学到什么？</p>
+      <button class="opt" data-k="a">眼睛和鼻子的形状</button>
+      <button class="opt" data-k="b">图中的边缘</button>
+      <button class="opt" data-k="c">这个人的名字</button>
+      <div class="explain" hidden><b>答案：边缘。</b>靠前的学边缘，往后学眼睛、鼻子这些局部，再往后学脸型，最后才输出是谁。</div>
+    </div>
+    <div class="quiz" data-id="d5q2" data-day="5" data-answer="b">
+      <p class="q">训练 T 恤销量的网络时，你需要提前告诉它“负担得起”“知名度”这些中间概念吗？</p>
+      <button class="opt" data-k="a">需要，不然它学不会</button>
+      <button class="opt" data-k="b">不需要，只要给它 A 和 B</button>
+      <div class="explain" hidden><b>答案：不需要。</b>中间每个神经元算什么，由学习算法自己摸索。这是这一节最重要的一点。</div>
+    </div>
+    <div class="quiz" data-id="d5q3" data-day="5" data-answer="b">
+      <p class="q">一张 1000×1000 像素的彩色照片，输入神经网络时是多少个数字？</p>
+      <button class="opt" data-k="a">100 万个</button>
+      <button class="opt" data-k="b">300 万个</button>
+      <button class="opt" data-k="c">1000 个</button>
+      <div class="explain" hidden><b>答案：300 万个。</b>100 万个像素，每个像素有红、绿、蓝三个数字。黑白照片才是 100 万个。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>选一个你关心的预测问题（比如“下个月某款商品能卖多少”），学着吴恩达画一张简单的网络草图：输入有哪些？你猜中间可能会学出哪些概念？最后输出什么？注意，输入只能用<b>做预测那一刻</b>拿得到的信息。</p>
+    <textarea data-note="d5" placeholder="例：输入：过去 6 个月销量、下月营销预算、天气预报 → 中间可能学出：季节需求、曝光度 → 输出：下月销量"></textarea>
+    <div class="saved" data-saved="d5"></div>
+    <details><summary>参考思路：哪些能当输入</summary><div class="in">
+      <ul>
+        <li>过去 6 个月的销量：可以</li>
+        <li>下个月的营销预算：可以，你事先就知道</li>
+        <li>下个月的天气预报：可以，预测时拿得到</li>
+        <li>下个月的<b>真实</b>天气：不可以，预测时还不知道。把它放进输入，模型在训练时看着很准，真正用起来就会失灵。</li>
+      </ul>
+      中间的概念只是你的猜测，真实训练时它会自己学，不一定和你想的一样。
+    </div></details>
+  </div>
+
+  <details class="deep"><summary>想深入<span class="skip">可跳过 · 约 3 分钟</span></summary><div class="in">
+    <p><b>图片数据不够怎么办？</b>常见做法有三种：</p>
+    <ul>
+      <li>拿别人已经用大量图片训练好的模型做起点，再用你的少量数据微调。</li>
+      <li>把现有的图片旋转、裁剪、调色，生成更多训练样本。</li>
+      <li>先把问题缩小：识别 20 种缺陷的数据不够，就先只识别最常见的两三种。</li>
+    </ul>
+    <p style="color:var(--muted);font-size:.85rem">这部分是补充讲解，不是课程原文。</p>
+  </div></details>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+    <button class="copy" data-prompt="我在学吴恩达《AI for Everyone》第一章。今天学了神经网络：一个神经元像一块乐高积木，很多积木搭起来就能学很复杂的 A→B；比如预测 T 恤销量，中间可能学出“负担得起、知名度、感知质量”，但这些不用人告诉它，只要给 A 和 B；识别人脸时，靠前的神经元学边缘，往后学五官和脸型，最后输出是谁。请用一个生活里的例子再给我讲一遍，不要用数学。然后看看我画的网络草图有没有问题：______。最后出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="5">完成第 5 天</button>
+  <p class="next-note" data-next="5" hidden>第一章正文学完了，去做章末小测吧。</p>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="pane day" data-pane="test" hidden>
+  <p class="kicker">章末小测 · 约 8 分钟</p>
+  <h2>第一章，你掌握了多少？</h2>
+  <p style="color:var(--muted)">6 道题，混合了这 5 天的内容。答错的题会进错题本。</p>
+
+  <div class="quiz" data-id="t1" data-day="test" data-answer="a">
+    <p class="q">1. 网站想实时判断每个访客是不是机器人。最合适的是：</p>
+    <button class="opt" data-k="a">机器学习（监督学习）</button>
+    <button class="opt" data-k="b">数据科学</button>
+    <button class="opt" data-k="c">目前不适合用 AI</button>
+    <div class="explain" hidden><b>答案：机器学习。</b>A = 访客的行为特征，B = 是不是机器人，是一个要实时运行的 A→B 系统。</div>
+  </div>
+  <div class="quiz" data-id="t2" data-day="test" data-answer="b">
+    <p class="q">2. 分析过去一年的销售数据，找出增长卡在哪里。最合适的是：</p>
+    <button class="opt" data-k="a">机器学习（监督学习）</button>
+    <button class="opt" data-k="b">数据科学</button>
+    <button class="opt" data-k="c">目前不适合用 AI</button>
+    <div class="explain" hidden><b>答案：数据科学。</b>要的是一份分析结论，不是一个自动运行的系统。</div>
+  </div>
+  <div class="quiz" data-id="t3" data-day="test" data-answer="b">
+    <p class="q">3. 有人说：“既然 AI 能看 X 光片诊断肺炎，那它也能像年轻医生一样，读几页教材、看十几张图，就学会诊断一种新的病。”这个说法：</p>
+    <button class="opt" data-k="a">合理，都是看片子</button>
+    <button class="opt" data-k="b">不合理，从很少的数据里学复杂的概念，正是机器学习的弱项</button>
+    <div class="explain" hidden><b>答案：不合理。</b>这正是第 4 天四个例子里的一组对比：有大量标好的 X 光片，可行；只有教材和十来张图，做不到。</div>
+  </div>
+  <div class="quiz" data-id="t4" data-day="test" data-answer="c">
+    <p class="q">4. 一家公司有十万条客户聊天记录，想用监督学习自动识别投诉。最可能卡在哪里？</p>
+    <button class="opt" data-k="a">数据太多，电脑处理不了</button>
+    <button class="opt" data-k="b">聊天记录是文字，不算数据</button>
+    <button class="opt" data-k="c">这些记录里没有标出哪条是投诉</button>
+    <div class="explain" hidden><b>答案：没有标签。</b>监督学习需要成对的 (A, B)。只有 A 没有 B，数据再多也用不上。文字也是数据，属于非结构化数据。</div>
+  </div>
+  <div class="quiz" data-id="t5" data-day="test" data-answer="b">
+    <p class="q">5. 大语言模型（比如 ChatGPT）的核心是什么？</p>
+    <button class="opt" data-k="a">工程师预先写好的海量规则</button>
+    <button class="opt" data-k="b">在大量文字上做“预测下一个词”的监督学习</button>
+    <button class="opt" data-k="c">它已经有了和人一样的理解能力</button>
+    <div class="explain" hidden><b>答案：预测下一个词。</b>吴恩达在第一周就讲了：它的核心也是 A→B，A 是前面的文字，B 是下一个词。</div>
+  </div>
+  <div class="quiz" data-id="t6" data-day="test" data-answer="a">
+    <p class="q">6. 神经网络识别人脸时，“眼睛长什么样”是怎么来的？</p>
+    <button class="opt" data-k="a">从大量标好的照片里自己学出来的</button>
+    <button class="opt" data-k="b">工程师提前写好了眼睛的规则</button>
+    <button class="opt" data-k="c">它像人一样真正理解了什么是眼睛</button>
+    <div class="explain" hidden><b>答案：自己学出来的。</b>没人告诉它眼睛的样子，你只需要提供照片和正确的身份。</div>
+  </div>
+  <div class="score" id="score" hidden></div>
+</section>
+
+<!-- ============ MISTAKES ============ -->
+<section class="pane day" data-pane="mist" hidden>
+  <p class="kicker">错题本</p>
+  <h2>需要再看一眼的题</h2>
+  <p style="color:var(--muted)">答错的题和热身里“没记住”的题都会出现在这里。之后几天的热身会自动带上它们。掌握了就点“已掌握”。</p>
+  <div id="mist-list"></div>
+</section>
+
+
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY="afe-ch1-daily-v2";
+  var mem={done:{},quiz:{},recall:{},notes:{},wrong:{}};
+  var store={get:function(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}},
+             set:function(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+  var st=store.get()||mem; ["done","quiz","recall","notes","wrong"].forEach(function(k){st[k]=st[k]||{}});
+  function save(){store.set(st)}
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("show")},1800)}
+  var dayName={"1":"第 1 天","2":"第 2 天","3":"第 3 天","4":"第 4 天","5":"第 5 天","test":"章末小测"};
+
+  function show(id){
+    $$(".pane").forEach(function(p){p.hidden=p.dataset.pane!==id});
+    $$(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.go===id?"true":"false")});
+    if(id==="mist")renderMist();
+    if(/^[2345]$/.test(id))renderReview(id);
+    window.scrollTo(0,0);
+    try{history.replaceState(null,"","#"+id)}catch(e){}
+  }
+  function firstTodo(){for(var d=1;d<=5;d++){if(!st.done[d])return String(d)}return "test"}
+  function updateProgress(){
+    var n=0;for(var d=1;d<=5;d++)if(st.done[d])n++;
+    $("#prog-text").textContent=n+" / 5 天";
+    $("#prog-bar").style.width=(n/5*100)+"%";
+    $$(".tab").forEach(function(t){t.classList.toggle("done",!!st.done[t.dataset.go])});
+    $$(".finish").forEach(function(b){var d=b.dataset.day;if(st.done[d]){b.classList.add("is-done");b.textContent="已完成 ✓（点这里去下一步）";var nn=$('[data-next="'+d+'"]');if(nn)nn.hidden=false}});
+    var c=Object.keys(st.wrong).length;$("#mist-cnt").textContent=c?String(c):"";
+    $("#go-today").textContent=n===0?"开始第 1 天":(n<5?"继续："+dayName[firstTodo()]:"去做章末小测");
+  }
+  function addWrong(id,from,q,a){st.wrong[id]={from:from,q:q,a:a,t:Date.now()};save();updateProgress()}
+
+  // recall cards
+  function bindRecall(card){
+    var btn=$(".reveal",card),ans=$(".a",card);
+    btn.addEventListener("click",function(){ans.hidden=false;btn.hidden=true});
+    $$(".rate button",card).forEach(function(b){
+      b.addEventListener("click",function(){
+        var id=card.dataset.id;
+        $$(".rate button",card).forEach(function(x){x.classList.remove("on-ok","on-no")});
+        if(b.dataset.r==="ok"){b.classList.add("on-ok");st.recall[id]="ok";if(st.wrong[id]&&card.dataset.review!=="1"){delete st.wrong[id]}}
+        else{b.classList.add("on-no");st.recall[id]="no";
+          var aText=ans.cloneNode(true);var r=$(".rate",aText);if(r)r.remove();
+          addWrong(id,dayName[card.dataset.day]+" · 热身",$(".q",card).textContent,aText.textContent.trim())}
+        if(card.dataset.review==="1"&&b.dataset.r==="ok"){delete st.wrong[card.dataset.wid];toast("已从错题本移除")}
+        save();updateProgress();
+      });
+    });
+    var id=card.dataset.id;
+    if(st.recall[id]){ans.hidden=false;btn.hidden=true;var on=$('.rate button[data-r="'+st.recall[id]+'"]',card);if(on)on.classList.add(st.recall[id]==="ok"?"on-ok":"on-no")}
+  }
+  $$(".recall").forEach(bindRecall);
+
+  // quizzes
+  function applyQuiz(qz,k,fresh){
+    var ans=qz.dataset.answer;
+    $$(".opt",qz).forEach(function(o){o.disabled=true;if(o.dataset.k===ans)o.classList.add("right");if(o.dataset.k===k&&k!==ans)o.classList.add("wrong")});
+    $(".explain",qz).hidden=false;
+    if(fresh&&k!==ans){
+      var right=$('.opt[data-k="'+ans+'"]',qz).textContent;
+      addWrong(qz.dataset.id,dayName[qz.dataset.day]+" · 小题",$(".q",qz).textContent.replace(/^\d+\.\s*/,""),"答案："+right+"。"+$(".explain",qz).textContent.replace(/^答案：[^。]*。/,""));
+    }
+  }
+  $$(".quiz").forEach(function(qz){
+    $$(".opt",qz).forEach(function(o){o.addEventListener("click",function(){
+      st.quiz[qz.dataset.id]=o.dataset.k;save();applyQuiz(qz,o.dataset.k,true);
+      if(qz.dataset.day==="test")renderScore();
+    })});
+    var prev=st.quiz[qz.dataset.id];if(prev)applyQuiz(qz,prev,false);
+  });
+  function renderScore(){
+    var qs=$$('.quiz[data-day="test"]'),done=0,ok=0;
+    qs.forEach(function(q){var k=st.quiz[q.dataset.id];if(k){done++;if(k===q.dataset.answer)ok++}});
+    var el=$("#score");if(done<qs.length){el.hidden=true;return}
+    el.hidden=false;el.innerHTML="答对 "+ok+" / "+qs.length+"<br><span style='font-size:.9rem;font-family:var(--sans);color:var(--muted)'>"+(ok===qs.length?"第一章过关。":"错的题已放进错题本，过两天再看一遍。")+"</span>";
+  }
+  renderScore();
+
+  // notes
+  $$("textarea[data-note]").forEach(function(t){
+    var id=t.dataset.note;if(st.notes[id])t.value=st.notes[id];
+    var tm;t.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){st.notes[id]=t.value;save();var s=$('[data-saved="'+id+'"]');if(s)s.textContent="已保存在这台设备上"},400)});
+  });
+
+  // review slot: bring back mistakes from earlier days
+  function renderReview(day){
+    var slot=$('.review-slot[data-day="'+day+'"]');if(!slot)return;
+    slot.innerHTML="";
+    var items=Object.keys(st.wrong).map(function(k){return [k,st.wrong[k]]}).sort(function(a,b){return a[1].t-b[1].t});
+    var picked=items.filter(function(x){var f=x[1].from;var m=f.match(/第 (\d) 天/);return m&&Number(m[1])<Number(day)}).slice(0,2);
+    picked.forEach(function(x){
+      var c=document.createElement("div");c.className="recall";c.dataset.id="rv-"+day+"-"+x[0];c.dataset.wid=x[0];c.dataset.day=day;c.dataset.review="1";
+      c.innerHTML='<span class="tag">错题本 · 来自'+x[1].from+'</span><p class="q"></p><button class="reveal">想好了，看答案</button><div class="a" hidden><span class="txt"></span><div class="rate"><button data-r="ok">这次记得</button><button data-r="no">还没记住</button></div></div>';
+      $(".q",c).textContent=x[1].q;$(".txt",c).textContent=x[1].a;
+      slot.appendChild(c);
+      var btn=$(".reveal",c),ans=$(".a",c);
+      btn.addEventListener("click",function(){ans.hidden=false;btn.hidden=true});
+      $$(".rate button",c).forEach(function(b){b.addEventListener("click",function(){
+        $$(".rate button",c).forEach(function(y){y.classList.remove("on-ok","on-no")});
+        if(b.dataset.r==="ok"){b.classList.add("on-ok");delete st.wrong[x[0]];toast("已从错题本移除")}else{b.classList.add("on-no");toast("留在错题本里，过几天再看")}
+        save();updateProgress();
+      })});
+    });
+  }
+
+  function renderMist(){
+    var box=$("#mist-list");box.innerHTML="";
+    var keys=Object.keys(st.wrong);
+    if(!keys.length){box.innerHTML='<p class="mist-empty">还没有错题。</p>';return}
+    keys.forEach(function(k){var w=st.wrong[k];var d=document.createElement("div");d.className="mist";
+      d.innerHTML='<div class="from"></div><p class="q"></p><p class="a"></p><button class="ghost">已掌握</button>';
+      $(".from",d).textContent=w.from;$(".q",d).textContent=w.q;$(".a",d).textContent=w.a;
+      $(".ghost",d).addEventListener("click",function(){delete st.wrong[k];save();updateProgress();renderMist()});
+      box.appendChild(d)});
+  }
+
+  // copy prompt
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t)}
+    return new Promise(function(res,rej){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")?res():rej()}catch(e){rej(e)}a.remove()});
+  }
+  $$(".copy").forEach(function(b){b.addEventListener("click",function(){
+    copyText(b.dataset.prompt).then(function(){toast("已复制，把横线处换成你的情况再发给 AI")},function(){window.prompt("复制下面这段：",b.dataset.prompt)});
+  })});
+
+  // source links: show timestamp when filled in
+  $$("a.src").forEach(function(a){if(a.dataset.t){a.textContent="视频 · "+a.dataset.label+" · "+a.dataset.t;a.title="打开课程页后，把进度条拖到 "+a.dataset.t}});
+
+  // term chips
+  $$(".term").forEach(function(b){b.addEventListener("click",function(){
+    var host=b.closest("li,p")||b;var key=b.textContent;
+    var n=host.nextElementSibling;
+    while(n&&n.classList&&n.classList.contains("term-note")){if(n.dataset.term===key){n.remove();return}n=n.nextElementSibling}
+    var s=document.createElement(host.tagName==="LI"?"li":"div");s.className="term-note";s.dataset.term=key;s.textContent=key+"："+b.dataset.def;host.insertAdjacentElement("afterend",s);
+  })});
+
+  // finish
+  $$(".finish").forEach(function(b){b.addEventListener("click",function(){
+    var d=b.dataset.day;
+    if(st.done[d]){show(firstTodo());return}
+    st.done[d]=Date.now();save();updateProgress();
+    toast(d==="5"?"第一章正文学完了":"第 "+d+" 天完成，明天见");
+  })});
+
+  $$(".tab").forEach(function(t){t.addEventListener("click",function(){show(t.dataset.go)})});
+  $("#go-today").addEventListener("click",function(){show(firstTodo())});
+
+  updateProgress();
+  var h=(location.hash||"").slice(1);
+  show(dayName[h]||h==="mist"||h==="home"?h:"home");
+})();
+</script>
+<script>
+(function(){var t=document.querySelector(".tabs");if(!t)return;
+function upd(){t.classList.toggle("more",t.scrollLeft+t.clientWidth<t.scrollWidth-4)}
+t.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);
+t.addEventListener("click",function(e){var b=e.target.closest(".tab");if(b)b.scrollIntoView({inline:"nearest",block:"nearest"})});
+upd();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+---
+platform: coursera
+course: Learning How to Learn
+video: Practice Makes Permanent
+url: https://www.coursera.org/learn/learning-how-to-learn/lecture/3YLAF/practice-makes-permanent
+duration: 6:13
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:00] Yep, that's me when I was 10.
+[0:06] I loved animals, handicrafts, and dreaming.
+[0:11] Back then, I was the belligerent queen of anti-math.
+[0:15] I neglected, ignored, flunked, and downright hated math and science all through grade school,
+[0:22] middle school, and high school.
+[0:24] It's strange to realize I'm now a professor of engineering.
+[0:29] I enlisted in the Army right out of high school to study language at the Defense Language
+[0:34] Institute.
+[0:35] That's me at 18, looking very nervous and very focused, while throwing a hand grenade.
+[0:42] I only started to study math and science when I was 26 years old, after I got out of the
+[0:48] military.
+[0:49] At first, it was really hard.
+[0:51] There were all these quick thinkers in my classes who seemed to get everything a lot
+[0:56] easier and faster than me.
+[0:58] Sometimes I'd take a break for a few months.
+[1:00] I'd go out and work as a Russian translator on Soviet trawlers.
+[1:04] That's me up in the Bering Sea.
+[1:06] Then I'd come back to school and try and learn some more.
+[1:10] As I gained technical know-how, new doors started opening up for me.
+[1:16] I ended up working as a radio operator at the South Pole Station in Antarctica.
+[1:21] That's where I met my husband.
+[1:22] I always say I had to go to the end of the earth to meet that man.
+[1:26] There he is after only 10 minutes outside at minus 70 degrees Fahrenheit with a 60 mile
+[1:34] an hour wind.
+[1:35] The wind chill takes it off the charts.
+[1:39] Now, I wasn't natural in math and science.
+[1:42] Not at all.
+[1:44] The way I succeeded was to gradually begin to figure out some tricks.
+[1:50] But let's back up a step.
+[1:52] In the greater scheme of all the different careers and disciplines that people can pursue,
+[1:58] why are those involving math and science sometimes a bit more challenging?
+[2:04] We think it may be related, at least in part, to the abstract nature of the ideas.
+[2:11] I mean, let's take a cow, for example, outstanding in a field.
+[2:16] If you have the word cow, you can point right to a cow to learn what that word means.
+[2:24] Even the letters for the word cow, C-O-W, are roughly analogous to sounds that they
+[2:30] stand for.
+[2:32] But for mathematical ideas, there's often no analogous thing you can point to.
+[2:38] There are no plus signs standing out in a field, no multiplication, division, or other
+[2:44] kinds of things that can directly equate to many mathematical or scientific terms.
+[2:50] These terms are more abstract, in other words.
+[2:53] Well, you might say, yeah, but what about words like love or zest or hope?
+[3:00] Those are all abstract.
+[3:02] Yes, they are.
+[3:04] But the thing is, these abstract terms are often related to our emotions.
+[3:10] We can feel our emotions even if we can't see and point to concrete examples like we
+[3:17] could with the cow.
+[3:19] This means it's important to practice with ideas and concepts you're learning in math
+[3:23] and science, just like anything else you're learning, to help enhance and strengthen the
+[3:28] neural connections you're making during the learning process.
+[3:32] You can see on your left here the symbolic representation of a thought pattern.
+[3:39] Thought patterns become linked together through repeated use.
+[3:43] The more abstract something is, the more important it is to practice in order to bring those
+[3:49] ideas into reality for you.
+[3:52] Even if the ideas you are dealing with are abstract, the neural thought patterns you
+[3:58] are creating are real and concrete.
+[4:02] At least they are if you build and strengthen them through practice.
+[4:07] Here's a way to picture what's going on.
+[4:10] When you first begin to understand something, for example, how to solve a problem, the neural
+[4:16] pattern you form is there, but very weak, kind of like the faint pattern of our pinball
+[4:23] machine analogy here.
+[4:25] When you solve the problem again, fresh from the start, without looking at the solution,
+[4:31] you begin deepening that neural pattern, kind of like the darker pattern you see here.
+[4:37] And when you have the problem down cold, so you can go over each step completely and
+[4:42] concisely in your mind without even looking at the solution, and you've even had practice
+[4:48] on related problems, why then the pattern is like this dark, firm pattern.
+[4:55] Practice makes permanent.
+[4:58] When you're learning, what you want to do is study something.
+[5:01] Study it hard by focusing intently.
+[5:04] Then take a break, or at least change your focus to something different for a while.
+[5:09] During this time of seeming relaxation, your brain's diffuse mode has a chance to work
+[5:16] away in the background and help you out with your conceptual understanding.
+[5:21] Your neural mortar, in some sense, has a chance to dry.
+[5:26] If you don't do this, if instead you learn by cramming, your knowledge base will look
+[5:32] more like this, all in a jumble, with everything confused, a poor foundation.
+[5:39] If you have problems with procrastination, that's when you want to use the Pomodoro,
+[5:46] that brief timer.
+[5:48] This helps you get going, using brief periods each day of focused attention that will help
+[5:53] you start building the neural patterns you need to be more successful in learning more
+[5:58] challenging materials.
+[6:00] Next up, we'll be talking about chunking, the vital essence of how you grasp and master
+[6:08] key ideas.
+[6:10] I'm Barbara Oakley.
+[6:12] Thanks for learning about learning.

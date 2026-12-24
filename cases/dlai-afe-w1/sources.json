@@ -1,0 +1,722 @@
+{
+ "videos": {
+  "01_week-1-introduction": {
+   "url": "https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction",
+   "label": "Week 1 Introduction"
+  },
+  "02_machine-learning": {
+   "url": "https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning",
+   "label": "Machine Learning"
+  },
+  "03_what-is-data": {
+   "url": "https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F",
+   "label": "What is data?"
+  },
+  "04_the-terminology-of-ai": {
+   "url": "https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai",
+   "label": "The terminology of AI"
+  },
+  "05_what-makes-an-ai-company": {
+   "url": "https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F",
+   "label": "What makes an AI company?"
+  },
+  "06_what-machine-learning-can-and-cannot-do": {
+   "url": "https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do",
+   "label": "What machine learning can and cannot do"
+  },
+  "07_more-examples": {
+   "url": "https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do",
+   "label": "More examples of what machine learning can and cannot do"
+  },
+  "08_deep-learning-part-1": {
+   "url": "https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)",
+   "label": "Non-technical explanation of deep learning (Part 1, optional)"
+  },
+  "09_deep-learning-part-2": {
+   "url": "https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)",
+   "label": "Non-technical explanation of deep learning (Part 2, optional)"
+  }
+ },
+ "map": [
+  [
+   "这是一门非技术课程，",
+   "01_week-1-introduction",
+   "0:03"
+  ],
+  [
+   "讲者说，很多专家同意",
+   "01_week-1-introduction",
+   "0:44"
+  ],
+  [
+   "但更大的那部分价值会",
+   "01_week-1-introduction",
+   "1:14"
+  ],
+  [
+   "AI 已经在软件业创",
+   "01_week-1-introduction",
+   "1:27"
+  ],
+  [
+   "他讲了一个小故事：他",
+   "01_week-1-introduction",
+   "1:53"
+  ],
+  [
+   "讲者说，围绕 AI",
+   "01_week-1-introduction",
+   "2:26"
+  ],
+  [
+   "今天 AI 带来的价",
+   "01_week-1-introduction",
+   "2:36"
+  ],
+  [
+   "随着 ChatGPT",
+   "01_week-1-introduction",
+   "3:00"
+  ],
+  [
+   "另外，AI 也指 A",
+   "01_week-1-introduction",
+   "3:22"
+  ],
+  [
+   "讲者看到 ANI 和",
+   "01_week-1-introduction",
+   "3:40"
+  ],
+  [
+   "问题在于：ANI 和",
+   "01_week-1-introduction",
+   "3:59"
+  ],
+  [
+   "讲者认为 AGI 是",
+   "01_week-1-introduction",
+   "4:23"
+  ],
+  [
+   "这一周你会学到 AN",
+   "01_week-1-introduction",
+   "4:43"
+  ],
+  [
+   "什么是 AI，下一个",
+   "01_week-1-introduction",
+   "5:00"
+  ],
+  [
+   "什么是数据，哪些数据",
+   "01_week-1-introduction",
+   "5:09"
+  ],
+  [
+   "什么让一家公司成为",
+   "01_week-1-introduction",
+   "5:18"
+  ],
+  [
+   "讲者特别强调的：机器",
+   "01_week-1-introduction",
+   "5:31"
+  ],
+  [
+   "最后两段可选视频，直",
+   "01_week-1-introduction",
+   "6:09"
+  ],
+  [
+   "为什么要专门讲“不能",
+   "01_week-1-introduction",
+   "5:38"
+  ],
+  [
+   "第 2 周讲怎样用",
+   "01_week-1-introduction",
+   "6:42"
+  ],
+  [
+   "讲者说，学完这四周，",
+   "01_week-1-introduction",
+   "7:50"
+  ],
+  [
+   "讲者说，AI 的兴起",
+   "02_machine-learning",
+   "0:03"
+  ],
+  [
+   "最常用的机器学习类型",
+   "02_machine-learning",
+   "0:17"
+  ],
+  [
+   "输入一封邮件，输出它",
+   "02_machine-learning",
+   "0:34"
+  ],
+  [
+   "输入一段音频，输出文",
+   "02_machine-learning",
+   "0:46"
+  ],
+  [
+   "输入英文，输出另一种",
+   "02_machine-learning",
+   "0:53"
+  ],
+  [
+   "在线广告：输入一条广",
+   "02_machine-learning",
+   "1:03"
+  ],
+  [
+   "自动驾驶的关键部件之",
+   "02_machine-learning",
+   "1:31"
+  ],
+  [
+   "制造业的视觉检测：输",
+   "02_machine-learning",
+   "1:45"
+  ],
+  [
+   "监督学习也是 Cha",
+   "02_machine-learning",
+   "2:14"
+  ],
+  [
+   "讲者举了个例子：如果",
+   "02_machine-learning",
+   "2:57"
+  ],
+  [
+   "给出“my favorite drink”，下一个词是什么？正确答案是“is”",
+   "02_machine-learning",
+   "3:12"
+  ],
+  [
+   "给出“my favorite drink is”",
+   "02_machine-learning",
+   "3:24"
+  ],
+  [
+   "依此类推，直到用完这",
+   "02_machine-learning",
+   "3:30"
+  ],
+  [
+   "当你在大量数据上——",
+   "02_machine-learning",
+   "3:45"
+  ],
+  [
+   "讲者说明，这个描述省",
+   "02_machine-learning",
+   "4:06"
+  ],
+  [
+   "小结一下：监督学习就",
+   "02_machine-learning",
+   "4:42"
+  ],
+  [
+   "监督学习的想法已经存",
+   "02_machine-learning",
+   "4:59"
+  ],
+  [
+   "横轴是某个任务上你拥",
+   "02_machine-learning",
+   "5:17"
+  ],
+  [
+   "纵轴是 AI 系统的",
+   "02_machine-learning",
+   "5:46"
+  ],
+  [
+   "AI 最近真正起飞，",
+   "02_machine-learning",
+   "6:15"
+  ],
+  [
+   "对语音识别、在线广告",
+   "02_machine-learning",
+   "6:55"
+  ],
+  [
+   "讲者说，从这张图可以",
+   "02_machine-learning",
+   "7:15"
+  ],
+  [
+   "很多数据。所以你有时",
+   "02_machine-learning",
+   "7:20"
+  ],
+  [
+   "能训练很大的神经网络",
+   "02_machine-learning",
+   "7:36"
+  ],
+  [
+   "讲者还说，正是这种扩",
+   "02_machine-learning",
+   "8:06"
+  ],
+  [
+   "一张数据表格，也叫数",
+   "03_what-is-data",
+   "0:11"
+  ],
+  [
+   "你也可以再收集卧室数",
+   "03_what-is-data",
+   "0:57"
+  ],
+  [
+   "数据常常是你的业务独",
+   "03_what-is-data",
+   "1:24"
+  ],
+  [
+   "再换一种选法：如果你",
+   "03_what-is-data",
+   "1:44"
+  ],
+  [
+   "另一个数据集：做一个",
+   "03_what-is-data",
+   "2:11"
+  ],
+  [
+   "机器学习的传统里有很",
+   "03_what-is-data",
+   "2:52"
+  ],
+  [
+   "讲者依次讲了三种获取",
+   "03_what-is-data",
+   "3:20"
+  ],
+  [
+   "人工标注：收集一组图",
+   "03_what-is-data",
+   "3:26"
+  ],
+  [
+   "观察用户或其他事物的",
+   "03_what-is-data",
+   "4:05"
+  ],
+  [
+   "讲者说的第三种、也很",
+   "03_what-is-data",
+   "5:34"
+  ],
+  [
+   "讲者说，数据很重要，",
+   "03_what-is-data",
+   "6:20"
+  ],
+  [
+   "第一种：和大公司 C",
+   "03_what-is-data",
+   "6:30"
+  ],
+  [
+   "比如，AI 团队看了",
+   "03_what-is-data",
+   "7:08"
+  ],
+  [
+   "第二种：有些 CEO",
+   "03_what-is-data",
+   "7:38"
+  ],
+  [
+   "一个极端的例子：讲者",
+   "03_what-is-data",
+   "8:10"
+  ],
+  [
+   "最后，数据是乱的。“",
+   "03_what-is-data",
+   "8:47"
+  ],
+  [
+   "数据也有多种类型。图",
+   "03_what-is-data",
+   "9:31"
+  ],
+  [
+   "今天的生成式 AI",
+   "03_what-is-data",
+   "10:15"
+  ],
+  [
+   "假设你有一个房屋数据",
+   "04_the-terminology-of-ai",
+   "0:23"
+  ],
+  [
+   "讲者说，机器学习常常",
+   "04_the-terminology-of-ai",
+   "0:53"
+  ],
+  [
+   "对比另一件你可能想做",
+   "04_the-terminology-of-ai",
+   "1:15"
+  ],
+  [
+   "讲者提醒：机器学习和",
+   "04_the-terminology-of-ai",
+   "2:15"
+  ],
+  [
+   "更正式一点：机器学习",
+   "04_the-terminology-of-ai",
+   "2:36"
+  ],
+  [
+   "数据科学则是从数据中",
+   "04_the-terminology-of-ai",
+   "3:12"
+  ],
+  [
+   "讲者用在线广告行业对",
+   "04_the-terminology-of-ai",
+   "3:36"
+  ],
+  [
+   "讲者也在在线广告行业",
+   "04_the-terminology-of-ai",
+   "4:04"
+  ],
+  [
+   "还是给房子定价：输入",
+   "04_the-terminology-of-ai",
+   "4:48"
+  ],
+  [
+   "人的认知是由大脑里的",
+   "04_the-terminology-of-ai",
+   "5:53"
+  ],
+  [
+   "讲者说关键要点是：神",
+   "04_the-terminology-of-ai",
+   "6:32"
+  ],
+  [
+   "那神经网络和大脑有什",
+   "04_the-terminology-of-ai",
+   "7:00"
+  ],
+  [
+   "AI 有很多不同的工",
+   "04_the-terminology-of-ai",
+   "7:26"
+  ],
+  [
+   "讲者画了一张韦恩图：",
+   "04_the-terminology-of-ai",
+   "8:17"
+  ],
+  [
+   "数据科学放在哪？讲者",
+   "04_the-terminology-of-ai",
+   "9:01"
+  ],
+  [
+   "讲者曾经领导 Goo",
+   "05_what-makes-an-ai-company",
+   "0:12"
+  ],
+  [
+   "拿你最喜欢的购物中心",
+   "05_what-makes-an-ai-company",
+   "0:33"
+  ],
+  [
+   "讲者认为，互联网公司",
+   "05_what-makes-an-ai-company",
+   "1:11"
+  ],
+  [
+   "普遍做 A/B 测试",
+   "05_what-makes-an-ai-company",
+   "1:23"
+  ],
+  [
+   "往往迭代周期很短",
+   "05_what-makes-an-ai-company",
+   "1:44"
+  ],
+  [
+   "往往把决策从 CEO",
+   "05_what-makes-an-ai-company",
+   "1:57"
+  ],
+  [
+   "AI 时代呢？讲者认",
+   "05_what-makes-an-ai-company",
+   "2:42"
+  ],
+  [
+   "非常擅长战略性地获取",
+   "05_what-makes-an-ai-company",
+   "3:04"
+  ],
+  [
+   "倾向有统一的数据仓库",
+   "05_what-makes-an-ai-company",
+   "3:35"
+  ],
+  [
+   "非常擅长发现自动化机",
+   "05_what-makes-an-ai-company",
+   "4:11"
+  ],
+  [
+   "有很多新角色，比如",
+   "05_what-makes-an-ai-company",
+   "4:25"
+  ],
+  [
+   "所以，一家公司要擅长",
+   "05_what-makes-an-ai-company",
+   "4:36"
+  ],
+  [
+   "公司要擅长 AI，需",
+   "05_what-makes-an-ai-company",
+   "4:45"
+  ],
+  [
+   "这就是讲者推荐给想有",
+   "05_what-makes-an-ai-company",
+   "5:15"
+  ],
+  [
+   "做试点项目，获得势头",
+   "05_what-makes-an-ai-company",
+   "5:28"
+  ],
+  [
+   "建立公司内部的 AI",
+   "05_what-makes-an-ai-company",
+   "5:44"
+  ],
+  [
+   "提供广泛的 AI 培",
+   "05_what-makes-an-ai-company",
+   "5:49"
+  ],
+  [
+   "制定 AI 战略：做",
+   "05_what-makes-an-ai-company",
+   "5:58"
+  ],
+  [
+   "对齐内部和外部的沟通",
+   "05_what-makes-an-ai-company",
+   "6:07"
+  ],
+  [
+   "讲者说，AI 已经在",
+   "05_what-makes-an-ai-company",
+   "6:21"
+  ],
+  [
+   "做 AI 项目——比",
+   "05_what-makes-an-ai-company",
+   "7:02"
+  ],
+  [
+   "讲者说，实际工作中，",
+   "06_what-machine-learning-can-and-cannot-do",
+   "0:10"
+  ],
+  [
+   "他遗憾地看到，有些",
+   "06_what-machine-learning-can-and-cannot-do",
+   "0:27"
+  ],
+  [
+   "一条不完美的经验法则",
+   "06_what-machine-learning-can-and-cannot-do",
+   "1:17"
+  ],
+  [
+   "对比一件今天的 AI",
+   "06_what-machine-learning-can-and-cannot-do",
+   "2:06"
+  ],
+  [
+   "具体看：A 是近期股",
+   "06_what-machine-learning-can-and-cannot-do",
+   "2:30"
+  ],
+  [
+   "讲者补充：只根据同一",
+   "06_what-machine-learning-can-and-cannot-do",
+   "3:30"
+  ],
+  [
+   "为了帮你快速筛出可行",
+   "06_what-machine-learning-can-and-cannot-do",
+   "4:09"
+  ],
+  [
+   "学一个简单的概念，更",
+   "06_what-machine-learning-can-and-cannot-do",
+   "4:23"
+  ],
+  [
+   "有大量数据时，更可能",
+   "06_what-machine-learning-can-and-cannot-do",
+   "5:02"
+  ],
+  [
+   "讲者说，AI 是新的",
+   "06_what-machine-learning-can-and-cannot-do",
+   "5:43"
+  ],
+  [
+   "要学会判断 AI 能",
+   "07_more-examples",
+   "0:14"
+  ],
+  [
+   "自动驾驶里 AI 能",
+   "07_more-examples",
+   "0:44"
+  ],
+  [
+   "今天的 AI 做不到",
+   "07_more-examples",
+   "1:26"
+  ],
+  [
+   "难在两点。一是人做手",
+   "07_more-examples",
+   "2:06"
+  ],
+  [
+   "讲者对比：今天如果你",
+   "07_more-examples",
+   "3:03"
+  ],
+  [
+   "再看一个例子：用胸部",
+   "07_more-examples",
+   "3:56"
+  ],
+  [
+   "讲者总结机器学习的强",
+   "07_more-examples",
+   "5:08"
+  ],
+  [
+   "第二个、常被低估的弱",
+   "07_more-examples",
+   "5:30"
+  ],
+  [
+   "讲者说这是 AI 比",
+   "07_more-examples",
+   "6:43"
+  ],
+  [
+   "如果你觉得能做和不能",
+   "07_more-examples",
+   "7:13"
+  ],
+  [
+   "深度学习和神经网络这",
+   "08_deep-learning-part-1",
+   "0:03"
+  ],
+  [
+   "例子是需求预测：你开",
+   "08_deep-learning-part-1",
+   "0:23"
+  ],
+  [
+   "讲者说，这条线也许就",
+   "08_deep-learning-part-1",
+   "1:03"
+  ],
+  [
+   "把这个人工神经元想成",
+   "08_deep-learning-part-1",
+   "1:58"
+  ],
+  [
+   "再复杂一点：除了 T",
+   "08_deep-learning-part-1",
+   "2:15"
+  ],
+  [
+   "可负担性：你知道顾客",
+   "08_deep-learning-part-1",
+   "2:51"
+  ],
+  [
+   "认知度：消费者有多知",
+   "08_deep-learning-part-1",
+   "3:15"
+  ],
+  [
+   "感知质量：如果营销试",
+   "08_deep-learning-part-1",
+   "3:43"
+  ],
+  [
+   "最后再加一个神经元，",
+   "08_deep-learning-part-1",
+   "4:18"
+  ],
+  [
+   "讲者最后澄清一个细节",
+   "08_deep-learning-part-1",
+   "5:11"
+  ],
+  [
+   "讲者说，如果给足够多的数据",
+   "08_deep-learning-part-1",
+   "6:22"
+  ],
+  [
+   "神经网络怎样看一张图",
+   "09_deep-learning-part-2",
+   "0:16"
+  ],
+  [
+   "神经网络的任务，就是",
+   "09_deep-learning-part-2",
+   "1:12"
+  ],
+  [
+   "和前面一样，网络里有",
+   "09_deep-learning-part-2",
+   "2:19"
+  ],
+  [
+   "讲者说，神经网络的神",
+   "09_deep-learning-part-2",
+   "3:06"
+  ],
+  [
+   "本周的视频到这里就全",
+   "09_deep-learning-part-2",
+   "3:29"
+  ]
+ ]
+}

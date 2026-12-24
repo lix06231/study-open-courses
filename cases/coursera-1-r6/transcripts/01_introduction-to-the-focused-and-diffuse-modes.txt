@@ -1,0 +1,143 @@
+---
+platform: coursera
+course: Learning How to Learn
+video: Introduction to the Focused and Diffuse Modes
+url: https://www.coursera.org/learn/learning-how-to-learn/lecture/75EsZ/introduction-to-the-focused-and-diffuse-modes
+duration: 4:40
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:00] What do you do when you just can't figure
+[0:00] something out?
+[0:04] For zombies, it's pretty simple.
+[0:06] They can just keep bashing their brains
+[0:06] against the wall.
+[0:10] But living brains are a lot more complex.
+[0:13] It turns out, though, that if you
+[0:13] understand just a little bit of some of
+[0:17] the basics about how your brain works, you
+[0:19] can learn more easily and be less
+[0:19] frustrated.
+[0:23] Researchers have found that we have two
+[0:23] fundamentally different modes of thinking.
+[0:29] Here, I'll call them the Focused and the
+[0:29] Diffuse modes.
+[0:34] We're familiar with focusing.
+[0:36] It's when you concentrate intently on
+[0:36] something
+[0:39] you're trying to learn or to understand.
+[0:42] But we're not so familiar with diffuse
+[0:42] thinking.
+[0:46] Turns out that this more relaxed thinking
+[0:46] style
+[0:49] is related to a set of neural resting
+[0:49] states.
+[0:53] We're going to use an analogy of the game
+[0:55] of pinball to help us understand these two
+[0:55] thinking modes.
+[0:59] Incidentally, both metaphor and analogy
+[0:59] are really
+[1:03] helpful when you're trying to learn
+[1:03] something new.
+[1:08] If you remember, a pinball game works by,
+[1:10] you pull back on the plunger, release it,
+[1:10] and
+[1:13] a ball goes boinking out, bouncing around
+[1:13] on
+[1:15] the rubber bumpers, and that's how you get
+[1:15] points.
+[1:18] So, here's your brain, with the ears right
+[1:18] here, and the eyes looking upwards.
+[1:24] And we can lay that pinball machine right
+[1:24] down inside it.
+[1:29] So, there you go.
+[1:29] There's the analogy for the focused mode.
+[1:32] The blue bumper bumpers here are placed
+[1:32] very close to one another.
+[1:36] See this orange pattern here towards the
+[1:36] top?
+[1:40] It represents a familiar thought pattern.
+[1:43] Maybe involving something simple like
+[1:43] adding some numbers, or
+[1:47] more advanced ideas like literary
+[1:49] criticism or calculating electromagnetic
+[1:49] flows.
+[1:53] You think a thought, boom, it takes off,
+[1:53] moves smoothly along.
+[1:58] And then, as it's bouncing around on the
+[1:58] bumpers, you're
+[2:01] able to figure out the problem you're
+[2:01] trying to solve, or.
+[2:05] The concept you're trying to understand
+[2:05] that's
+[2:07] related to something you're rather
+[2:07] familiar with.
+[2:10] So look at how that thought moves smoothly
+[2:13] around on the fuzzy underlying orange
+[2:13] neural pathway.
+[2:17] In some sense it's as if it's traveling
+[2:17] along a familiar, nicely paved road.
+[2:23] But what if the problem you're working on
+[2:23] needs new ideas or approaches?
+[2:29] Concepts you haven't thought of before.
+[2:32] That's symbolized here by this neural
+[2:32] pattern
+[2:34] towards the bottom of the pinball machine
+[2:34] area.
+[2:38] But if you haven't thought that thought
+[2:38] before, you don't
+[2:41] even know how that pattern feels or where
+[2:41] it is.
+[2:44] So how are you going to develop that new
+[2:44] thought in the first place?
+[2:48] Not only do you not know where the pattern
+[2:48] is or what the pattern looks like, but
+[2:53] see all the rubber bumpers that are
+[2:53] blocking your
+[2:56] access whatever direction you do decide to
+[2:56] move in?
+[3:00] To get to this new thought pattern, you
+[3:00] need a different way of thinking.
+[3:05] And that's represented here, by the
+[3:05] diffuse mode.
+[3:08] Look at how widely spaced the rubber
+[3:08] bumpers are.
+[3:12] Thought takes off, look at how it moves
+[3:12] widely, bounces around.
+[3:17] It could travel a long way before being
+[3:17] interrupted by hitting a bumper.
+[3:22] In this diffuse mode of thinking, you can
+[3:22] look
+[3:25] at things broadly from a very different,
+[3:25] big-picture perspective.
+[3:30] You can make new neural connections
+[3:30] traveling along new pathways.
+[3:35] You can't focus in as tightly as you often
+[3:38] need to, to finalize any kind of problem
+[3:38] solving.
+[3:41] Or understand the finest aspects of a
+[3:41] concept.
+[3:45] But you can at least get to the initial
+[3:45] place
+[3:49] you need to be in to home in on a
+[3:49] solution.
+[3:52] Now as far as neuroscientists know right
+[3:52] now, you're either
+[3:56] in the focused mode or the diffuse mode
+[3:56] of thinking.
+[3:59] It seems you can't be in both thinking
+[3:59] modes at the same time.
+[4:03] It's kind of like a coin.
+[4:05] We can see either one side, or the other
+[4:05] side of the coin.
+[4:09] But not both sides at the same time.
+[4:12] Being in one mode seems to limit your
+[4:15] access to the other mode's way of
+[4:15] thinking.
+[4:18] In our next video we're going to see how
+[4:18] some extraordinary
+[4:23] people access their diffuse ways of
+[4:23] thinking to do great things.
+[4:28] Thanks for learning about learning, I'm
+[4:28] Barbara Oakley.

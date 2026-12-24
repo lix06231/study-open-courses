@@ -1,0 +1,30 @@
+# Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras & Python) · 3:38
+# https://www.youtube.com/watch?v=Mubj_fqiAv8
+0:00 with this video I am beginning a deep learning tutorial series in Python now this is designed for absolute beginners so you do not need to have any prior
+0:08 background in deep learning what you need to know is a little bit of Python pandas and machine learning so for
+0:16 Python I'm going to link my Python playlist you need to follow first 16 video 1 6 and then for pandas you can
+0:24 follow maybe first 9 videos just to get yourself clear on the data cleaning procedure in pandas and for machine
+0:32 learning I am again going to link my machine learning tutorial playlist you can follow probably few of those
+0:39 tutorials I'm talking about SVM decision tree linear regression all those tutorials in that list there are some
+0:46 projects as well but it's ok if you don't work on projects and once you do that you can move on to this particular series which is deep learning so I'm
+0:55 going to link a playlist here I will be producing videos in next few weeks and as I produce videos I will keep on
+1:04 adding those videos so all you need is a willingness to learn a decent computer you don't need any - computer by the way
+1:12 and just the basic knowledge in Python pandas and machine learning now this series will be of course it will be in
+1:21 Python I will be using Kira's and tensorflow I might use PI torch as well but I'm not
+1:29 sure but you will see in the upcoming videos also I will try my best to keep things simple because deep learning
+1:36 especially is little heavy on mathematics and statistics and people often have problem following those
+1:43 concepts and my whole goal for this entire list is anyone can any new beginner even if you don't have any
+1:51 mathematics or statistics background you can follow this playlist and you can hopefully write some are deep learning
+1:58 programs if I need to clear any math concepts what I will do is as we are going through the tutorial place oh we will cover those concepts
+2:07 gradually throw the playlist I will be using a simple data set so that you get an understanding of this very easily I will also provide
+2:15 exercises I'm not promising anything but based on my time availability I will provide exercises so that you can practice those questions and post your
+2:23 answers also I am glad to announce that NVIDIA has decided to give me Nvidia
+2:29 Titan r-tx GPU it is the top of the line it is $2,500 GPU that Nvidia company is
+2:37 giving it to me for free so I really want to thank Nvidia for supporting my YouTube Fork you will have to use GPU if
+2:45 you are performing any heavy deep learning chops so I am planning to post Nvidia like RDX GPU unboxing video as
+2:55 well as I am going to build my own PC using NVIDIA GPU now as I mentioned before you probably don't need to do all
+3:04 of that you can run it with your laptop as well but if you ever plan to get
+3:11 involved in running deep learning jobs on your computer then Nvidia is is the perfect GPU III is to work for any video
+3:18 by the way ten years back I was in device driver programming team so I used to write the Wester was for these GPUs
+3:25 and now I will be using the CPU for doing deep learning jobs so again thanks Nvidia for supporting my work in the
+3:33 next video we'll look into why deep learning is taking off now

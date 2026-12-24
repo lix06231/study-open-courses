@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" font-family="system-ui,-apple-system,'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect width="680" height="400" fill="#ffffff"/>
+<text x="340" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#18201d">为什么最近几年 AI 突然变强</text>
+<text x="340" y="58" text-anchor="middle" font-size="13" fill="#64706b">数据越来越多，只有大型神经网络能一直把它们用起来</text>
+<line x1="70" y1="340" x2="560" y2="340" stroke="#18201d" stroke-width="1.5"/>
+<line x1="70" y1="340" x2="70" y2="80" stroke="#18201d" stroke-width="1.5"/>
+<polygon points="560,335 570,340 560,345" fill="#18201d"/>
+<polygon points="65,80 70,70 75,80" fill="#18201d"/>
+<text x="560" y="366" text-anchor="end" font-size="14" fill="#18201d">数据量 →</text>
+<text x="52" y="210" text-anchor="middle" font-size="14" fill="#18201d" transform="rotate(-90 52 210)">AI 的表现 →</text>
+<path d="M72,330 C170,262 250,252 540,250" fill="none" stroke="#9aa39f" stroke-width="3"/>
+<path d="M72,332 C190,250 290,224 540,220" fill="none" stroke="#7fb8a6" stroke-width="3"/>
+<path d="M72,334 C220,230 360,170 540,158" fill="none" stroke="#3c8f78" stroke-width="3"/>
+<path d="M72,336 C250,220 400,140 540,86" fill="none" stroke="#146c5a" stroke-width="4"/>
+<text x="548" y="255" font-size="13" fill="#64706b">传统 AI</text>
+<text x="548" y="225" font-size="13" fill="#3c8f78">小型神经网络</text>
+<text x="548" y="163" font-size="13" fill="#2f7d67">中型神经网络</text>
+<text x="548" y="91" font-size="13" font-weight="700" fill="#146c5a">大型神经网络</text>
+<text x="300" y="296" font-size="12" fill="#64706b">到一定程度就不再涨了</text>
+<text x="340" y="132" font-size="12" fill="#146c5a">数据越多，越好</text>
+</svg>

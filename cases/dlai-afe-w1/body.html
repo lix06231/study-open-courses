@@ -1,0 +1,745 @@
+<section class="pane" data-pane="home">
+  <div class="cover">
+    <p class="eyebrow">AI for Everyone · 中文学习版</p>
+    <h1>第 1 周：AI 到底是什么，能做什么、不能做什么</h1>
+    <p class="sub">7 天学完，每天 20 分钟左右。对应原课 DeepLearning.AI《AI for Everyone》第 1 周的 9 段视频，其中最后两段是可选视频，放在第 7 天。</p>
+    <div class="how"><b>每天这样学</b><ol>
+      <li>热身 2 分钟：第 1 天先猜一猜，之后每天回忆前一天的一个要点。</li>
+      <li>今天学 8–9 分钟：按讲稿改写的课程内容，每段都标了出处和视频时间。</li>
+      <li>马上试 3 分钟：两三道选择题，考当天最容易混淆的一点。</li>
+      <li>用到你身上 6 分钟：一个能用在自己工作或生活里的小练习，写完会保存在本机浏览器里。</li>
+    </ol></div>
+    <button class="today" id="go-today">开始今天的学习</button>
+  </div>
+</section>
+
+<!-- ============ 第 1 天 ============ -->
+<section class="pane day" data-pane="1" hidden>
+  <p class="kicker">第 1 天 · 约 19 分钟</p>
+  <h2>AI 会创造多少价值，以及“AI”其实是两个概念</h2>
+  <ul class="goals">
+    <li>说出讲者引用的 AI 价值估计，以及生成式 AI 在其中占多少</li>
+    <li>分清 ANI、生成式 AI 和 AGI</li>
+    <li>知道这门课四周分别讲什么</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：先猜一猜<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d1w1" data-day="1">
+      <p class="q">你觉得，未来 AI 创造的价值，大部分会来自 ChatGPT 这类生成式 AI 吗？先猜一下再看答案。</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>按讲者引用的 McKinsey Global Institute 研究，AI 每年额外创造的 13–22 万亿美元价值里，预计 3–4 万亿来自生成式 AI；更大的部分来自生成式 AI 以外的 AI，比如监督学习。今天的内容会讲到。</div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">8 分钟</span></div>
+
+    <h3>这门课和这一周</h3>
+    <p>这是一门非技术课程，教你如何应对 AI 的兴起：不管你是想弄懂热词背后是什么，还是想在个人生活、公司或其他组织里用上 AI，也包括理解 AI 怎样影响社会。第一周先拨开炒作，给你一个对 AI 的现实看法。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="0:03" data-v="01_week-1-introduction">出处</a></p>
+
+    <h3>AI 会创造多少价值</h3>
+    <p>讲者说，很多专家同意 AI 会创造巨大的价值。他引用 McKinsey Global Institute 的一项研究：到 2033 年，AI 每年将额外创造 13 万亿到 22 万亿美元的价值。其中 3 万亿到 4 万亿美元预计来自<button class="term" data-def="讲者的说法：一种相对较新的 AI 技术，能生成高质量的内容，具体是文字、图像和音频。">生成式 AI</button>。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="0:44" data-v="01_week-1-introduction">出处</a></p>
+    <p>但更大的那部分价值会来自生成式 AI 以外的 AI，比如一种叫<button class="term" data-def="学习从输入 A 到输出 B 的映射的机器学习，第 2 天细讲。">监督学习</button>的技术。这门课会更多地讲这些其他类型的 AI 技术。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="1:14" data-v="01_week-1-introduction">出处</a></p>
+    <p>AI 已经在软件业创造了大量价值，而 McKinsey 的研究指出，未来要创造的价值有很多在软件业之外，比如零售、旅游、交通、汽车、材料、制造等行业。讲者说，他很难想出一个他认为 AI 在未来几年不会产生巨大影响的行业。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="1:27" data-v="01_week-1-introduction">出处</a></p>
+    <p>他讲了一个小故事：他和朋友曾互相挑战，说出一个 AI 影响不了的行业，他最好的例子是美发业——怎么用 AI 或机器人自动剪头发呢？有一次他在台上这么说，台下正好坐着一位做机器人研究的教授朋友。她站起来看着他说：大多数人的发型，我没法让机器人剪出来；但你的发型，Andrew，机器人能剪。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="1:53" data-v="01_week-1-introduction">出处</a></p>
+
+    <h3>“AI”其实是两个概念</h3>
+    <p>讲者说，围绕 AI 有很多兴奋，也有很多不必要的炒作。原因之一是，AI 其实是两个独立的概念。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="2:26" data-v="01_week-1-introduction">出处</a></p>
+    <p>今天 AI 带来的价值，很大一部分来自 <button class="term" data-def="artificial narrow intelligence，狭义人工智能：只做一件事的 AI。">ANI</button>，也就是只做一件事的 AI，比如智能音箱、自动驾驶汽车、网页搜索，以及农业和工厂里的 AI。讲者说它们是“只会一招的小马”，但只要找到合适的那一招，就会非常有价值。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="2:36" data-v="01_week-1-introduction">出处</a></p>
+    <p>随着 ChatGPT、Bard 这类生成式 AI 的兴起，我们也开始看到稍微更通用一点的 AI。比如 ChatGPT 可以当文字编辑、头脑风暴伙伴、文本摘要工具，还能帮忙做很多别的事。讲者说这是令人兴奋的进展，进一步扩大了 AI 能做的事。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="3:00" data-v="01_week-1-introduction">出处</a></p>
+    <p>另外，AI 也指 <button class="term" data-def="artificial general intelligence，通用人工智能：能做人能做的任何智力任务的 AI。">AGI</button>：目标是造出能做人能做的任何智力任务的 AI，甚至可能是超级智能，能做比任何人都多的事。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="3:22" data-v="01_week-1-introduction">出处</a></p>
+    <p>讲者看到 ANI 和生成式 AI 都有大量进展，AI 研究也在朝 AGI 迈出很小的“婴儿步”。但现实地说，我们离 AGI 还非常远。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="3:40" data-v="01_week-1-introduction">出处</a></p>
+    <p>问题在于：ANI 和生成式 AI 进展很快，人们由此得出“AI 进展很多”的结论，这本身是对的；但这又让人们错误地以为我们可能也快到 AGI 了，于是产生了对“邪恶的、有知觉的机器人要来统治人类”的夸大且不必要的恐惧。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="3:59" data-v="01_week-1-introduction">出处</a></p>
+    <p>讲者认为 AGI 是研究者值得追求的目标，但要实现它还需要多次技术突破，可能要几十年，甚至几百年。他希望、但不确定我们这辈子能看到。既然 AGI 还这么远，他认为不必为它过度焦虑。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="4:23" data-v="01_week-1-introduction">出处</a></p>
+
+    <h3>这一周和后面三周</h3>
+    <p>这一周你会学到 ANI 能做什么、怎么用到你的问题上。具体来说，本周会讲：<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="4:43" data-v="01_week-1-introduction">出处</a></p>
+    <ul>
+      <li>什么是 AI，下一个视频讲什么是机器学习；<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="5:00" data-v="01_week-1-introduction">出处</a></li>
+      <li>什么是数据，哪些数据有价值、哪些没有；<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="5:09" data-v="01_week-1-introduction">出处</a></li>
+      <li>什么让一家公司成为 AI 公司或 AI first 公司，帮你开始想怎样提升自己公司或组织用 AI 的能力；<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="5:18" data-v="01_week-1-introduction">出处</a></li>
+      <li>讲者特别强调的：机器学习能做什么、不能做什么；<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="5:31" data-v="01_week-1-introduction">出处</a></li>
+      <li>最后两段可选视频，直观地解释深度学习（有时也叫神经网络），近来机器学习的兴起很多是由它推动的。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="6:09" data-v="01_week-1-introduction">出处</a></li>
+    </ul>
+    <p>为什么要专门讲“不能做什么”？讲者说，报纸和研究论文往往只讲机器学习和 AI 的成功故事，几乎看不到失败的故事，因为失败不够有报道价值。成功和失败的例子都看过，你才能更准确地判断哪些事该用、哪些事也许不该用这些技术。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="5:38" data-v="01_week-1-introduction">出处</a></p>
+    <p>第 2 周讲怎样用 AI 技术做有价值的项目，以及怎样挑选技术上可行、又对你或你的组织有价值的项目。第 3 周讲怎样在公司里建 AI，包括 AI 转型手册、怎样组建 AI 团队和做复杂的 AI 产品。第 4 周也是最后一周，讲 AI 对社会的影响：AI 系统可能有偏见以及怎样减少或消除偏见，AI 怎样影响发展中经济体和就业。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="6:42" data-v="01_week-1-introduction">出处</a></p>
+    <p>讲者说，学完这四周，你对 AI 技术的理解、以及帮自己或组织应对 AI 兴起的能力，会比大多数大公司的 CEO 还要强；他希望你之后也能在这些问题上为别人提供引领。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/quis4/week-1-introduction" data-label="Week 1 Introduction" data-t="7:50" data-v="01_week-1-introduction">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>今天 AI 的价值很大一部分来自只做一件事的 ANI；生成式 AI 让 AI 更通用了一点，但离能做任何智力任务的 AGI 还非常远，不必为它过度焦虑。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d1q1" data-day="1" data-answer="b">
+      <p class="q">智能音箱、自动驾驶汽车、网页搜索，按讲者的说法属于哪一类？</p>
+      <button class="opt" data-k="a">AGI，因为它们已经很聪明</button>
+      <button class="opt" data-k="b">ANI，只做一件事的 AI</button>
+      <button class="opt" data-k="c">已经非常接近 AGI 的系统</button>
+      <div class="explain" hidden><b>答案：b。</b>讲者把它们列为 ANI 的例子：只会一招，但找到合适的那一招就非常有价值。</div>
+    </div>
+    <div class="quiz" data-id="d1q2" data-day="1" data-answer="c">
+      <p class="q">按讲者引用的 McKinsey 研究，生成式 AI 在 AI 每年额外创造的价值里是什么位置？</p>
+      <button class="opt" data-k="a">占了绝大部分</button>
+      <button class="opt" data-k="b">几乎不创造价值</button>
+      <button class="opt" data-k="c">预计 3–4 万亿美元，较小的一部分；更大部分来自其他 AI，比如监督学习</button>
+      <div class="explain" hidden><b>答案：c。</b>13–22 万亿美元里，3–4 万亿预计来自生成式 AI，更大的部分来自生成式 AI 以外的 AI。</div>
+    </div>
+    <div class="quiz" data-id="d1q3" data-day="1" data-answer="a">
+      <p class="q">讲者怎么看 AGI？</p>
+      <button class="opt" data-k="a">现实地说还非常远，可能要几十年甚至几百年，不必过度焦虑</button>
+      <button class="opt" data-k="b">生成式 AI 的进展说明 AGI 几年内就会到来</button>
+      <button class="opt" data-k="c">ChatGPT 已经实现了 AGI</button>
+      <div class="explain" hidden><b>答案：a。</b>讲者说 ANI 和生成式 AI 的快速进展让人们错误地以为快到 AGI 了；他认为还需要多次技术突破。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>写下你所在的行业，以及你身边已经在用的 2 个 ANI（只做一件事的 AI）。再找一条你最近听到的关于 AI 的说法，判断它说的是 ANI、生成式 AI 还是 AGI。</p>
+    <textarea data-note="d1" placeholder="例：行业：物流。身边的 ANI：快递面单自动识别地址；仓库摄像头识别破损包裹。听到的说法：“AI 很快就会取代所有人”——这说的其实是 AGI，讲者认为离它还很远。"></textarea>
+    <div class="saved" data-saved="d1"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我在学《AI for Everyone》第 1 周。今天学到：AI 的价值很大一部分来自 ANI（只做一件事的 AI），生成式 AI 让 AI 更通用了一点，AGI（能做任何智力任务的 AI）还非常远。请帮我在我的行业里找出 2 个已经在用的 ANI 例子，并帮我判断一条我听到的 AI 说法属于 ANI、生成式 AI 还是 AGI。我的背景是：____；我听到的说法是：____。">复制提问</button></div>
+  </div>
+
+  <button class="finish" data-day="1">完成第 1 天</button>
+  <p class="next-note" data-next="1" hidden>明天学：机器学习和监督学习，以及为什么它最近才起飞。</p>
+</section>
+
+<!-- ============ 第 2 天 ============ -->
+<section class="pane day" data-pane="2" hidden>
+  <p class="kicker">第 2 天 · 约 20 分钟</p>
+  <h2>机器学习：从 A 到 B</h2>
+  <ul class="goals">
+    <li>用“A→B”说清什么是监督学习，并举出几个例子</li>
+    <li>说出大语言模型和监督学习的关系</li>
+    <li>说出要达到最好性能大致需要的两样东西</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 1 天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="2"></div>
+    <div class="recall" data-id="d2w1" data-day="2">
+      <p class="q">讲者说“AI 其实是两个独立的概念”，是哪两个？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>ANI（狭义人工智能，只做一件事）和 AGI（通用人工智能，能做人能做的任何智力任务）。生成式 AI 让 AI 更通用了一点，但离 AGI 还非常远。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>监督学习：学会从 A 到 B</h3>
+    <p>讲者说，AI 的兴起在很大程度上是由 AI 里的一个工具推动的，这个工具叫机器学习。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="0:03" data-v="02_machine-learning">出处</a></p>
+    <p>最常用的机器学习类型，是学习“A 到 B”、也就是从输入到输出的映射的 AI，这叫监督学习。讲者举了一串例子：<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="0:17" data-v="02_machine-learning">出处</a></p>
+    <ul>
+      <li>输入一封邮件，输出它是不是垃圾邮件（0 或 1）：这是垃圾邮件过滤器的核心。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="0:34" data-v="02_machine-learning">出处</a></li>
+      <li>输入一段音频，输出文字稿：语音识别。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="0:46" data-v="02_machine-learning">出处</a></li>
+      <li>输入英文，输出另一种语言（中文、西班牙语等）：机器翻译。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="0:53" data-v="02_machine-learning">出处</a></li>
+      <li>在线广告：输入一条广告的信息和关于你的信息，判断你会不会点。讲者说这可能是这类机器学习里最赚钱的一种；也许不是最鼓舞人心的应用，但经济影响巨大。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="1:03" data-v="02_machine-learning">出处</a></li>
+      <li>自动驾驶的关键部件之一：输入图像和雷达等传感器的信息，输出其他车的位置，好让车避开它们。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="1:31" data-v="02_machine-learning">出处</a></li>
+      <li>制造业的视觉检测：输入刚生产出来的东西的照片（比如流水线上一部手机的照片——是手机的照片，不是用手机拍的照片），输出有没有划痕、凹痕或其他缺陷。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="1:45" data-v="02_machine-learning">出处</a></li>
+    </ul>
+
+    <h3>大语言模型也是监督学习</h3>
+    <p>监督学习也是 ChatGPT、Bard 这类生成文字的聊天机器人的核心。它们从海量文本（比如从互联网上下载的）中学习，给出几个词，模型就预测接下来的那个词。这类模型叫<button class="term" data-def="large language model，简称 LLM：通过反复预测下一个该输出的词来生成新文本的模型。">大语言模型</button>（LLM），通过反复预测下一个词来生成新文本。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="2:14" data-v="02_machine-learning">出处</a></p>
+    <p>讲者举了个例子：如果 AI 在网上读到一句“my favorite drink is lychee bubble tea”（我最爱的饮料是荔枝珍珠奶茶），这一句话就会变成很多个 A→B 数据点：<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="2:57" data-v="02_machine-learning">出处</a></p>
+    <ul>
+      <li>给出“my favorite drink”，下一个词是什么？正确答案是“is”。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="3:12" data-v="02_machine-learning">出处</a></li>
+      <li>给出“my favorite drink is”，下一个词是什么？正确答案是“lychee”。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="3:24" data-v="02_machine-learning">出处</a></li>
+      <li>依此类推，直到用完这句话里的所有词。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="3:30" data-v="02_machine-learning">出处</a></li>
+    </ul>
+    <p>当你在大量数据上——比如几千亿、甚至超过一万亿个词——训练一个很大的 AI 系统，就得到像 ChatGPT 这样的大语言模型：给它一段初始文字（叫<button class="term" data-def="给大语言模型的一段初始文字，模型接着它生成后面的文字。">prompt</button>），它很擅长接着生成后续的文字。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="3:45" data-v="02_machine-learning">出处</a></p>
+    <p>讲者说明，这个描述省略了一些技术细节：模型怎样学会遵循指令，而不只是预测网上的下一个词；以及开发者怎样让模型更少生成不当输出，比如带歧视的内容或有害的指令。感兴趣可以去看 Generative AI for Everyone 这门课。但大语言模型的核心，仍然是用监督学习从大量数据中学习预测下一个词。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="4:06" data-v="02_machine-learning">出处</a></p>
+    <p>小结一下：监督学习就是学 A→B 的映射。一方面，A→B 看起来挺有局限；但找到对的应用场景，它会非常有价值。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="4:42" data-v="02_machine-learning">出处</a></p>
+
+    <h3>为什么最近几年才起飞</h3>
+    <p>监督学习的想法已经存在几十年了，为什么最近几年才真正起飞？朋友问讲者这个问题时，他会画一张图，你也可以画给问你同样问题的人。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="4:59" data-v="02_machine-learning">出处</a></p>
+    <p>横轴是某个任务上你拥有的数据量，比如做语音识别，就是音频和对应文字稿的数量。在很多行业，过去几十年里你能拿到的数据量大大增加：互联网和计算机兴起后，很多原来记在纸上的东西，现在记录在电脑里。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="5:17" data-v="02_machine-learning">出处</a></p>
+    <p>纵轴是 AI 系统的性能。如果用传统的 AI 系统，喂更多数据，性能会好一点，但过了某个点就不怎么提升了：语音识别不怎么更准，在线广告也没有更准地展示最相关的广告。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="5:46" data-v="02_machine-learning">出处</a></p>
+    <p>AI 最近真正起飞，是因为神经网络和深度学习的兴起（讲者说后面的视频再精确定义这些词）。训练一个小的神经网络，随着数据增加，性能能在更长一段时间里继续提升；训练稍大一点、中等规模的神经网络，性能可能更好；训练一个很大的神经网络，性能就大致一直越来越好。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="6:15" data-v="02_machine-learning">出处</a></p>
+    <figure>
+      <img src="{{FIG:d2-scale.svg}}" alt="示意图：横轴是数据量，纵轴是性能。传统 AI 的曲线很快变平；小型、中型、大型神经网络的曲线依次更高，大型神经网络一直往上走。">
+      <figcaption>按视频 02 约 5:17–6:55 讲者画的图重画的示意图，只表示趋势，没有具体数值。</figcaption>
+    </figure>
+    <p>对语音识别、在线广告、自动驾驶这类很看重高性能、高准确度的应用来说，这让 AI 系统好了很多，比如让语音识别产品更能被用户接受，对公司和用户都更有价值。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="6:55" data-v="02_machine-learning">出处</a></p>
+    <p>讲者说，从这张图可以得出：如果你想要最好的性能，大致需要两样东西。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="7:15" data-v="02_machine-learning">出处</a></p>
+    <ol>
+      <li>很多数据。所以你有时会听到“大数据”的说法；讲者说，更多数据几乎总是有帮助。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="7:20" data-v="02_machine-learning">出处</a></li>
+      <li>能训练很大的神经网络。快速的计算机（包括摩尔定律）和 GPU 这类专用处理器的兴起，让不只是科技巨头、还有许许多多其他公司，都能在足够多的数据上训练大神经网络，获得很好的性能、带来商业价值。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="7:36" data-v="02_machine-learning">出处</a></li>
+    </ol>
+    <p>讲者还说，正是这种扩展——增加数据量和模型规模——对最近生成式 AI（包括大语言模型）训练上的突破起了关键作用。AI 里最重要的想法是机器学习，尤其是监督学习；让它运作得很好的，是数据。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning" data-label="Machine Learning" data-t="8:06" data-v="02_machine-learning">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>监督学习就是学 A→B；大语言模型也是用监督学习反复预测下一个词；要最好的性能，大致需要大量数据和能训练很大的神经网络这两样。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d2q1" data-day="2" data-answer="a">
+      <p class="q">按讲者的说法，ChatGPT 这类大语言模型的核心是什么？</p>
+      <button class="opt" data-k="a">用监督学习，从大量数据中学习预测下一个词</button>
+      <button class="opt" data-k="b">模仿人脑的工作方式</button>
+      <button class="opt" data-k="c">程序员把每个问题的答案提前写好</button>
+      <div class="explain" hidden><b>答案：a。</b>讲者说监督学习也是生成式 AI 的核心：一句话被拆成很多 A→B 数据点，模型学习给定前面几个词时预测下一个词。</div>
+    </div>
+    <div class="quiz" data-id="d2q2" data-day="2" data-answer="b">
+      <p class="q">用“my favorite drink is lychee bubble tea”造训练数据，输入“my favorite drink is”时，正确的输出 B 是什么？</p>
+      <button class="opt" data-k="a">is</button>
+      <button class="opt" data-k="b">lychee</button>
+      <button class="opt" data-k="c">bubble tea</button>
+      <div class="explain" hidden><b>答案：b。</b>B 是紧接着的下一个词。输入“my favorite drink”时答案才是“is”。</div>
+    </div>
+    <div class="quiz" data-id="d2q3" data-day="2" data-answer="c">
+      <p class="q">讲者说，要达到最好的性能，大致需要哪两样东西？</p>
+      <button class="opt" data-k="a">大量数据，加上传统 AI 系统</button>
+      <button class="opt" data-k="b">很多工程师，加上很多手写规则</button>
+      <button class="opt" data-k="c">大量数据，加上能训练很大的神经网络</button>
+      <div class="explain" hidden><b>答案：c。</b>图上传统 AI 的性能过了某个点就不怎么提升了；要到最高处，需要很多数据，也需要能训练很大的神经网络。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>在你的工作或生活里找 3 件事，各写成一个 A→B：输入 A 是什么，你希望输出的 B 是什么。</p>
+    <textarea data-note="d2" placeholder="例：1. A：客户发来的邮件；B：属于退货、咨询还是投诉。2. A：发票照片；B：金额和日期。3. A：商品页面信息和用户信息；B：用户会不会点击。"></textarea>
+    <div class="saved" data-saved="d2"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我在学《AI for Everyone》第 1 周。今天学到：监督学习就是学习从输入 A 到输出 B 的映射，比如邮件→是否垃圾邮件、音频→文字稿、产品照片→有没有缺陷。请根据我的背景，帮我找 3 个可以写成 A→B 的任务，分别说明 A 和 B 是什么。我的背景是：____。">复制提问</button></div>
+  </div>
+
+  <button class="finish" data-day="2">完成第 2 天</button>
+  <p class="next-note" data-next="2" hidden>明天学：数据到底是什么，怎么获取，以及两种常见误用。</p>
+</section>
+
+<!-- ============ 第 3 天 ============ -->
+<section class="pane day" data-pane="3" hidden>
+  <p class="kicker">第 3 天 · 约 20 分钟</p>
+  <h2>数据：A 和 B 由你定</h2>
+  <ul class="goals">
+    <li>会在一张数据表里自己选 A 和 B</li>
+    <li>说出讲者讲的三种获取数据的方法</li>
+    <li>避开两种常见的数据误用，分清结构化和非结构化数据</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 2 天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="3"></div>
+    <div class="recall" data-id="d3w1" data-day="3">
+      <p class="q">监督学习到底在学什么？大语言模型和它是什么关系？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>监督学习学的是从输入 A 到输出 B 的映射。大语言模型也是用监督学习，反复学习“给定前面几个词，下一个词是什么”。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>数据集，以及 A 和 B 由你定</h3>
+    <p>一张数据表格，也叫<button class="term" data-def="data set：一张数据表，比如一张 Excel 表。">数据集</button>。比如你想给要买或要卖的房子定价，可以收集这样一个数据集，它可以就是一张 Excel 表：一列是房子面积（平方英尺或平方米），另一列是价格。要做一个帮你定价、或判断房价是否合适的系统，你可以决定面积是 A、价格是 B，让 AI 学这个 A→B 映射。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="0:11" data-v="03_what-is-data">出处</a></p>
+    <p>你也可以再收集卧室数量，这时 A 可以是面积和卧室数这两列，B 仍然只是价格。讲者强调：给定一个数据集，A 是什么、B 是什么，取决于你，取决于你的业务场景。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="0:57" data-v="03_what-is-data">出处</a></p>
+    <p>数据常常是你的业务独有的。这张表就是一家房产中介帮人给房子定价时可能会有的数据集，怎样选 A 和 B 才能对业务有价值，由你决定。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="1:24" data-v="03_what-is-data">出处</a></p>
+    <p>再换一种选法：如果你有一定预算，想知道买得起多大的房子，那可以让 A 是一个人花多少钱，B 是房子的面积。这是一个完全不同的 A 和 B 选择。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="1:44" data-v="03_what-is-data">出处</a></p>
+    <p>另一个数据集：做一个识别图片里猫的系统。讲者说不确定你为什么要做这个，也许是个有趣的手机 App，想给所有猫的照片打标签。A 是一组图片，B 是标签：第一张是猫，这张不是猫，这张是猫……<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="2:11" data-v="03_what-is-data">出处</a></p>
+    <p>机器学习的传统里有很多猫。讲者认为，这在一定程度上始于他领导 Google Brain 团队时发表的那个有点出名的“Google cat”结果：一个 AI 系统通过看 YouTube 视频学会了识别猫。之后用猫当例子就成了传统。（他还向爱狗的人道歉：“我也爱狗。”）<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="2:52" data-v="03_what-is-data">出处</a></p>
+
+    <h3>怎样获取数据</h3>
+    <p>讲者依次讲了三种获取数据的方法：<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="3:20" data-v="03_what-is-data">出处</a></p>
+    <ol>
+      <li>人工标注：收集一组图片，你自己或者找别人一张张看过去，标上是不是猫。实际做猫检测器需要的不止 4 张，可能要几百或几千张；但人工标注是得到同时有 A 和 B 的数据集的可靠方法。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="3:26" data-v="03_what-is-data">出处</a></li>
+      <li>观察用户或其他事物的行为：比如你开一个电商网站，以不同价格提供商品，记录用户 ID、访问时间、给出的价格、是否购买——用户用你的网站，就为你产生了这些数据。也可以观察机器：工厂里的大机器，记录机器 ID、温度、压力、有没有出故障，用于预测机器是否快要出故障、做预防性维护。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="4:05" data-v="03_what-is-data">出处</a></li>
+      <li>讲者说的第三种、也很常见的方法：从网站下载，或者从合作方那里拿。开放的互联网上有很多可以免费下载的数据集，从图像、自动驾驶、语音识别到医学影像等等，下载时要注意授权和版权；如果你和一家工厂合作，他们可能已经收集了大量机器温度、压力和是否故障的数据，可以给你。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="5:34" data-v="03_what-is-data">出处</a></li>
+    </ol>
+
+    <h3>两种常见的误用</h3>
+    <p>讲者说，数据很重要，但也有点被过度炒作，有时还被误用。他讲了两种最常见的误用。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="6:20" data-v="03_what-is-data">出处</a></p>
+    <p>第一种：和大公司 CEO 交流时，有几位对他说，给我三年时间建 IT 团队、收集大量数据，三年后我会有一个完美的数据集，那时再做 AI。讲者说这是很糟的策略。他建议每家公司：一旦开始收集一些数据，就拿给 AI 团队看，因为 AI 团队常常能反过来告诉 IT 团队该收集什么数据、该建什么样的 IT 基础设施。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="6:30" data-v="03_what-is-data">出处</a></p>
+    <p>比如，AI 团队看了你的工厂数据后，可能会说：如果那台大型制造设备的数据不是每 10 分钟采集一次，而是每 1 分钟一次，我们就能把预防性维护系统做得好很多。IT 和 AI 团队之间常有这样的来回，讲者的建议通常是：尽早从 AI 团队那里拿反馈。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="7:08" data-v="03_what-is-data">出处</a></p>
+    <p>第二种：有些 CEO 在新闻里读到数据很重要，就说“我有这么多数据，AI 团队肯定能让它变得有价值”。讲者说，这并不总是行得通。更多数据通常比少的数据好，但不能因为你有几 TB、几 GB 的数据，就想当然地以为 AI 团队能变魔术一样让它有价值。他的建议是：别把数据扔给 AI 团队就假设它会有价值。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="7:38" data-v="03_what-is-data">出处</a></p>
+    <p>一个极端的例子：讲者见过一家公司收购了一连串医疗领域的公司，理由是它们的数据会很有价值。几年后，据他所知，工程师们还没想出怎样用这些数据创造价值。他说这种做法有时行得通、有时不行，但他不会为了数据本身过度投资去获取数据，除非同时让 AI 团队看一看，因为 AI 团队能帮你想清楚什么数据真正最有价值。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="8:10" data-v="03_what-is-data">出处</a></p>
+
+    <h3>数据是乱的，也分类型</h3>
+    <p>最后，数据是乱的。“garbage in, garbage out”：数据差，AI 就会学到不准确的东西。比如房屋数据集里，可能有错误的标签或错误的数据——某栋房子标价 1 美元，讲者说它大概不会以这个价格卖出；也可能有缺失值，一堆“unknown”。AI 团队需要想办法清理数据，处理这些错误标签和缺失值。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="8:47" data-v="03_what-is-data">出处</a></p>
+    <p>数据也有多种类型。图像、音频、文本这类人很容易理解的数据，叫<button class="term" data-def="unstructured data：图像、音频、文本这类人很容易理解的数据。">非结构化数据</button>，有一些 AI 技术可以用图像识别猫、用音频识别语音、用文本判断邮件是不是垃圾邮件。而<button class="term" data-def="structured data：基本上就是存在一张巨大电子表格里的数据。">结构化数据</button>基本上就是指存在一张巨大电子表格里的数据。处理这两种数据的技术有点不同。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="9:31" data-v="03_what-is-data">出处</a></p>
+    <p>今天的生成式 AI 主要用来生成非结构化数据，比如文本、图像和音频，而不是结构化数据；相比之下，监督学习对非结构化数据和结构化数据都能很好地工作。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/gf8y9/what-is-data%3F" data-label="What is data?" data-t="10:15" data-v="03_what-is-data">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>同一张表，A 和 B 由你的业务决定；开始收集一些数据就尽早给 AI 团队看，不要攒三年“完美数据”，也不要以为数据多了 AI 团队就一定能变出价值。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d3q1" data-day="3" data-answer="b">
+      <p class="q">一张房屋表有面积、卧室数、价格三列。A 和 B 应该怎么定？</p>
+      <button class="opt" data-k="a">固定的：最后一列一定是 B，其他列是 A</button>
+      <button class="opt" data-k="b">由你和你的业务场景决定，同一张表可以有不同选法</button>
+      <button class="opt" data-k="c">由 AI 系统自己决定</button>
+      <div class="explain" hidden><b>答案：b。</b>讲者说 A 和 B 是什么取决于你和你的业务场景。比如想知道预算能买多大的房，A 是花多少钱，B 是面积。</div>
+    </div>
+    <div class="quiz" data-id="d3q2" data-day="3" data-answer="c">
+      <p class="q">一位 CEO 说：“给我三年建 IT 团队收集数据，有了完美的数据集再做 AI。”讲者怎么看？</p>
+      <button class="opt" data-k="a">好策略，数据越完美越好</button>
+      <button class="opt" data-k="b">应该先收购几家有数据的公司</button>
+      <button class="opt" data-k="c">很糟的策略；开始收集一些数据后就拿给 AI 团队看，让他们反馈该收集什么</button>
+      <div class="explain" hidden><b>答案：c。</b>讲者建议尽早从 AI 团队拿反馈，比如他们可能会建议把机器数据从每 10 分钟采一次改成每 1 分钟一次。</div>
+    </div>
+    <div class="quiz" data-id="d3q3" data-day="3" data-answer="a">
+      <p class="q">下面哪个是讲者说的结构化数据？</p>
+      <button class="opt" data-k="a">存在一张巨大电子表格里的数据，比如房屋面积、卧室数、价格</button>
+      <button class="opt" data-k="b">一堆猫的照片</button>
+      <button class="opt" data-k="c">一段语音录音</button>
+      <div class="explain" hidden><b>答案：a。</b>图像、音频、文本是非结构化数据；结构化数据基本上是存在巨大电子表格里的数据。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>盘点你手头的一份数据：它是怎么来的（三种方法里的哪一种）？如果拿它做 AI，A 可能是什么，B 可能是什么？里面有没有错误或缺失？它是结构化还是非结构化数据？</p>
+    <textarea data-note="d3" placeholder="例：数据：门店每天的销售表。来源：观察用户行为（收银记录）。A：日期、天气、促销；B：当天销量。问题：有几天的天气是空的。类型：结构化数据。"></textarea>
+    <div class="saved" data-saved="d3"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我在学《AI for Everyone》第 1 周。今天学到：数据集里 A 和 B 由业务决定；获取数据有人工标注、观察行为、下载或从合作方拿三种方法；数据常有错误标签和缺失值；数据分结构化（电子表格）和非结构化（图像、音频、文本）。请帮我盘点我手头的一份数据：它属于哪种来源、可以怎样选 A 和 B、可能有什么问题、是哪种类型。我的背景是：____；这份数据是：____。">复制提问</button></div>
+  </div>
+
+  <button class="finish" data-day="3">完成第 3 天</button>
+  <p class="next-note" data-next="3" hidden>明天学：机器学习、数据科学、深度学习这些词到底指什么。</p>
+</section>
+
+<!-- ============ 第 4 天 ============ -->
+<section class="pane day" data-pane="4" hidden>
+  <p class="kicker">第 4 天 · 约 20 分钟</p>
+  <h2>AI 的术语：机器学习、数据科学、深度学习</h2>
+  <ul class="goals">
+    <li>分清机器学习项目和数据科学项目的产出</li>
+    <li>知道神经网络和深度学习几乎是一回事，而且和大脑几乎无关</li>
+    <li>能画出讲者的韦恩图</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 3 天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="4"></div>
+    <div class="recall" data-id="d4w1" data-day="4">
+      <p class="q">讲者讲了哪三种获取数据的方法？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>一是人工标注；二是观察用户或其他事物（比如机器）的行为；三是从网站下载，或者从合作方那里拿。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>机器学习和数据科学</h3>
+    <p>假设你有一个房屋数据集：面积、卧室数、卫生间数、是否新装修，还有价格。如果你想做一个手机 App 帮人给房子定价，前面几列是 A，价格是 B，那这就是一个机器学习系统，而且是学 A→B 映射的那一类。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="0:23" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>讲者说，机器学习常常产出一个运行着的 AI 系统：一段软件，白天晚上任何时候都能自动输入 A（房子的这些属性）、输出 B。如果一个 AI 系统在运行、为几万、几十万甚至几百万用户服务，那通常是一个机器学习系统。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="0:53" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>对比另一件你可能想做的事：让一个团队分析你的数据集，获得洞察。比如团队可能发现：面积相近时，三卧室的房子比两卧室的贵很多；或者新装修的房子有 15% 的溢价。这能帮你做决定：面积差不多时盖两卧还是三卧更划算，值不值得投钱装修。这些就是数据科学项目，它的产出是一组帮你做商业决策的洞察。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="1:15" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>讲者提醒：机器学习和数据科学这两个词的边界其实有点模糊，业界用法也不一致。他给的也许是最常用的定义，但并不是大家都遵守。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="2:15" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>更正式一点：机器学习是“赋予计算机无需明确编程就能学习的能力的研究领域”，这是 Arthur Samuel 几十年前给的定义。Arthur Samuel 是机器学习的先驱之一，以做了一个下跳棋的程序出名，这个程序下得比他这个发明者本人还好。机器学习项目常常产出一个运行着的软件，给定 A 输出 B。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="2:36" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>数据科学则是从数据中提取知识和洞察的科学。所以数据科学项目的产出常常是一份幻灯片（PowerPoint）：总结结论，供高管采取商业行动，或者供产品团队决定怎样改进网站。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="3:12" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>讲者用在线广告行业对比两者。今天的大广告平台都有一个 AI，能快速判断你最可能点哪个广告：输入关于你和广告的信息，输出你会不会点。这些系统 24 小时不停运行，为公司带来广告收入，是机器学习系统，也就是一段运行着的软件。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="3:36" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>讲者也在在线广告行业做过数据科学项目。比如分析数据发现，旅游业买的广告不多，但如果多派销售去找旅游公司，可以说服它们多投广告；于是高管决定让销售团队多花时间联系旅游业。这就是数据科学项目。即使在同一家公司里，也可以同时有机器学习项目和数据科学项目，两者都可能非常有价值。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="4:04" data-v="04_the-terminology-of-ai">出处</a></p>
+
+    <h3>神经网络和深度学习</h3>
+    <p>还是给房子定价：输入面积、卧室数、卫生间数、是否新装修，最有效的定价方法之一，是把它们喂给一个<button class="term" data-def="neural network：学习 A→B 映射非常有效的一种技术；今天和“深度学习”几乎是同一个意思。">神经网络</button>，让它输出价格。它有时也叫人工神经网络，“人工”是为了和你大脑里的神经网络区分开：它不是生物的大脑，只是一段软件。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="4:48" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>人的认知是由大脑里的神经元互相传递电脉冲、小消息构成的。画出来的人工神经网络和大脑只有很松散的类比，视频画面里的那些小圆圈叫人工神经元，简称神经元，它们也在彼此之间传递消息。整个大的人工神经网络其实只是一个大的数学方程：给定输入 A，怎样算出价格 B。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="5:53" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>讲者说关键要点是：神经网络是学习 A→B 映射非常有效的技术。今天“神经网络”和“<button class="term" data-def="deep learning：今天和“神经网络”几乎可以互换使用的词。">深度学习</button>”两个词几乎可以互换，本质上是同一个东西。几十年前这类软件叫神经网络，近些年人们发现“深度学习”是个好听得多的品牌，不管好坏，这个词就火了起来。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="6:32" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>那神经网络和大脑有什么关系？讲者说：几乎没有。神经网络最初受到大脑的启发，但它怎么工作的细节，和生物大脑怎么工作几乎完全无关。所以他对把人工神经网络类比成生物大脑非常谨慎，虽然当初确实有过一些松散的启发。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="7:00" data-v="04_the-terminology-of-ai">出处</a></p>
+
+    <h3>把这些词放进一张图</h3>
+    <p>AI 有很多不同的工具。你在媒体上还会听到生成式 AI、无监督学习、强化学习、图模型、规划、知识图谱等热词。讲者说你不需要知道它们都是什么，它们只是让计算机表现得智能的其他工具。最重要的是机器学习和数据科学，以及深度学习和神经网络——做机器学习、有时也做数据科学的一种非常强大的方法。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="7:26" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>讲者画了一张韦恩图：AI 是让计算机表现智能的一大套工具。在 AI 里，最大的子集可能是机器学习的工具，但 AI 也有机器学习以外的工具。在机器学习里，如今最重要的部分是神经网络或深度学习，它是做监督学习（A→B 映射）等事情的一套非常强大的工具；不过也有不属于深度学习的其他机器学习工具。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="8:17" data-v="04_the-terminology-of-ai">出处</a></p>
+    <p>数据科学放在哪？讲者说术语用法不一致：有人说数据科学是 AI 的子集，也有人说 AI 是数据科学的子集，看你问谁。他的看法是：数据科学也许是一个横跨这些工具的子集，用到 AI、机器学习和深度学习的很多工具，也有自己另外的工具，解决驱动商业洞察这类重要问题。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/e58r6/the-terminology-of-ai" data-label="The terminology of AI" data-t="9:01" data-v="04_the-terminology-of-ai">出处</a></p>
+    <figure>
+      <img src="{{FIG:d4-venn.svg}}" alt="韦恩图：最大的圆是人工智能 AI，里面是机器学习，机器学习里面是深度学习（神经网络）。一个虚线椭圆“数据科学”横跨 AI、机器学习、深度学习，并伸到 AI 外面。">
+      <figcaption>按视频 04 约 8:17–9:30 讲者的韦恩图重画。数据科学的位置是讲者“也许”的看法；AI 里机器学习以外的工具没有逐个标出。</figcaption>
+    </figure>
+
+    <div class="recap"><b>一句话记住</b>机器学习常产出一个运行着的软件（给 A 出 B），数据科学常产出帮人做决策的洞察（一份幻灯片）；神经网络和深度学习几乎是一回事，和大脑几乎无关。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d4q1" data-day="4" data-answer="b">
+      <p class="q">一个 24 小时运行、为几百万用户判断“你最可能点哪个广告”的系统，按讲者的定义更像什么？</p>
+      <button class="opt" data-k="a">数据科学项目</button>
+      <button class="opt" data-k="b">机器学习系统</button>
+      <button class="opt" data-k="c">AGI</button>
+      <div class="explain" hidden><b>答案：b。</b>它是一段一直运行、给定 A 输出 B 的软件。讲者说服务大量用户的运行中 AI 系统通常是机器学习系统。</div>
+    </div>
+    <div class="quiz" data-id="d4q2" data-day="4" data-answer="a">
+      <p class="q">分析数据后，给高管交一份幻灯片：“旅游业广告投得少，多派销售去找他们”。这是？</p>
+      <button class="opt" data-k="a">数据科学项目，产出是帮助决策的洞察</button>
+      <button class="opt" data-k="b">机器学习系统，产出是运行着的软件</button>
+      <button class="opt" data-k="c">深度学习项目</button>
+      <div class="explain" hidden><b>答案：a。</b>这正是讲者在在线广告行业举的数据科学例子，结果是高管决定让销售团队多联系旅游业。</div>
+    </div>
+    <div class="quiz" data-id="d4q3" data-day="4" data-answer="c">
+      <p class="q">讲者怎么看人工神经网络和生物大脑的关系？</p>
+      <button class="opt" data-k="a">工作原理基本一样</button>
+      <button class="opt" data-k="b">神经网络就是对大脑的精确模拟</button>
+      <button class="opt" data-k="c">最初受大脑启发，但工作细节和生物大脑几乎完全无关</button>
+      <div class="explain" hidden><b>答案：c。</b>讲者说两者“几乎没有”关系，他对作这种类比非常谨慎。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>在你的工作里，各想一个“机器学习式”的想法（一个一直运行、给 A 出 B 的软件）和一个“数据科学式”的想法（一份帮人做决策的分析结论）。</p>
+    <textarea data-note="d4" placeholder="例：机器学习式：客服系统自动判断来信属于哪一类（A：来信；B：类别）。数据科学式：分析过去一年的退货记录，给主管一份结论——哪类商品退货最多、原因是什么。"></textarea>
+    <div class="saved" data-saved="d4"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我在学《AI for Everyone》第 1 周。今天学到：机器学习项目常产出一个运行着的软件（给定输入 A 输出 B），数据科学项目常产出帮人做商业决策的洞察（比如一份幻灯片）。请根据我的背景，各帮我想一个机器学习式和一个数据科学式的项目想法，说明它们的产出分别是什么。我的背景是：____。">复制提问</button></div>
+  </div>
+
+  <button class="finish" data-day="4">完成第 4 天</button>
+  <p class="next-note" data-next="4" hidden>明天学：什么样的公司才算 AI 公司，以及五步 AI 转型手册。</p>
+</section>
+
+<!-- ============ 第 5 天 ============ -->
+<section class="pane day" data-pane="5" hidden>
+  <p class="kicker">第 5 天 · 约 19 分钟</p>
+  <h2>什么样的公司才算 AI 公司</h2>
+  <ul class="goals">
+    <li>说清为什么“有网站”不等于互联网公司，“用几个神经网络”不等于 AI 公司</li>
+    <li>说出讲者举的 AI 公司的几个特点</li>
+    <li>按顺序说出五步 AI 转型手册</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 4 天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="5"></div>
+    <div class="recall" data-id="d5w1" data-day="5">
+      <p class="q">机器学习项目和数据科学项目，产出常常有什么不同？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>机器学习项目常常产出一个运行着的软件，给定 A 输出 B；数据科学项目常常产出一组帮人做商业决策的洞察，比如一份幻灯片。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">8 分钟</span></div>
+
+    <h3>有网站，不等于互联网公司</h3>
+    <p>讲者曾经领导 Google Brain 团队和百度的 AI 部门，它们分别帮 Google 和百度成为了优秀的 AI 公司。他先讲从互联网兴起中学到的一课，认为它和我们怎样应对 AI 的兴起有关。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="0:12" data-v="05_what-makes-an-ai-company">出处</a></p>
+    <p>拿你最喜欢的购物中心来说（讲者说他和妻子有时去 Stanford Shopping Center），给它建个网站，也许在网站上卖东西，这本身并不会把它变成一家互联网公司。几年前，一家大型零售公司的 CEO 对他说：“我有网站，在网上卖东西；Amazon 也有网站，也在网上卖东西，这是一回事。”当然不是：有网站的购物中心，和一流的互联网公司不是一回事。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="0:33" data-v="05_what-makes-an-ai-company">出处</a></p>
+    <p>讲者认为，互联网公司是能把互联网让你做得好的事情做得很好的公司。他举了几个做法：<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="1:11" data-v="05_what-makes-an-ai-company">出处</a></p>
+    <ul>
+      <li>普遍做 <button class="term" data-def="同时放出两个不同版本（比如两个版本的网站），看哪个效果更好。">A/B 测试</button>：经常同时放出两个不同版本的网站，看哪个效果更好，因此学得快得多。传统购物中心很难在两个平行宇宙里开两家来比较，可能每季度或每半年才能调整一次。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="1:23" data-v="05_what-makes-an-ai-company">出处</a></li>
+      <li>往往迭代周期很短：可以每周、甚至每天发布新产品；购物中心几个月才能重新设计、改造一次。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="1:44" data-v="05_what-makes-an-ai-company">出处</a></li>
+      <li>往往把决策从 CEO 下放给工程师，以及产品经理等专业角色。传统购物中心可能由 CEO 做所有关键决定、大家照做；讲者说这种传统模式在互联网时代行不通，因为只有工程师、产品经理这些角色才足够了解技术、产品和用户，能做出好的决定。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="1:57" data-v="05_what-makes-an-ai-company">出处</a></li>
+    </ul>
+
+    <h3>用几个神经网络，不等于 AI 公司</h3>
+    <p>AI 时代呢？讲者认为，今天任何公司用上几个神经网络、几个深度学习算法，这本身并不会把它变成 AI 公司。优秀的 AI 公司——有时也叫 AI first 公司——看的是：你是否在做 AI 让你做得好的事。他举了几个特点：<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="2:42" data-v="05_what-makes-an-ai-company">出处</a></p>
+    <ul>
+      <li>非常擅长战略性地获取数据。这就是为什么很多大型消费科技公司可能会有不赚钱的免费产品：它们用来获取能在别处变现的数据。讲者领导过的战略团队，就曾故意推出不赚钱、只为获取数据的产品。想清楚怎样获取数据，是优秀 AI 公司的关键部分。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="3:04" data-v="05_what-makes-an-ai-company">出处</a></li>
+      <li>倾向有统一的数据仓库。如果有 50 个不同的数据库或数据仓库，归 50 个不同的副总裁管，工程师就不可能把数据汇到一处、把点连起来、发现规律。所以很多优秀 AI 公司会预先投资，把数据集中到单一数据仓库，提高团队把点连起来的几率——当然要遵守隐私保证，以及欧洲 GDPR 这类数据法规。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="3:35" data-v="05_what-makes-an-ai-company">出处</a></li>
+      <li>非常擅长发现自动化机会：能看出“这里可以插入一个监督学习算法，做一个 A→B 映射”，这样就不用让人去做这些任务，可以自动化。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="4:11" data-v="05_what-makes-an-ai-company">出处</a></li>
+      <li>有很多新角色，比如 MLE（机器学习工程师），以及在团队成员之间分工的新方式。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="4:25" data-v="05_what-makes-an-ai-company">出处</a></li>
+    </ul>
+    <p>所以，一家公司要擅长 AI，就是要把公司架构成能把 AI 让你做得好的事做得很好。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="4:36" data-v="05_what-makes-an-ai-company">出处</a></p>
+
+    <h3>五步 AI 转型手册（简述）</h3>
+    <p>公司要擅长 AI，需要一个过程。讲者说，10 年前 Google、百度，还有 Facebook、微软这些公司，都还不是今天这样优秀的 AI 公司。但擅长 AI 并不是神秘的魔法过程，而是有一套系统化的过程，很多公司、几乎任何大公司都能借此擅长 AI。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="4:45" data-v="05_what-makes-an-ai-company">出处</a></p>
+    <p>这就是讲者推荐给想有效使用 AI 的公司的“五步 AI 转型手册”。这里只做简要概览，后面的一周会详细讲。按讲者讲到的顺序：<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="5:15" data-v="05_what-makes-an-ai-company">出处</a></p>
+    <ol>
+      <li>做试点项目，获得势头：先做几个小项目，更好地了解 AI 能做什么、不能做什么，以及做 AI 项目是什么感觉。可以在公司内部做，也可以交给外包团队。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="5:28" data-v="05_what-makes-an-ai-company">出处</a></li>
+      <li>建立公司内部的 AI 团队。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="5:44" data-v="05_what-makes-an-ai-company">出处</a></li>
+      <li>提供广泛的 AI 培训，不只给工程师，也给经理、部门负责人和高管，教他们怎样思考 AI。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="5:49" data-v="05_what-makes-an-ai-company">出处</a></li>
+      <li>制定 AI 战略：做完前面这些、或者在做的同时，你对 AI 有了更好的认识，这时对很多公司来说，制定 AI 战略很重要。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="5:58" data-v="05_what-makes-an-ai-company">出处</a></li>
+      <li>对齐内部和外部的沟通，让员工、客户、投资者等所有利益相关方，都清楚公司在怎样应对 AI 的兴起。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="6:07" data-v="05_what-makes-an-ai-company">出处</a></li>
+    </ol>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>讲稿里讲者只明确说了“第一步”“第二步”，而且第二步那句话把“建内部 AI 团队”和“提供广泛的 AI 培训”连着说。不过他说这是“五步”手册，按他依次讲到的事项正好是五项，所以这里列成五项。数步骤时以讲者说的“五步”为准。</div>
+    <p>讲者说，AI 已经在软件业创造了巨大价值，也会在软件业之外创造巨大价值；如果你能帮公司擅长 AI，希望你能在创造这些价值上起带头作用。网上也发布了一份 AI 转型手册，更详细地讲这五步。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="6:21" data-v="05_what-makes-an-ai-company">出处</a></p>
+    <p>做 AI 项目——比如第一步里的试点项目——的挑战之一，是理解 AI 能做什么、不能做什么。这就是接下来两个视频要讲的。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/z96o8/what-makes-an-ai-company%3F" data-label="What makes an AI company?" data-t="7:02" data-v="05_what-makes-an-ai-company">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>用几个神经网络不会让公司变成 AI 公司；要看是否在做 AI 让你做得好的事。转型手册五步：试点项目 → 内部 AI 团队 → 广泛培训 → AI 战略 → 对齐内外部沟通。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d5q1" data-day="5" data-answer="b">
+      <p class="q">一家传统公司在几个部门各上线了一个深度学习模型。按讲者的说法，它是不是就成了 AI 公司？</p>
+      <button class="opt" data-k="a">是，用了深度学习就是 AI 公司</button>
+      <button class="opt" data-k="b">这本身不会让它成为 AI 公司，要看它是否在做 AI 让它做得好的事</button>
+      <button class="opt" data-k="c">要先有网站才算</button>
+      <div class="explain" hidden><b>答案：b。</b>就像有网站的购物中心不等于互联网公司，用几个神经网络本身也不会让公司变成 AI 公司。</div>
+    </div>
+    <div class="quiz" data-id="d5q2" data-day="5" data-answer="c">
+      <p class="q">五步 AI 转型手册的第一步是什么？</p>
+      <button class="opt" data-k="a">制定 AI 战略</button>
+      <button class="opt" data-k="b">对齐内部和外部沟通</button>
+      <button class="opt" data-k="c">做试点项目，获得势头</button>
+      <div class="explain" hidden><b>答案：c。</b>先做几个小项目，了解 AI 能做和不能做什么；制定 AI 战略排在后面，对齐沟通是最后一步。</div>
+    </div>
+    <div class="quiz" data-id="d5q3" data-day="5" data-answer="a">
+      <p class="q">讲者为什么说很多优秀 AI 公司会建统一的数据仓库？</p>
+      <button class="opt" data-k="a">数据分散在 50 个副总裁管的 50 个库里时，工程师没法把数据汇到一处、发现规律</button>
+      <button class="opt" data-k="b">因为统一数据仓库可以不受隐私法规约束</button>
+      <button class="opt" data-k="c">因为统一数据仓库更便宜</button>
+      <div class="explain" hidden><b>答案：a。</b>集中数据是为了提高团队把点连起来的几率；讲者特意说要遵守隐私保证和 GDPR 这类法规。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>对照讲者举的 AI 公司的几个特点（战略性获取数据、统一数据仓库、发现自动化机会、新角色和新分工），给你的团队或公司各打 1–5 分，并写一个可以当作“第一步试点项目”的小想法。</p>
+    <textarea data-note="d5" placeholder="例：战略性获取数据 2；统一数据仓库 1（销售和客服数据在两个系统里）；发现自动化机会 3；新角色 1。试点想法：用过去的客服记录，自动把来信分成退货、咨询、投诉三类。"></textarea>
+    <div class="saved" data-saved="d5"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我在学《AI for Everyone》第 1 周。今天学到：用几个神经网络不会让公司变成 AI 公司；AI 公司的特点包括战略性获取数据、统一数据仓库、善于发现自动化机会、有新角色和新分工；五步 AI 转型手册的第一步是做试点项目。请帮我按这四个特点评估我的团队，并建议一个小的试点项目。我的背景是：____。">复制提问</button></div>
+  </div>
+
+  <button class="finish" data-day="5">完成第 5 天</button>
+  <p class="next-note" data-next="5" hidden>明天学：机器学习能做什么、不能做什么，用几个具体例子磨练直觉。</p>
+</section>
+
+<!-- ============ 第 6 天 ============ -->
+<section class="pane day" data-pane="6" hidden>
+  <p class="kicker">第 6 天 · 约 20 分钟</p>
+  <h2>机器学习能做什么、不能做什么</h2>
+  <ul class="goals">
+    <li>用“一秒钟法则”和两条可行性法则快速筛项目</li>
+    <li>说出股价、手势、教科书学肺炎为什么难</li>
+    <li>知道一个被低估的弱点：遇到新类型数据</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 5 天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="6"></div>
+    <div class="recall" data-id="d6w1" data-day="6">
+      <p class="q">五步 AI 转型手册的第一步是什么？为什么先做它？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>做试点项目，获得势头：先做几个小项目，更好地了解 AI 能做什么、不能做什么，以及做 AI 项目是什么感觉。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>先做技术尽调</h3>
+    <p>讲者说，实际工作中，他在投入一个具体的 AI 项目之前，通常会自己或者让工程师先做<button class="term" data-def="technical diligence：看数据、看输入 A 和输出 B，想清楚这是不是 AI 真能做的事。">技术尽调</button>，确认它可行：看数据，看输入 A 和输出 B，想清楚这是不是 AI 真能做到的事。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" data-label="What machine learning can and cannot do" data-t="0:10" data-v="06_what-machine-learning-can-and-cannot-do">出处</a></p>
+    <p>他遗憾地看到，有些 CEO 对 AI 期望过高，让工程师去做今天的 AI 根本做不到的事。原因之一是媒体和学术文献往往只报道正面结果或成功故事，人们看到一连串成功、没有失败，有时就以为 AI 什么都能做。讲者说，这不是真的。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" data-label="What machine learning can and cannot do" data-t="0:27" data-v="06_what-machine-learning-can-and-cannot-do">出处</a></p>
+
+    <h3>“一秒钟”法则和股价的例子</h3>
+    <p>一条不完美的经验法则：几乎任何你花一秒钟思考就能做的事，我们现在或者很快可能就能用监督学习自动化。比如判断其他车的位置，你不到一秒就能做到；看一部手机有没有划痕，你看一眼不到一秒也大概能看出来；听懂、或者至少转写别人说了什么，也用不了几秒的思考。讲者说这条法则不完美，但能帮你快速想出一些 AI 能做的例子。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" data-label="What machine learning can and cannot do" data-t="1:17" data-v="06_what-machine-learning-can-and-cannot-do">出处</a></p>
+    <p>对比一件今天的 AI 做不到的事：准确预测股市。比如只给某家公司股票的历史价格，预测它未来的价格。讲者说，这件事人花一秒、甚至更久大概也做不到，大概也没法让机器学习准确地做到。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" data-label="What machine learning can and cannot do" data-t="2:06" data-v="06_what-machine-learning-can-and-cannot-do">出处</a></p>
+    <p>具体看：A 是近期股价，B 是未来某个时间点（比如一个月后）的股价。一个简单的算法可能会给数据拟合一条直线，但拟合的时间段不同，得到的线就很不一样（视频 06 的 2:45–3:03 画面里是一条红线和一条蓝线），算法的输出可能差别很大。主要问题是，股票的历史价格对未来股价没有多少预测力，所以这样用机器学习的尝试没有成功；未来股价太随机，AI 很难准确预测。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" data-label="What machine learning can and cannot do" data-t="2:30" data-v="06_what-machine-learning-can-and-cannot-do">出处</a></p>
+    <p>讲者补充：只根据同一只股票的历史价格来预测，似乎是不可能的，但交易员有时会找别的输入。比如合法获得网站流量或客流数据来估计公司的销售额，再结合历史价格，可能让算法有一些预测力。不过这些输入通常复杂或昂贵，而且仍然无法克服股市内在的某种随机性。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" data-label="What machine learning can and cannot do" data-t="3:30" data-v="06_what-machine-learning-can-and-cannot-do">出处</a></p>
+
+    <h3>两条可行性法则</h3>
+    <p>为了帮你快速筛出可行和不可行的项目，讲者又给了另外两条经验法则，说明什么样的机器学习问题更容易、更可能可行：<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" data-label="What machine learning can and cannot do" data-t="4:09" data-v="06_what-machine-learning-can-and-cannot-do">出处</a></p>
+    <ol>
+      <li>学一个简单的概念，更可能可行。简单概念没有正式定义，但如果某件事你只需不到一秒、或者很少几秒的思考就能得出结论，就暗示它是个简单概念。比如从自动驾驶汽车的车窗看出其他车，算相对简单的概念；想出巧妙的信号来预测一家公司的销售额，就不那么简单。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" data-label="What machine learning can and cannot do" data-t="4:23" data-v="06_what-machine-learning-can-and-cannot-do">出处</a></li>
+      <li>有大量数据时，更可能可行。这里的数据指输入 A 和输出 B 都有。比如判断手机有没有划痕：A 是一组手机图片，B 是“有划痕 / 没划痕”的标签。如果你有几千张同时有 A 和 B 的手机图片，做出能准确检测划痕的系统的几率就高得多。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" data-label="What machine learning can and cannot do" data-t="5:02" data-v="06_what-machine-learning-can-and-cannot-do">出处</a></li>
+    </ol>
+    <p>讲者说，AI 是新的电力，正在改变每个行业；但它也不是魔法，不能做所有事情。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/qg6d5/what-machine-learning-can-and-cannot-do" data-label="What machine learning can and cannot do" data-t="5:43" data-v="06_what-machine-learning-can-and-cannot-do">出处</a></p>
+
+    <h3>更多例子：自动驾驶</h3>
+    <p>要学会判断 AI 能做什么、不能做什么，需要看几个具体的成功和失败例子。讲者说，如果你平均一年做一个新 AI 项目，看三个例子就要花三年，所以他在这两个视频里快速给出几个例子。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" data-label="More examples of what machine learning can and cannot do" data-t="0:14" data-v="07_more-examples">出处</a></p>
+    <p>自动驾驶里 AI 能做得相当好的一件事：拍下车前方的画面（也许只用相机，也许再加雷达或激光雷达），判断其他车在哪里。今天自动驾驶行业已经知道怎样收集足够的数据，也有相当好的算法，能把这件事做得相当不错。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" data-label="More examples of what machine learning can and cannot do" data-t="0:44" data-v="07_more-examples">出处</a></p>
+    <p>今天的 AI 做不到、或者至少很难做到的是：输入画面，输出人对你的车做手势的意图。比如建筑工人伸出手让车停下，搭车的人招手拦车，骑自行车的人举起左手表示要左转。A 是一个人对车做手势的短视频，B 是这个人想要什么，这在今天很难。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" data-label="More examples of what machine learning can and cannot do" data-t="1:26" data-v="07_more-examples">出处</a></p>
+    <p>难在两点。一是人做手势的方式非常非常多，很难从成千上万不同的人那里收集足够的数据，覆盖人类手势的丰富性；从视频学出“这个人想要什么”其实是个有点复杂的概念，就连人有时也看不懂对你的车招手的人想干什么。二是这是安全攸关的应用，需要 AI 极其准确，这也让它更难。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" data-label="More examples of what machine learning can and cannot do" data-t="2:06" data-v="07_more-examples">出处</a></p>
+    <p>讲者对比：今天如果你收集比如 1 万张其他车的图片，很多团队都能做出至少有基本能力检测其他车的系统；但即使你收集了 1 万人的视频（光是找到 1 万人对你的车招手就很难），他认为今天也很难做出能以安全驾驶所需的高准确率识别手势意图的系统。所以今天很多自动驾驶团队有检测其他车的部件，也依赖它安全驾驶；但很少有团队指望靠 AI 识别各式各样的人类手势、只靠这个在人周围安全驾驶。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" data-label="More examples of what machine learning can and cannot do" data-t="3:03" data-v="07_more-examples">出处</a></p>
+
+    <h3>更多例子：肺炎</h3>
+    <p>再看一个例子：用胸部 X 光片诊断肺炎。A 是 X 光图像，B 是诊断——这个病人有没有肺炎。这是 AI 能做的。AI 做不到的是：只从医学教科书一章里的 10 张图、几段文字学会诊断肺炎。人看一小组图（也许几十张）、读几段教科书，就能开始有感觉，年轻医生这样可能学得相当好；但讲者说，给他一本教科书，他其实不知道 A 和 B 是什么、怎样写成一个 AI 问题，AI 系统今天做不到这一点。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" data-label="More examples of what machine learning can and cannot do" data-t="3:56" data-v="07_more-examples">出处</a></p>
+
+    <h3>强项、弱项，以及新类型数据</h3>
+    <p>讲者总结机器学习的强项和弱项：机器学习往往在学简单概念（比如不到一秒思考就能做的事）、而且有大量数据时做得好；往往在试图从少量数据学复杂概念时做得差。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" data-label="More examples of what machine learning can and cannot do" data-t="5:08" data-v="07_more-examples">出处</a></p>
+    <p>第二个、常被低估的弱点：当 AI 被要求处理和它数据集里不一样的新类型数据时，往往表现差。比如你用相当高质量的胸部 X 光片训练了一个诊断肺炎的系统，然后拿到另一家医院去用：那里的技师也许奇怪地总让病人斜躺着拍，或者图像有些划痕、病人身上压着别的小东西。讲者说这时系统的性能会相当差。好的 AI 团队能改善一些问题，但并不容易。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" data-label="More examples of what machine learning can and cannot do" data-t="5:30" data-v="07_more-examples">出处</a></p>
+    <p>讲者说这是 AI 比人弱得多的地方之一：一个人学过高质量的图像，更可能适应另一家医院那种图像，比如看出病人只是斜躺着；而 AI 系统在泛化、处理这类新类型数据上，可能远不如人类医生稳健。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" data-label="More examples of what machine learning can and cannot do" data-t="6:43" data-v="07_more-examples">出处</a></p>
+    <p>如果你觉得能做和不能做的边界还是有点模糊，讲者说这完全正常。即使今天，他也不能一眼看出一个项目是否可行，常常还需要几周的技术尽调，才能形成坚定的判断。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/r4or3/more-examples-of-what-machine-learning-can-and-cannot-do" data-label="More examples of what machine learning can and cannot do" data-t="7:13" data-v="07_more-examples">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>机器学习往往在“简单概念 + 大量数据”时做得好，在“少量数据学复杂概念”时做得差；还有一个常被低估的弱点：遇到和训练数据不一样的新类型数据时容易表现差。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d6q1" data-day="6" data-answer="a">
+      <p class="q">按讲者的两条法则，下面哪个项目最可能可行？</p>
+      <button class="opt" data-k="a">有几千张标好“有划痕 / 没划痕”的手机图片，做划痕检测</button>
+      <button class="opt" data-k="b">只用某只股票的历史价格，预测一个月后的股价</button>
+      <button class="opt" data-k="c">只给教科书一章里的 10 张图和几段文字，学会诊断肺炎</button>
+      <div class="explain" hidden><b>答案：a。</b>看手机有没有划痕是简单概念，而且有大量同时有 A 和 B 的数据。b 的历史股价没有多少预测力；c 是从少量数据学复杂概念。</div>
+    </div>
+    <div class="quiz" data-id="d6q2" data-day="6" data-answer="b">
+      <p class="q">一个在高质量胸片上训练好的肺炎诊断系统，拿到病人常常斜躺、图像有划痕的另一家医院去用，讲者说会怎样？</p>
+      <button class="opt" data-k="a">一样好，因为都是胸片</button>
+      <button class="opt" data-k="b">性能会相当差；这是 AI 常被低估的弱点——遇到新类型数据</button>
+      <button class="opt" data-k="c">会更好，因为数据更多样</button>
+      <div class="explain" hidden><b>答案：b。</b>好的 AI 团队能改善一些问题，但不容易；人类医生更可能适应这种变化。</div>
+    </div>
+    <div class="quiz" data-id="d6q3" data-day="6" data-answer="c">
+      <p class="q">讲者怎样描述“花一秒钟思考就能做的事，可能可以用监督学习自动化”这条法则？</p>
+      <button class="opt" data-k="a">一条精确的规则，超过一秒的事都做不到</button>
+      <button class="opt" data-k="b">只适用于自动驾驶</button>
+      <button class="opt" data-k="c">一条不完美的经验法则，能帮你快速想出例子</button>
+      <div class="explain" hidden><b>答案：c。</b>讲者两次说它是“不完美的”经验法则；即使他自己，也常常要几周技术尽调才形成坚定判断。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>拿你想到的一个 AI 想法，按今天的法则过一遍：A 是什么，B 是什么？是简单概念吗？有没有大量同时有 A 和 B 的数据？上线后遇到的数据，会不会和训练数据不一样？最后写下你的判断：值得先做技术尽调，还是先放一放。</p>
+    <textarea data-note="d6" placeholder="例：想法：根据门店监控画面判断顾客是否需要帮助。A：一段监控视频；B：需要 / 不需要帮助。简单概念？不太是，和识别手势意图类似。数据：没有标注好的数据。新类型数据：不同门店的摄像头角度不同。判断：先放一放，换一个更简单的想法。"></textarea>
+    <div class="saved" data-saved="d6"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我在学《AI for Everyone》第 1 周。今天学到：机器学习往往在学简单概念（不到一秒思考能做的事）且有大量同时有 A 和 B 的数据时做得好，从少量数据学复杂概念时做得差；遇到和训练数据不一样的新类型数据时也容易表现差。请帮我按这些法则评估一个 AI 想法：A 和 B 是什么、是不是简单概念、数据够不够、上线后数据会不会变。我的背景是：____；我的想法是：____。">复制提问</button></div>
+  </div>
+
+  <button class="finish" data-day="6">完成第 6 天</button>
+  <p class="next-note" data-next="6" hidden>明天学：两段可选视频，非技术地看懂神经网络。</p>
+</section>
+
+<!-- ============ 第 7 天 ============ -->
+<section class="pane day" data-pane="7" hidden>
+  <p class="kicker">第 7 天 · 约 20 分钟（可选视频）</p>
+  <h2>神经网络是怎么回事（非技术版）</h2>
+  <ul class="goals">
+    <li>用 T 恤需求预测说清一个神经元、一个小神经网络在做什么</li>
+    <li>知道中间的神经元算什么是网络自己学出来的</li>
+    <li>说出神经网络怎样“看”一张照片</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 6 天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="7"></div>
+    <div class="recall" data-id="d7w1" data-day="7">
+      <p class="q">按讲者的总结，机器学习往往在什么情况下做得好，什么情况下做得差？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>学简单概念、而且有大量数据时往往做得好；从少量数据学复杂概念时往往做得差。另外，遇到和训练数据不一样的新类型数据时也容易表现差。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>最简单的神经网络：一个神经元</h3>
+    <p>深度学习和神经网络这两个词在 AI 里几乎互换着用。讲者说它们很适合做机器学习，但也带着一些炒作和神秘感，这两段可选视频就是要为深度学习祛魅。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" data-label="Non-technical explanation of deep learning (Part 1, optional)" data-t="0:03" data-v="08_deep-learning-part-1">出处</a></p>
+    <p>例子是需求预测：你开了一个卖 T 恤的网站，想知道 T 恤定什么价，预计能卖多少件。你可能会得到这样的数据：T 恤价格越高，需求越低。于是你给数据拟合一条直线：价格上升，需求下降。但需求不可能低于零，所以你也许会让需求在零处变平——过了某个价格，几乎没人会买。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" data-label="Non-technical explanation of deep learning (Part 1, optional)" data-t="0:23" data-v="08_deep-learning-part-1">出处</a></p>
+    <p>讲者说，这条线也许就是最简单的神经网络：输入 A 是价格，输出 B 是估计的需求。画成神经网络，就是价格输入到一个小圆圈里，这个小圆圈输出估计的需求。在 AI 术语里，这个小圆圈叫<button class="term" data-def="neuron，也叫人工神经元：神经网络里的一个小单元，每个只计算一个相对简单的函数。">神经元</button>，有时也叫人工神经元，它做的只是计算这条曲线。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" data-label="Non-technical explanation of deep learning (Part 1, optional)" data-t="1:03" data-v="08_deep-learning-part-1">出处</a></p>
+    <p>把这个人工神经元想成一块乐高积木。神经网络就是把很多这样的积木堆叠起来，直到得到一个由很多神经元组成的大网络。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" data-label="Non-technical explanation of deep learning (Part 1, optional)" data-t="1:58" data-v="08_deep-learning-part-1">出处</a></p>
+
+    <h3>四个神经元的 T 恤网络</h3>
+    <p>再复杂一点：除了 T 恤的价格，你还知道顾客要付的运费，某一周在营销上花了多少，以及 T 恤用的材料（厚重昂贵的棉，或者便宜得多的轻薄材料）。这些是你认为会影响 T 恤需求的因素。讲者先画了三个神经元：<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" data-label="Non-technical explanation of deep learning (Part 1, optional)" data-t="2:15" data-v="08_deep-learning-part-1">出处</a></p>
+    <ul>
+      <li>可负担性：你知道顾客很在乎买不买得起，这个神经元估计 T 恤的可负担性，它主要取决于价格和运费。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" data-label="Non-technical explanation of deep learning (Part 1, optional)" data-t="2:51" data-v="08_deep-learning-part-1">出处</a></li>
+      <li>认知度：消费者有多知道你在卖这款 T 恤，主要受营销影响；这个神经元输入营销预算，输出消费者的认知度。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" data-label="Non-technical explanation of deep learning (Part 1, optional)" data-t="3:15" data-v="08_deep-learning-part-1">出处</a></li>
+      <li>感知质量：如果营销试图说服人们这是件高质量的 T 恤，感知质量会受营销影响，有时价格也会影响感知质量；这个神经元输入价格、营销和材料，估计感知质量。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" data-label="Non-technical explanation of deep learning (Part 1, optional)" data-t="3:43" data-v="08_deep-learning-part-1">出处</a></li>
+    </ul>
+    <p>最后再加一个神经元，以可负担性、认知度、感知质量这三个因素为输入，输出估计的需求。这个神经网络的任务，就是学会从这 4 个输入（A）映射到需求（B）。讲者说这是一个只有 4 个人工神经元的相当小的网络；实际使用的神经网络要大得多，轻松就有几千、几万甚至更多的神经元。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" data-label="Non-technical explanation of deep learning (Part 1, optional)" data-t="4:18" data-v="08_deep-learning-part-1">出处</a></p>
+    <figure>
+      <img src="{{FIG:d7-tshirt.svg}}" alt="T 恤需求网络：左边 4 个输入（价格、运费、营销、材料）；中间 3 个蓝色神经元：可负担性（连价格、运费）、认知度（连营销）、感知质量（连价格、营销、材料）；右边 1 个黄色输出神经元：需求。">
+      <figcaption>按视频 08 约 2:51–4:38 的讲解重画：4 个输入，3 个中间神经元加 1 个输出神经元，共 4 个人工神经元。</figcaption>
+    </figure>
+    <p>讲者最后澄清一个细节：刚才的描述，好像需要你自己想出可负担性、认知度、感知质量这些关键因素。神经网络的妙处在于，训练时你只需要给它输入 A 和输出 B，中间的所有东西它会自己搞清楚。你给它大量数据，网络只是几个蓝色神经元连到一个黄色输出神经元，由软件自己弄清这些蓝色神经元该算什么，完全自动地学出从 A 到 B 最准确的映射。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" data-label="Non-technical explanation of deep learning (Part 1, optional)" data-t="5:11" data-v="08_deep-learning-part-1">出处</a></p>
+    <p>讲者说，如果给足够多的数据、训练一个足够大的网络，它能把 A 到 B 的映射做得很好。所以，神经网络就是一组人工神经元，每个只计算一个相对简单的函数；但像乐高积木一样堆叠得足够多，它们就能计算非常复杂的函数，给出非常准确的 A→B 映射。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/nbzh5/non-technical-explanation-of-deep-learning-(part-1%2C-optional)" data-label="Non-technical explanation of deep learning (Part 1, optional)" data-t="6:22" data-v="08_deep-learning-part-1">出处</a></p>
+
+    <h3>人脸识别：神经网络怎样看图</h3>
+    <p>神经网络怎样看一张图片、认出里面是什么？讲者用人脸识别举例：一个软件怎样看着一张照片认出里面的人？放大照片里的一小块：你我看到的是一只眼睛，计算机看到的却是一个像素亮度值的网格，告诉它每个像素有多亮。如果是黑白或灰度图，每个像素对应一个数字，表示它有多亮；如果是彩色图，每个像素其实有三个数字，分别表示红、绿、蓝有多亮。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)" data-label="Non-technical explanation of deep learning (Part 2, optional)" data-t="0:16" data-v="09_deep-learning-part-2">出处</a></p>
+    <p>神经网络的任务，就是输入很多这样的数字，告诉你照片里这个人的名字。和 T 恤例子里输入 4 个数字（价格、运费、营销、布料）相比，这里只是要输入多得多的数字：如果照片分辨率是 1000×1000 像素，那就是一百万个像素；灰度图要输入一百万个数字，彩色图要输入三百万个数字。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)" data-label="Non-technical explanation of deep learning (Part 2, optional)" data-t="1:12" data-v="09_deep-learning-part-2">出处</a></p>
+    <p>和前面一样，网络里有很多人工神经元在计算各种值，算什么不需要你来定，网络会自己搞清楚。不过通常，网络较早部分的神经元会学会检测图片里的边缘；稍后一些会学会检测物体的部件，比如眼睛、鼻子、脸颊和嘴巴的形状；再往后的神经元会学会检测不同的脸型，最后把这些合起来，输出照片里这个人的身份。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)" data-label="Non-technical explanation of deep learning (Part 2, optional)" data-t="2:19" data-v="09_deep-learning-part-2">出处</a></p>
+    <p>讲者说，神经网络的神奇之处之一，是你不用太担心它在中间做什么：只要给它大量这样的图片（A）和对应的正确身份（B），学习算法会自己搞清楚中间每个神经元该计算什么。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)" data-label="Non-technical explanation of deep learning (Part 2, optional)" data-t="3:06" data-v="09_deep-learning-part-2">出处</a></p>
+    <p>本周的视频到这里就全部结束了。下周会讲怎样做自己的机器学习或数据科学项目。<a class="src" target="_blank" rel="noopener" href="https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)" data-label="Non-technical explanation of deep learning (Part 2, optional)" data-t="3:29" data-v="09_deep-learning-part-2">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>神经网络就是一堆像乐高积木一样堆起来的人工神经元，每个只算简单的函数；你只给 A 和 B，中间每个神经元算什么由网络自己学出来。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d7q1" data-day="7" data-answer="b">
+      <p class="q">在 T 恤网络里，“可负担性、认知度、感知质量”这几个中间因素，实际训练神经网络时是怎么来的？</p>
+      <button class="opt" data-k="a">必须由人事先想好、写进网络</button>
+      <button class="opt" data-k="b">你只给输入 A 和输出 B，中间的神经元算什么由网络自己学出来</button>
+      <button class="opt" data-k="c">从人的大脑里复制过来</button>
+      <div class="explain" hidden><b>答案：b。</b>讲者说刚才的描述只是为了讲清楚；神经网络的妙处是中间的东西它会自己搞清楚。</div>
+    </div>
+    <div class="quiz" data-id="d7q2" data-day="7" data-answer="c">
+      <p class="q">一张 1000×1000 像素的彩色照片，神经网络要输入多少个数字？</p>
+      <button class="opt" data-k="a">一千个</button>
+      <button class="opt" data-k="b">一百万个</button>
+      <button class="opt" data-k="c">三百万个</button>
+      <div class="explain" hidden><b>答案：c。</b>一百万个像素，彩色图每个像素有红、绿、蓝三个数字；灰度图才是一百万个数字。</div>
+    </div>
+    <div class="quiz" data-id="d7q3" data-day="7" data-answer="a">
+      <p class="q">讲者说，人脸识别网络通常的学习顺序是怎样的？</p>
+      <button class="opt" data-k="a">较早的神经元检测边缘，稍后检测眼睛、鼻子等部件，更后面检测不同的脸型</button>
+      <button class="opt" data-k="b">较早的神经元先认出整张脸，再拆成眼睛、鼻子</button>
+      <button class="opt" data-k="c">每个神经元都直接输出人的名字</button>
+      <div class="explain" hidden><b>答案：a。</b>由边缘到物体部件到脸型，最后合起来输出身份。讲者说的是“通常”如此。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>用乐高积木的比喻，给一位没学过 AI 的同事写 3–5 句话，解释神经网络是什么；再用你工作里的一个任务举例，说明你只需要准备什么样的 A 和 B。</p>
+    <textarea data-note="d7" placeholder="例：神经网络就像一堆乐高积木，每块积木（神经元）只做一个很简单的计算，堆得够多就能算很复杂的东西。我们不用告诉它每块积木算什么，只要给它足够多的输入和正确答案。比如判断合同属于哪一类：A 是合同文本，B 是合同类别。"></textarea>
+    <div class="saved" data-saved="d7"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我在学《AI for Everyone》第 1 周。今天学到：神经网络是一组人工神经元，每个只算相对简单的函数，像乐高积木一样堆起来就能算很复杂的函数；训练时只需给输入 A 和输出 B，中间每个神经元算什么由网络自己学。请帮我改进一段给非技术同事的解释，并用我工作里的一个任务说明 A 和 B 是什么。我的背景是：____；我的草稿是：____。">复制提问</button></div>
+  </div>
+
+  <button class="finish" data-day="7">完成第 7 天</button>
+  <p class="next-note" data-next="7" hidden>接下来做章末小测。</p>
+</section>
+
+<!-- ============ 章末小测 ============ -->
+<section class="pane day" data-pane="test" hidden>
+  <p class="kicker">章末小测 · 约 6 分钟</p>
+  <h2>第 1 周小测</h2>
+  <div class="quiz" data-id="t1" data-day="test" data-answer="b">
+    <p class="q">讲者引用的 McKinsey Global Institute 研究说，到 2033 年 AI 每年将额外创造多少价值？</p>
+    <button class="opt" data-k="a">3–4 万亿美元</button>
+    <button class="opt" data-k="b">13–22 万亿美元</button>
+    <button class="opt" data-k="c">1 万亿美元</button>
+    <div class="explain" hidden><b>答案：b。</b>13–22 万亿美元；其中 3–4 万亿预计来自生成式 AI。</div>
+  </div>
+  <div class="quiz" data-id="t2" data-day="test" data-answer="c">
+    <p class="q">“输入一段音频，输出文字稿”属于哪种机器学习？</p>
+    <button class="opt" data-k="a">数据科学</button>
+    <button class="opt" data-k="b">AGI</button>
+    <button class="opt" data-k="c">监督学习（A→B 映射），这是语音识别</button>
+    <div class="explain" hidden><b>答案：c。</b>讲者把语音识别列为监督学习学 A→B 映射的例子之一。</div>
+  </div>
+  <div class="quiz" data-id="t3" data-day="test" data-answer="a">
+    <p class="q">讲者对“我有这么多数据，AI 团队肯定能让它有价值”的看法是？</p>
+    <button class="opt" data-k="a">这不总是行得通；不要把数据扔给 AI 团队就假设它有价值</button>
+    <button class="opt" data-k="b">完全正确，数据越多越好</button>
+    <button class="opt" data-k="c">数据没有用，不需要收集</button>
+    <div class="explain" hidden><b>答案：a。</b>讲者说更多数据通常比少的好，但不能想当然地以为数据多了 AI 团队就能变出价值。</div>
+  </div>
+  <div class="quiz" data-id="t4" data-day="test" data-answer="b">
+    <p class="q">在讲者的韦恩图里，数据科学的位置是？</p>
+    <button class="opt" data-k="a">一定是深度学习的子集</button>
+    <button class="opt" data-k="b">他认为也许是横跨 AI、机器学习、深度学习的子集，也有自己的工具</button>
+    <button class="opt" data-k="c">和 AI 完全没有交集</button>
+    <div class="explain" hidden><b>答案：b。</b>讲者说用法不一致，有人说数据科学是 AI 的子集，也有人反过来说；他自己的看法用了“也许”。</div>
+  </div>
+  <div class="quiz" data-id="t5" data-day="test" data-answer="c">
+    <p class="q">五步 AI 转型手册里，排在最后一步的是？</p>
+    <button class="opt" data-k="a">做试点项目</button>
+    <button class="opt" data-k="b">建立内部 AI 团队</button>
+    <button class="opt" data-k="c">对齐内部和外部沟通</button>
+    <div class="explain" hidden><b>答案：c。</b>顺序是：试点项目、内部 AI 团队、广泛的 AI 培训、AI 战略、对齐内部和外部沟通。</div>
+  </div>
+  <div class="quiz" data-id="t6" data-day="test" data-answer="a">
+    <p class="q">为什么今天很少有自动驾驶团队指望只靠识别人类手势来安全驾驶？</p>
+    <button class="opt" data-k="a">手势方式非常多、难收集足够数据，而且安全攸关，需要极高准确率</button>
+    <button class="opt" data-k="b">因为检测其他车也还做不到</button>
+    <button class="opt" data-k="c">因为法律禁止</button>
+    <div class="explain" hidden><b>答案：a。</b>讲者说检测其他车今天能做得相当不错；识别手势意图难在概念复杂、数据难收集，又需要极高准确率。</div>
+  </div>
+  <div class="quiz" data-id="t7" data-day="test" data-answer="b">
+    <p class="q">讲者说的 T 恤需求网络，一共有几个人工神经元？</p>
+    <button class="opt" data-k="a">3 个</button>
+    <button class="opt" data-k="b">4 个</button>
+    <button class="opt" data-k="c">8 个</button>
+    <div class="explain" hidden><b>答案：b。</b>3 个中间神经元（可负担性、认知度、感知质量）加 1 个输出需求的神经元，讲者说这是只有 4 个人工神经元的小网络。</div>
+  </div>
+  <div class="score" id="score" hidden></div>
+</section>
+
+<!-- ============ 错题本 ============ -->
+<section class="pane day" data-pane="mist" hidden>
+  <p class="kicker">错题本</p>
+  <h2>需要再看一眼的题</h2>
+  <div id="mist-list"></div>
+</section>

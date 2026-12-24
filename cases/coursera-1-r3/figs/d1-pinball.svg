@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" font-family="Noto Sans CJK SC,PingFang SC,Microsoft YaHei,sans-serif">
+<rect width="360" height="300" fill="#fff"/>
+<text x="85" y="22" text-anchor="middle" font-size="16" font-weight="700" fill="#18201d">专注模式</text>
+<text x="85" y="40" text-anchor="middle" font-size="12" fill="#64706b">缓冲柱排得很密</text>
+<rect x="5" y="50" width="160" height="200" rx="14" fill="#f0eee6" stroke="#d9ddd6"/>
+<circle cx="20" cy="66" r="6" fill="#4a7bd0"/>
+<circle cx="46" cy="66" r="6" fill="#4a7bd0"/>
+<circle cx="72" cy="66" r="6" fill="#4a7bd0"/>
+<circle cx="98" cy="66" r="6" fill="#4a7bd0"/>
+<circle cx="124" cy="66" r="6" fill="#4a7bd0"/>
+<circle cx="150" cy="66" r="6" fill="#4a7bd0"/>
+<circle cx="33" cy="92" r="6" fill="#4a7bd0"/>
+<circle cx="59" cy="92" r="6" fill="#4a7bd0"/>
+<circle cx="85" cy="92" r="6" fill="#4a7bd0"/>
+<circle cx="111" cy="92" r="6" fill="#4a7bd0"/>
+<circle cx="137" cy="92" r="6" fill="#4a7bd0"/>
+<circle cx="20" cy="118" r="6" fill="#4a7bd0"/>
+<circle cx="46" cy="118" r="6" fill="#4a7bd0"/>
+<circle cx="72" cy="118" r="6" fill="#4a7bd0"/>
+<circle cx="98" cy="118" r="6" fill="#4a7bd0"/>
+<circle cx="124" cy="118" r="6" fill="#4a7bd0"/>
+<circle cx="150" cy="118" r="6" fill="#4a7bd0"/>
+<circle cx="33" cy="144" r="6" fill="#4a7bd0"/>
+<circle cx="59" cy="144" r="6" fill="#4a7bd0"/>
+<circle cx="85" cy="144" r="6" fill="#4a7bd0"/>
+<circle cx="111" cy="144" r="6" fill="#4a7bd0"/>
+<circle cx="137" cy="144" r="6" fill="#4a7bd0"/>
+<circle cx="20" cy="170" r="6" fill="#4a7bd0"/>
+<circle cx="46" cy="170" r="6" fill="#4a7bd0"/>
+<circle cx="72" cy="170" r="6" fill="#4a7bd0"/>
+<circle cx="98" cy="170" r="6" fill="#4a7bd0"/>
+<circle cx="124" cy="170" r="6" fill="#4a7bd0"/>
+<circle cx="150" cy="170" r="6" fill="#4a7bd0"/>
+<circle cx="33" cy="196" r="6" fill="#4a7bd0"/>
+<circle cx="59" cy="196" r="6" fill="#4a7bd0"/>
+<circle cx="85" cy="196" r="6" fill="#4a7bd0"/>
+<circle cx="111" cy="196" r="6" fill="#4a7bd0"/>
+<circle cx="137" cy="196" r="6" fill="#4a7bd0"/>
+<circle cx="20" cy="222" r="6" fill="#4a7bd0"/>
+<circle cx="46" cy="222" r="6" fill="#4a7bd0"/>
+<circle cx="72" cy="222" r="6" fill="#4a7bd0"/>
+<circle cx="98" cy="222" r="6" fill="#4a7bd0"/>
+<circle cx="124" cy="222" r="6" fill="#4a7bd0"/>
+<circle cx="150" cy="222" r="6" fill="#4a7bd0"/>
+<path d="M20 80 C50 60,80 100,110 78 S150 70,155 90" fill="none" stroke="#e08a2c" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+<path d="M20 80 C50 60,80 100,110 78" fill="none" stroke="#9b5d27" stroke-width="2" stroke-dasharray="3 3"/>
+<path d="M25 228 C60 210,100 245,150 222" fill="none" stroke="#e08a2c" stroke-width="7" stroke-linecap="round" opacity=".25" stroke-dasharray="2 6"/>
+<text x="270" y="22" text-anchor="middle" font-size="16" font-weight="700" fill="#18201d">发散模式</text>
+<text x="270" y="40" text-anchor="middle" font-size="12" fill="#64706b">缓冲柱间距很宽</text>
+<rect x="190" y="50" width="160" height="200" rx="14" fill="#f0eee6" stroke="#d9ddd6"/>
+<circle cx="220" cy="75" r="6" fill="#4a7bd0"/>
+<circle cx="305" cy="70" r="6" fill="#4a7bd0"/>
+<circle cx="265" cy="125" r="6" fill="#4a7bd0"/>
+<circle cx="215" cy="175" r="6" fill="#4a7bd0"/>
+<circle cx="325" cy="160" r="6" fill="#4a7bd0"/>
+<circle cx="280" cy="215" r="6" fill="#4a7bd0"/>
+<path d="M205 240 L245 95 L335 125 L235 150 L315 235" fill="none" stroke="#9b5d27" stroke-width="2" stroke-dasharray="3 3"/>
+<circle cx="205" cy="240" r="5" fill="#9b5d27"/>
+<text x="85" y="268" text-anchor="middle" font-size="12" fill="#18201d">上方：熟悉的思维图案</text>
+<text x="85" y="286" text-anchor="middle" font-size="12" fill="#18201d">下方新图案：找不到、被挡住</text>
+<text x="270" y="268" text-anchor="middle" font-size="12" fill="#18201d">想法能走很远</text>
+<text x="270" y="286" text-anchor="middle" font-size="12" fill="#18201d">才碰到缓冲柱</text>
+</svg>

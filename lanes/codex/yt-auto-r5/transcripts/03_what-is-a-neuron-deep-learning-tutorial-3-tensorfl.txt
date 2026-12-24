@@ -1,0 +1,135 @@
+---
+platform: youtube
+course: Codebasics - Deep Learning Tutorials
+video: What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras & Python)
+url: https://www.youtube.com/watch?v=VhRtaziEWd4
+duration: 16:40
+language: en
+source: auto
+fetched: 2026-11-26
+---
+[0:00] we will be looking at theory behind a single neuron neural network today and we are going to use this particular data
+[0:08] set where you have persons age and whether the person have insurance or not using this you want to build a function
+[0:18] that can tell you or that can predict if person will buy an insurance given an age and this is not nothing but a binary
+[0:28] classification problem you are giving an age and as an output you are getting 0 or 1 which is a binary output 0 means
+[0:36] person will not buy insurance person might buy insurance now if you have followed my machine learning tutorials you might have some memories regarding
+[0:44] this data set you will be like yeah I have already looked into this problem and you are absolutely right if you look
+[0:51] at my logistic regression tutorial this particular one I'm going to link this playlist in a video description below so
+[1:00] check this particular video out it's a prerequisite for this tutorial if you don't want to bother about it I will still go in the theory but if you go
+[1:09] through this video it's gonna be helpful guys so please do that so logistic regression is basically in
+[1:19] algorithm that can be used for classification problem so let's go over some theory I am going to plot this
+[1:27] particular data set on a scatter chart like this it's a simple chart my friend x-axis you have age y-axis you have 0
+[1:37] and 1 0 means person doesn't have insurance 1 means person having shown us now again going back to my machine learning
+[1:45] tutorial playlist using linear regression you can draw a best fit line and that goes through this data points
+[1:53] like this now you'll be like how did I draw this line well there is this concept of linear regression linear regression if you don't know that
+[2:01] concept again go to my tutorial playlist and follow these two tutorials tutorial number two and three they talk about
+[2:08] linear regression so using that you draw a best-fit line see if you want to
+[2:15] draw a single line that passes through all these data points it's not possible so you have to somehow come up with the best fit line so this is that best fit
+[2:24] line and after you draw that best fit line you can do something like this okay so I have this line which is my
+[2:33] prediction function and unless I want to predict if an 85 year old
+[2:40] dadima or grandmother want to buy any insurance or not so here where is it if
+[2:46] I okay let's see on x-axis 85 is here so if you look at this data point it is more than one so anything more than 0.5
+[2:55] person will buy the insurance so you'll be like yes person will buy the insurance so you anything which is 0.5 or up
+[3:03] person will buy the insurance less than that person will not buy insurance so then you get this red color boundary
+[3:10] almost so you can see on axis is around 42 years of age a person starts buying
+[3:17] insurance so linear regression by the way for this given problem works perfectly fine but there is one issue
+[3:26] let's say your data set has an outlier like this let's say you have some very aged people in your data set who have
+[3:34] had the insurance now you're best fit line when you are using linear regression will look something like this
+[3:41] and when you draw a boundary using 0.5 what happens is you end up
+[3:49] misclassifying certain data point see all this data points now your line will say they do not need to have insurance
+[3:56] because your age criteria has gone up now it's like okay anyone who is 48 year
+[4:03] old or more that person buys the insurance so you can see the problem with linear regression here what if I
+[4:11] can draw a line like this this line is much better because when now I draw my
+[4:18] boundary I will not be misclassifying those data points of course there will be some data points like this and these two guys
+[4:25] there will be some outlier see machine learning all we are doing is some coming up with some best guess function it
+[4:33] might not be perfect and that's fine but most of the data points this works okay so this function is pretty useful it
+[4:42] looks like an S in alphabet this is known as a sigmoid or logit function if you have done some mathematics it is
+[4:51] it's just a name of the function french do not worry too much about what is Sigma and logit like whenever you hear mathematical terms I know you guys freak
+[4:59] out but don't worry it's a very simple function as safe function and the
+[5:06] function equation is like this 1 divided by 1 plus e raised to minus Z is Euler's
+[5:13] number what is Euler's number it's just some constant like you know how about pi how pi is a constant number in the
+[5:21] universe same as Euler's number 2.71 why is it 2.71 universe decided it to be that way why
+[5:30] do humans have two legs or why do humans have two eyes it's just some constant universe has constants friends Euler's
+[5:40] number is a constant all this function is doing is converting an input value Z
+[5:46] into a range of 0 to 1 now look at this function carefully let's say you use this function for the value of 200 when
+[5:55] you put 200 in the value of Z see this number becomes very very small so 1
+[6:03] divided by 1 plus very small which is 1 divided by a number which is little
+[6:11] greater than 1 you will get a value almost close to 1 if you have a negative number then this becomes really big and
+[6:21] the number goes to 0 so all that this function is doing is take an input value
+[6:28] and convert it between a 0 to 1 so if you have way like a bigger positive values it will it will max them out to 1
+[6:38] it's like almost like a so ok well Luis goes beyond some point it will just max it out to one value goes beyond certain point on a negative
+[6:46] direction it will mix it out to zero so any value you fade into this function it is a simple function which will convert
+[6:54] it to zero and one and why do we do that why do we need a sigmoid function like
+[7:00] this so basically we had we have not two steps so in the first step we are still
+[7:07] drawing a linear line using linear regression ok so y is equal to MX plus B
+[7:15] where X is actually an age and B is some
+[7:23] bias so again go through my linear regression tutorials you will get an idea if you are still not sure about this mathematics but the first step is
+[7:32] you draw a linear line using linear regression and the line is y is equal to MX plus B and the step two is applying a
+[7:41] sigmoid function so sigmoid function is you know you have this line and you apply sigmoid function and it becomes like s so Sigma function is doing
+[7:49] nothing so it is taking the vibe from step one which is the output of step one and converting it into this nice curve
+[7:58] which is little better for our problem of classification and if you look at X
+[8:05] it is an age Z is nothing but if person will buy the insurance now when you're working on a classification problem all
+[8:14] you want to know is zero and one zero means person will not buy insurance one will part one means person will buy the insurance so you are interested only in
+[8:23] two outputs remember from my machine learning tutorials when you have a regression problem there is a continuous
+[8:31] output like housing price prediction where you give bedrooms square feet etcetera and you get a particular value
+[8:39] like $400,000 or $500,000 so there are values in regression but in
+[8:46] classification like zero one spam or not spam categories basically and Sigma function is used exactly for
+[8:55] that purpose because it converts any value to zero and one and what we can do is now any value which is less than 0.5
+[9:02] we can say it's 0 anything greater than 0.5 it's 1 so it helps you with a classification problem now when we look
+[9:11] at our equation when you solve this equation using linear regression all you
+[9:18] are doing is you're coming up with M and B so let's say in our case we came up with this M M value is point zero forty
+[9:26] two B value is minus one point five three now I did not randomly put these numbers my friends these are the real
+[9:35] numbers for our insurance data set and if you have good memory if you go to
+[9:42] Milan logistic regression tutorial which again I'm going to link in the video description below you see these two
+[9:50] constant so the coefficient which is M is zero point zero four one five so you can round it to point zero forty to
+[9:59] intercept is minus one point five two seven so again round it to 1.53 so these are
+[10:06] the numbers I am putting on my PPT I'm not randomly putting any number okay so now thinking about step one and step
+[10:17] two we get this so this is y that we calculate using M and B and then the
+[10:26] next step is Z which is your sigmoid function so now once we have this two step function this is nothing but the
+[10:35] logistic regression okay so we are doing logistic regression in this circle so when you give let's say age 35 to this
+[10:43] function it will first calculate Y and by the way you can put 35 in the value of x and you can have calculator just
+[10:51] compute the value and you will get point 48 again I am NOT randomly putting these numbers these are the accurate numbers
+[10:57] and then step two is sigmoid function so now when you have point 48 it is less
+[11:05] than 0.5 which means person will not buy the insurance hence the red color I use red color with a purpose here and when you
+[11:14] have age 40 T 43 you get this value 0.57 which is more than 0.5 which means
+[11:21] person will buy the insurance yeah you want to lottery so now this already
+[11:28] looks like neuron so this particular thing in the round is nothing but a
+[11:36] neuron neuron has this linear equation as a first part and an activation
+[11:44] function as a second part so activation function is nothing but our sigmoid function what does activation mean you know you
+[11:51] have those LED lights at home so when LED light activates it is on when deactivates it is off which means 0 1 0
+[12:00] 1 0 1 so sigmoid function is exactly doing that you give any value it converts it to a value between 0 and 1
+[12:09] which means you can classify okay so this round here is nothing but a neuron
+[12:16] so logistic regression you can think of it as is simple like a single neuron
+[12:25] okay now we used only one feature so in
+[12:32] the machine learning terminology the age is called a feature or an input
+[12:39] parameter or an independent variable the dependent variable is if person will buy insurance or not now you can have
+[12:47] multiple factors actually you can have instead of age you can have age income and education so you can have something
+[12:56] like this where in this particular equation let's say if I have income and education because sometimes person if
+[13:04] person's income is high then he will buy the insurance okay so person will buy the insurance or not might depend not only on age but on income and education
+[13:13] if the person is not educated at all and doesn't have health awareness he or she might not buy insurance so when you have this kind of data set where you have three
+[13:21] features which is age income education then you might come up with this kind of equation now this time by the way point
+[13:29] zero eight and point two I just came up with this number out of thin air I did not do any math here just putting some numbers and generic way of representing
+[13:39] this equation is w 1 into X 1 W 2 into X 2 W 3 into X 3 so this numbers the constant that you had Oh point zero
+[13:48] forty two point zero zero eight those are called weights W 1 W 2 etcetera X 1 X 2 X 3 is nothing but the features the
+[13:56] features of your data set and B is some constant number bias that you saw already in linear equation in
+[14:04] mathematics generic way of representing this equation is this so you are doing a
+[14:11] summation of I is equal to 0 to n the I have n because I am showing three three
+[14:19] features here that could be five feature there could be ten there could be hundred features who knows generic way to represent this is this summation of 0
+[14:28] to n W I into X I so it is w 1 X 1 W 2 X 2 W 3 X it all all plus B and that's
+[14:36] when you get your Y now if you want to represent same equation in terms of neural network you can present it like
+[14:44] this where you have the single neuron which is your logistic function you have the input parameters or the features
+[14:53] which is age income and education and the way you represent them is X 1 X 2 X
+[14:59] 3 then you have weights W 1 W 2 W 3 which is some number like some constant
+[15:06] numbers here and here as a first step you will do W 1 into X 1 W 2 into X 2 W
+[15:13] 3 into X 3 then you use activation function which is nothing but a sigmoid function that converts the number
+[15:22] between 0 and 1 and when Z is 0.5 or more it is yes which is neuron is
+[15:29] activated it is less than 0.5 which means Iran is deactivated okay so I hope this
+[15:38] clears your understanding on neuron it is actually simple you already know it
+[15:44] if you know logistic regression we will be looking into more mathematics and
+[15:51] more theory behind a neural network but in this tutorial I just wanted to restrict it to a simple explanation of a
+[15:59] single neuron neural network in the upcoming videos we will be writing Python code using tensor flow and we
+[16:09] will be building this single neural net neural network and we'll be doing a prediction using that so I hope you're
+[16:16] liking this series so far if you do please give it a thumbs up please post in a video comment below if you have any
+[16:23] question I try to answer as many comments as possible I my time is limited but I try my best so please post a comment if you're liking this series
+[16:32] so far if you give it a thumbs up it's gonna help me a lot that's that's my face guys and that is my face you share
+[16:40] with people you command you subscribe and you give it a thumbs up thank you I will see in the next video bye

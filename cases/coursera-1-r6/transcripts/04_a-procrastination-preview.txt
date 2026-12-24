@@ -1,0 +1,79 @@
+---
+platform: coursera
+course: Learning How to Learn
+video: A Procrastination Preview
+url: https://www.coursera.org/learn/learning-how-to-learn/lecture/Dci3o/a-procrastination-preview
+duration: 5:22
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:00] Everybody has some issues with procrastination,
+[0:04] because if you're working on something,
+[0:06] it means you're not working on a lot of other things.
+[0:09] But some people have more issues with procrastination than others.
+[0:14] In this video, we're going to give you a little insight into procrastination,
+[0:19] why it arises,
+[0:21] and a powerful little tool to help you address it.
+[0:26] When you look at something that you'd really rather not do,
+[0:30] it seems that you activate the areas of your brain associated with pain.
+[0:35] Your brain, naturally enough,
+[0:37] looks for a way to stop that negative stimulation
+[0:41] by switching your attention to something else.
+[0:44] But here's the trick.
+[0:46] Researchers discovered that not long after people might start
+[0:50] actually working on what they didn't like,
+[0:53] that neural discomfort disappeared.
+[0:57] So it seems what happens when you procrastinate is something like this.
+[1:01] First, you observe and get a cue about something that causes a tiny bit of unease.
+[1:07] You don't like it.
+[1:09] So to make the sensation go away,
+[1:11] you turn your attention from whatever caused that unease.
+[1:15] You turn toward something more pleasant.
+[1:18] The result? You feel happier.
+[1:21] Temporarily.
+[1:23] We're going to talk more about procrastination later on,
+[1:26] but in the meantime, I'm going to let you in on a handy little mental tool.
+[1:31] This tool is called the Pomodoro.
+[1:34] It was invented by Francesco Cirillo in the early 1980s.
+[1:39] Pomodoro is Italian for tomato.
+[1:43] The timer you use often looks like a tomato,
+[1:47] but really, a timer is all there is to this elegant little technique.
+[1:53] All you need to do is set a timer to 25 minutes,
+[1:57] turn off all interruptions, and then focus.
+[2:02] That's it.
+[2:03] Most anybody can focus for 25 minutes.
+[2:06] You may be surprised to learn that the most important thing
+[2:10] is what you do after you finish those 25 minutes of focus.
+[2:16] At that point, take from 2 to 5 minutes to retrieve what you've just learned.
+[2:23] That means you recall the most important ideas or concepts you've just learned
+[2:29] by pulling the ideas, as much as you can, from your own mind.
+[2:35] Only peek at what you've been studying if you have to.
+[2:41] This type of retrieval practice strengthens the memory traces,
+[2:46] making them much easier to find later.
+[2:50] After you've retrieved the most important parts of what you've just learned,
+[2:55] give yourself another 2 or 3 minutes of what neuroscientists call restful wakefulness.
+[3:04] During this time, above all else, do not pick up your phone.
+[3:10] That jolts you instantly back into the focused mode.
+[3:14] Focused mode, after all, is when you're focusing on something outside your body.
+[3:21] Instead, during those last few minutes of your pomodoro,
+[3:27] just rest quietly or do something simple and undemanding,
+[3:32] like making a cup of tea or watching your hamster take a nap.
+[3:38] What's happening here is that you're giving your brain the chance to move even more
+[3:45] into the diffuse mode, that more relaxed style of thinking
+[3:50] that helps your mind knit together new connections.
+[3:54] In the first part, after your 25 minutes of external focus,
+[3:59] when you're actively retrieving what you learned,
+[4:03] you're using one part of your diffuse mode system to reinforce learning.
+[4:09] Then, when you rest quietly, you're using another part of your diffuse mode system.
+[4:17] You're not conscious of it, but during this quiet rest period,
+[4:23] you're letting your brain spontaneously replay patterns from what you just studied.
+[4:30] Neuroscientists have found that these short moments of awake rest
+[4:35] help lock in your new learning, shifting it from fragile to lasting memory.
+[4:43] So think of the pomodoro as a period of intense 25-minute period of focus
+[4:51] followed by a built-in two-part recovery phase.
+[4:56] Focus, retrieve, then rest,
+[5:00] and you'll find your brain learning more deeply with less frustration.
+[5:07] Give it a try.
+[5:08] Next, we're going to see how one very shy 10-year-old changed her brain.
+[5:15] ♪♪♪

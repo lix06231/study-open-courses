@@ -1,0 +1,68 @@
+# Non-technical explanation of deep learning (Part 2, optional) · 3:47
+# https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/vgjn4/non-technical-explanation-of-deep-learning-(part-2%2C-optional)
+0:03 In the last video, you saw how a neural network can be
+0:07 applied to demand prediction.
+0:08 But how can a neural network look at a picture and figure
+0:11 out what's in the picture or listen to an audio clip and
+0:14 understand what is said in an audio clip.
+0:16 Let's take a look at a more comp
+0:18 perfect example of applying a new network to face recognition.
+0:22 Say you want to build a system to recognize people from pictures.
+0:26 How can a piece of software look at this picture and figure
+0:30 out the identity of the person in it?
+0:33 Let's zoom in to a little square like that to better understand
+0:36 how a computer
+0:37 sees pictures.
+0:38 Where you and I see a human eye, a computer instead sees that.
+0:43 It sees this grid of pixel brightness values that tells it for
+0:47 each of the pixels in the image, how bright is that pixel.
+0:52 If it were a black and white or a gray scale image, then
+0:56 each pixel would correspond to a single number telling you how bright
+1:00 is that pixel.
+1:01 If is a color image, then each pixel would actually have three
+1:06 numbers corresponding to how bright are the red, green, and blue elements
+1:11 of that pixel.
+1:12 So, the neural network's job
+1:15 is to take as input a lot of numbers like these and
+1:19 tell you the name of the person in the picture.
+1:22 In the last video, you saw how a neural network can take
+1:26 as input four numbers corresponding to the price, shipping cost, amount of
+1:31 marketing and the cloth material of a T-shirt and output
+1:34 demand.
+1:35 In this example, the neural network just has to input a lot more numbers
+1:40 corresponding to all of the pixel brightness values of this picture.
+1:45 If the resolution of this picture is 1,000 pixels by 1,000 pixels,
+1:51 then that's a million pixels.
+1:53 So if it were a black and white or a grayscale image,
+1:57 this neural network would take as input a million numbers
+2:01 corresponding to the brightness of all 1 million pixels in this image.
+2:06 Or if it was a color image, it would take as input
+2:11 3 million numbers.
+2:12 is corresponding to the red, green and blue values of each of
+2:17 these 1 million pixels in this image.
+2:19 Similar to before, you will have many, many of these artificial neurons
+2:25 computing various values.
+2:27 And it's not your job to figure out what these neurons should compute.
+2:31 the new network will figure it out by itself. But
+2:35 typically, when you give it an image, the neurons in the earlier
+2:40 parts of the neural network will learn to detect edges in pictures,
+2:44 and then a little bit later, it'll learn to detect parts of
+2:47 objects, so it may learn to detect eyes,
+2:50 noses and the shape of cheeks and the shape of mouths.
+2:53 And then the later neurons, further to the right, will learn to
+2:58 detect different shapes of faces.
+2:59 and it will finally put all this together to output the identity
+3:03 of the person in the image.
+3:06 And again, part of the magic of neural networks is that
+3:09 you don't really need to worry about what it is doing in the middle.
+3:13 All you need to do is give it a lot of data
+3:17 of pictures like this, A,
+3:19 as well as of the correct identity B,
+3:22 and the learning algorithm will figure out by itself what each of
+3:26 these neurons in the middle should
+3:28 computing.
+3:29 Congratulations on finishing all the videos for this week.
+3:33 You now know how machine learning and data science work.
+3:37 I look forward to seeing you in next week's videos as well,
+3:41 where you learn how to build your own machine learning or data science project.
+3:45 See you next week.

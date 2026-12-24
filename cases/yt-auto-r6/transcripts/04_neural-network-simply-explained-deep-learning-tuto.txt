@@ -1,0 +1,95 @@
+---
+platform: youtube
+course: Codebasics - Deep Learning Tutorials
+video: Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras & Python)
+url: https://www.youtube.com/watch?v=ER2It2mIagI
+duration: 10:58
+language: en
+source: auto
+fetched: 2026-11-26
+---
+[0:00] i am going to provide a very simple explanation of neural network without using any heavy mathematics in such a way that even
+[0:08] high school student can understand it easily let's say there is a group of students who have never seen
+[0:14] koala in the life koala is a nice cute looking animal from australia and
+[0:21] these students are very naive and they have never seen this animal and our job is to train this group of student
+[0:29] so that you give them an image and they will be able to tell you whether this image has koala or not
+[0:36] you can make this a teamwork and give individual responsibility to each of these students
+[0:42] such as mike can work on detecting only eyes mohan can work on detecting only nose
+[0:49] so each of these students are working on detecting a specific part of koala's body from an image
+[0:57] the way they give their decision is by using a score of 0 to 1 where 0 means this is definitely not koala's eyes
+[1:04] 0.5 means yeah it looks like koala's eyes i'm not sure maybe 50 50 1 means it is definitely
+[1:12] koala's eyes once these students are trained and we will look into how exactly you can train them that is
+[1:19] also very important part of neural network but that will cover in the later part of the video but for now just assume that these students are trained
+[1:28] to detect specific uh part of koala's body so mike has become now expert koala
+[1:36] eye detector similarly mohan is an expert koala nose detector when you give them an image of
+[1:42] a lion mike will say the decision is point zero three because the eyes
+[1:50] they are like round eyeballs but they don't look like koala's eyes so 0.03 similarly for nose he can just give
+[1:58] some score and if the score is more than 0.5 we'll say yeah those are koala's eyes or nose you can extend this collaboration further
+[2:07] and make shakib an ear detection expert and then these three students can go to
+[2:16] serena and serena can work on deciding if the image has koala's face or not
+[2:24] so once mike mohan and sakib says that this image has koalas eyes nose and ears saturna can use uh their work
+[2:33] to figure out if the image has koala's face or not and she can use a formula like this because
+[2:41] if you look at koala the nose in koala is very prominent koala's nose are very
+[2:48] are different than other animals so if there is a prominent feature then you can give that more weightage
+[2:55] and serena can derive this formula for detecting the phase and based on the scores that mike mohan and saket gives
+[3:03] she will simply use this formula and tell you whether the image has koala's face or not for example in this particular case
+[3:12] i have given sample a scores by each individual person and serenade computes the face score to
+[3:20] be 0.79 so if anything is more than 0.5 it means it is koala's face
+[3:27] similarly if there is lion's image you will see that based on the score the face code will be 0.15 which means it
+[3:35] it is remotely looking like koala's face here
+[3:44] you can now use rest of the group uh where they individually for example jyoti can detect legs and
+[3:53] chain can detect tail and they can tell their decision to nidhi whose job is to say whether uh the image has koala's body or
+[4:00] not and finally serena and nidhi will go to sergey who will give the funds final answer and he will also use some kind of
+[4:08] formula here i am giving more weightage to face because when we are working on face detection either humans or animals
+[4:16] you know when we are working on detecting whether it has humans or which animal we give more weightage to face
+[4:24] so now this group is doing this awesome teamwork and telling you whether the given image
+[4:31] is koala's image or not this is nothing but a neural network each individual person here are individual neurons
+[4:39] and they are working on a specific subtask and they pass uh the result of their subtask to the next group
+[4:48] so serena and nidhi are actually uh in terms of neural network they are a hidden layer mike mohan etc they're forming the input
+[4:56] or the first layer and sergey is the output or the last layer so this is a neural network it's a trained neural network
+[5:04] now the most important thing about neural network is how do you train it and how do you detect these features
+[5:14] so just imagine that these students are not trained right now you put all of them
+[5:21] in a classroom and then you supply an image to this classroom
+[5:28] and they will initially make a random guess so mike will randomly guess whether this image has koala's eyes or not
+[5:35] and similarly everyone will make a random guess and finally sergey will tell whether this is koala or not
+[5:42] and once sergey has a decision he will go out out of the classroom and there is a supervisor who is standing the supervisor knows the
+[5:51] correct answer so sergey will say hello sir this doesn't look like koala and supervisor will be like no you're
+[6:00] wrong this is koala sergey then goes back to the classroom and says hey guys this is actually koala
+[6:08] what score did you give me serena and nidhi will then go back to rest of the classroom and say hey mike mohan sakhib
+[6:16] this is actually koalas ears eyes and nose you need to be careful next time
+[6:23] so they use this experience of mistake so basically as a group they made a mistake
+[6:30] and the mistake or the error has been passed from sergey to serena nidhi to the rest of the group
+[6:38] this process is called backward error propagation so you make a mistake and then you
+[6:46] get the feedback that you have made a mistake and you pass this feedback to rest of the group so that they
+[6:52] adjust their weights you can take n number of koalas images and repeat the same process
+[6:59] so the same process is repeated where you make a random guess then sergey goes out and tells the
+[7:06] supervisor that this is koala or not the supervisor will tell you if the answer is correct or not and the error feedback is passed on to rest of
+[7:15] the group and the group keeps keeps on adjusting their weights or adjusting their brains in a way that
+[7:24] they can finally come up with the right answer you can be given thousands or ten thousand such koalas images and after
+[7:32] training this group for so many images eventually the group becomes better at koala's face detection
+[7:40] initially it will make a lot of error but as the time goes it will keep on improving now
+[7:47] how it improves the weights for that it uses our derivative and some mathematics and for that
+[7:55] i am going to link a popular video by three blue one brown where he has explained nicely how neural network works so if you are interested
+[8:03] in looking at math please look at that video the motivation behind neural networks came from the way human brain works if you
+[8:12] remember those days when as a kid you were trying to learn bicycle you would initially fall down then you try again again fall down try again
+[8:20] and eventually you master that skill during those trial and errors what's happening is our brain has billions and
+[8:28] maybe trillions of neurons and in those neurons this training process is constantly going on so there is this
+[8:35] error loop or a back propagation feedback that goes inside those tiny neurons and the weights between those neurons are constantly
+[8:44] being adjusted until you get into a situation where you are making minimum amount of mistake right now when you are learning deep
+[8:52] learning actually inside your brain there is a deep learning going on isn't that amazing if you have little
+[9:00] software engineering background and if you reflect on our previous presentation on koala's image detection you might argue that this looks more
+[9:09] like a distributed computing where each individual person mike mohan said and etc are working on a well-defined task and
+[9:18] their results are being aggregated at the later stage and it is okay to think that way but that is not the most interesting
+[9:26] part about neural network the most fascinating aspect about neural network is the training itself imagine that you are
+[9:34] not telling each individual students what they should be working on and these guys although they are naive they
+[9:42] figure out in a smart way what exact subtask they need to work on or what exact feature
+[9:50] they need to work on that is the most interesting part about neural network and there is a mathematics involved
+[9:57] behind that which will look into it in a later video but in the real life when you are dealing with a complex data sets
+[10:04] you do not know what features you are looking at so you just build a neural network which has input layer couple of hidden layers
+[10:12] and the output layer and neural network will figure it out for you so each individual neurons are so
+[10:20] smart that they will figure out what subtasks they need to work on all you need to do is you need to give a lot of
+[10:28] data to it i hope that clarifies some of the doubts that you had about neural network if you like this video please post in a
+[10:35] video comment below that way i get a feedback on the content that i am producing in this deep learning tutorial series i am going to demystify
+[10:43] many different concepts in deep learning worlds such as convolutional neural network rnn activation function and so on and we'll
+[10:52] be writing python code using tensorflow along with the exercises thank you for watching
+[10:58] i will see you in the next video

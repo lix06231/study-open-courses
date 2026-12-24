@@ -1,0 +1,155 @@
+---
+platform: coursera
+course: Learning How to Learn
+video: What is Learning?
+url: https://www.coursera.org/learn/learning-how-to-learn/lecture/7iJVR/what-is-learning
+duration: 5:29
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:04] Welcome to learning how to learn.
+[0:06] My name is Terry Sejnowski.
+[0:08] Let me introduce you to your brain.
+[0:13] First, some brain surgery.
+[0:15] We take off the skull and
+[0:15] take out the brain.
+[0:21] This brain weighs three pounds,
+[0:21] but it consumes ten times more
+[0:25] energy by weight than the rest of
+[0:25] the body, a very expensive organ.
+[0:29] It is the most complex device
+[0:29] in the known universe.
+[0:33] All of your thoughts, your hopes, your
+[0:33] fears are in the neurons in this brain.
+[0:41] We prize our abilities to do chess and
+[0:41] math, but
+[0:44] it takes years of practice
+[0:44] to acquire these skills.
+[0:48] And digital computers are much
+[0:48] better at it than we are.
+[0:52] It came as a surprise to discover
+[0:52] that what we do so well and take for
+[0:57] granted, like seeing,
+[0:57] hearing, reaching, running,
+[1:03] are all much more complex
+[1:03] problems than we thought and
+[1:06] way beyond the capability of
+[1:06] the world's fastest digital computers.
+[1:11] What this illustrates is that we are not
+[1:11] consciously aware of how our brains work.
+[1:16] Brains evolved to help us navigate
+[1:16] complex environments, and
+[1:20] most of the heavy lifting is done
+[1:20] below our level of consciousness.
+[1:25] And we don't need to know how
+[1:25] it's done in order to survive.
+[1:30] Psychologists who study the unconscious
+[1:30] mind have found that influences
+[1:34] include thought processes,
+[1:34] memory, emotions and motivation.
+[1:39] We are only aware of a very small fraction
+[1:39] of all of the activity in the brain, so
+[1:43] we need to rely on brain
+[1:43] imaging techniques to guide us.
+[1:48] Here is the activity map of someone's
+[1:48] brain who was asked to lie still,
+[1:52] at rest, in a brain imaging scanner.
+[1:55] On the left is the side
+[1:55] view of the brain and
+[1:57] on the right is the view from the midline.
+[2:00] The colors indicate brain areas whose
+[2:00] activities were highly correlated,
+[2:04] as shown by the time courses below,
+[2:04] color-coded to the brain areas.
+[2:09] The blue areas are highly active when
+[2:09] the subject interacts with the world, but
+[2:14] turn off in a resting state.
+[2:16] The red-orange areas are most
+[2:16] active in the resting state and
+[2:21] are called the default mode network.
+[2:24] Other brain areas are also more active
+[2:24] when you are resting, and these areas can
+[2:29] be further divided into groups of areas
+[2:29] that have common patterns of activity.
+[2:34] This is a new and
+[2:34] intense area of research, and
+[2:36] it will take time to sort out all
+[2:36] the resting states and their functions.
+[2:40] There are a million billion synapses in
+[2:40] your brain where memories are stored.
+[2:46] The old view of the brain
+[2:46] is that once it matures,
+[2:49] the strengths of synapses can
+[2:49] be adjusted by learning, but
+[2:52] the pattern of connectivity does not
+[2:52] change much unless there is brain damage.
+[2:57] But now we know that brain
+[2:57] connectivity is dynamic and
+[3:00] remains so even after it matures.
+[3:04] With new optical techniques for
+[3:06] imaging single connections between
+[3:06] neurons called synapses, we can see
+[3:11] constant turnover, with new synapses
+[3:11] being formed and others disappearing.
+[3:15] This raises a puzzle.
+[3:17] In the face of so much turnover, how do
+[3:17] memories stay stable over so many years?
+[3:22] This is a picture of one
+[3:22] dendritic branch on a neuron which
+[3:25] receives inputs from other neurons.
+[3:27] The synapses are on the spiny
+[3:27] knobs coming off the dendrite.
+[3:31] On the top,
+[3:31] the dendrite was imaged before learning.
+[3:34] The same dendrite is shown below
+[3:34] after learning and after sleep.
+[3:38] Multiple synapses that are newly formed
+[3:41] together on the same branch
+[3:41] are indicated by the white arrowheads.
+[3:45] You are looking down into
+[3:45] the brain of a live animal.
+[3:48] This is really a fantastic new technique.
+[3:52] Synapses are less than
+[3:52] a micron in diameter.
+[3:56] In comparison, a human hair is
+[3:56] around 20 microns in diameter.
+[4:00] This new technique allows us to see
+[4:00] how learning changes the structure of
+[4:04] the brain with a resolution that is
+[4:04] near the limit of light microscopy.
+[4:09] This illustrates that, intriguingly,
+[4:11] that you are not the same person you were
+[4:11] after a night's sleep or even a nap.
+[4:16] It is if you went to bed with one
+[4:16] brain and woke up with an upgrade.
+[4:20] This is a better deal than
+[4:20] you can get from Microsoft.
+[4:24] Shakespeare, the great English poet,
+[4:24] already knew this.
+[4:28] Here is Macbeth lamenting his insomnia.
+[4:33] Sleep that knits up the raveled sleeve
+[4:33] of care, the death of each day's life,
+[4:38] sore labor's bath, balm of hurt minds,
+[4:42] great nature's second course,
+[4:42] chief nourisher in life's feast.
+[4:48] Here Shakespeare is making an analogy
+[4:48] between knitted clothes and
+[4:51] sleep that knits up the loose
+[4:51] threads of experience and
+[4:55] concerns during the day and weaves them
+[4:55] into the tapestry of your life story.
+[5:00] You will learn in this first week how to
+[5:00] take advantage of your unconscious mind,
+[5:04] and also sleep, to make it easier to
+[5:04] learn new things and solve problems.
+[5:10] During the lectures you may ask yourself,
+[5:10] how does the brain do this?
+[5:14] A good place to find out more about your
+[5:14] brain is the website brainfacts.org,
+[5:19] brainfacts, one word, .org.
+[5:21] You will find a wealth of interesting
+[5:21] things about brains and behavior, and
+[5:24] in particular about learning and memory.
+[5:27] I am Terry Sejnowski.
+[5:28] Happy learning until we meet again.

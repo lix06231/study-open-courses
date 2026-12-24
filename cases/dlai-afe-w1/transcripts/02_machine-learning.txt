@@ -1,0 +1,160 @@
+---
+platform: deeplearning-ai
+course: AI for Everyone
+video: Machine Learning
+url: https://learn.deeplearning.ai/courses/ai-for-everyone/lesson/i76hs/machine-learning
+duration: 8:43
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:03] The rise of AI has been largely driven by one tool in
+[0:06] AI called machine learning.
+[0:08] In this video, you learn what is machine learning so that by
+[0:11] the end, you hopefully will be able to start thinking how machine
+[0:14] learning might be applied to your company or to your industry.
+[0:17] The most commonly used type of machine learning is a type of
+[0:24] AI that learns A to B or input to output mappings. And
+[0:30] this is called supervised learning.
+[0:32] Let's see some examples.
+[0:34] If the input A is an email and the output B you
+[0:38] want is is this email spam or not, 01, then this is
+[0:41] the core piece of AI.
+[0:43] used to build a spam filter.
+[0:46] Or if the input A is an audio clip and the AI's
+[0:50] job is to output the text transcript, then this is speech recognition.
+[0:53] More examples, if you want to input English and have it output
+[0:58] a different language, Chinese, Spanish, something else, then this is machine translation.
+[1:03] Or the most lucrative form of supervised learning of this type of
+[1:07] machine learning may be online advertising.
+[1:09] where all the large online ad platforms have a piece of AI
+[1:13] that inputs some information about an ad and some information about you
+[1:17] and tries to figure out will you click on this ad or not.
+[1:21] And by showing you the ads that you're most likely to click
+[1:24] on, this turns out to be very lucrative.
+[1:26] Maybe not the most
+[1:27] inspiring application, but certainly having a huge economic impact today.
+[1:31] Or if you want to build a self-driving car, one of the
+[1:34] key pieces of AI is an AI that takes as input an
+[1:37] image and some information from the radar or from other sensors and
+[1:41] outputs the position of other cars, so your self-driving car can avoid
+[1:44] the other cars.
+[1:45] Or in manufacturing. I've actually done a lot of work in manufacturing
+[1:49] where you would take as input a picture of something you've just
+[1:53] manufactured, such as a picture of a cell phone coming off an assembly line.
+[1:57] This is a picture of a phone, not a picture taken by a phone.
+[2:00] And you want to output is there a scratch or is there
+[2:03] a dent or some other defect on this thing you've just manufactured,
+[2:06] and this is visual inspection, which is helping manufacturers reduce
+[2:11] also prevent defects in the things that they're making.
+[2:14] Supervised learning also lies at the heart of generative AI systems like
+[2:19] the ChatGPT and Bard chatbots that generate text.
+[2:22] These systems work by learning from huge amounts of text, say downloaded
+[2:26] from the internet, so that when given a few words as the
+[2:30] input, the model can predict the next word that comes after.
+[2:33] These models, which are called large language models or LLMs, generate new
+[2:39] text by repeatedly predicting what is the next word it should output.
+[2:44] Given the widespread attention on LLMs, let's look briefly on the next
+[2:48] slide and greater detail at how they work.
+[2:51] Large language models are built by using supervised learning to repeatedly predict
+[2:54] the next word.
+[2:55] train a model to repeatedly predict the next word.
+[2:57] For example, if an AI system has read on the internet a sentence like
+[3:01] my favorite drink is lychee bubble tea.
+[3:04] Then this single sentence would be turned into a lot of A
+[3:07] to B data points for the model to learn to predict the next word.
+[3:12] Specifically, given this sentence, we now have one data point that says,
+[3:17] given the phrase my favorite drink, what do you predict is the next word?
+[3:21] In this case, the right answer is is.
+[3:24] And given my favorite drink is, what do you predict is the next word?
+[3:28] And the correct answer is lychee.
+[3:30] And so on until you have used all the words in the sentence.
+[3:35] So, this one sentence is turned into multiple inputs, A,
+[3:38] and outputs B for the model to learn given a few words
+[3:43] as input, what is the next word?
+[3:45] When you train a very large AI system on a lot of
+[3:50] data, say hundreds of billions or even over a trillion words,
+[3:54] then you get a large language model like chat GPT
+[3:58] that given an initial piece of text called a prompt, is very
+[4:02] good at generating some additional words in response to that prompt.
+[4:06] The description I presented here does omit some technical details like how
+[4:10] the model learns to follow instructions rather than just predict the next
+[4:15] word found on the internet.
+[4:16] And also how developers make the model less likely to generate inappropriate outputs.
+[4:22] such as one that exhibit discrimination or hand out harmful instructions.
+[4:27] If you're interested, you can learn more about these details in the
+[4:32] course generative AI for everyone.
+[4:33] At the heart of LLMs though, is this technology that learns from
+[4:38] a lot of data to predict what is the next word using supervised learning.
+[4:42] So, in summary, supervised learning just learns input, output, or A to B mappings.
+[4:49] On one hand, input output, A to B, seems quite limiting, but
+[4:54] when you find the right application scenario, this turns out to be incredibly valuable.
+[4:59] Now, the idea of supervised learning has been around for many decades,
+[5:02] but it's really taken off in the last few years. Why is this?
+[5:06] Friends asked, hey Andrew, why is supervised learning taking off now?
+[5:10] There's a picture I draw for them and I want to show
+[5:12] you this picture now and you may be able to draw this
+[5:15] picture for others that ask you the same question as well.
+[5:17] Let's say on the horizontal axis, you plot the amount of data
+[5:21] you have for a task.
+[5:23] So for speech recognition, this might be the amount of audio data
+[5:26] and transcripts you have.
+[5:28] In a lot of industries, the amount of data you have access
+[5:31] to has really grown over the last couple of decades.
+[5:34] Thanks to the rise of the internet, the rise of computers, a
+[5:37] lot of what used to be, say pieces of paper are now
+[5:41] instead recorded on a digital computer.
+[5:43] So, we've just been getting more and more and more data.
+[5:46] Now, let's say on the vertical axis, you plot the performance of an AI.
+[5:50] system.
+[5:51] It turns out that if you use a traditional AI system, then
+[5:55] the performance would grow like this.
+[5:57] That as you feed it more data, its performance gets a bit
+[6:01] better, but beyond a certain point, it did not get that much better.
+[6:05] So as if your speech recognition system did not get that much
+[6:08] more accurate or your online advertising system didn't get that much more
+[6:11] accurate at showing the most relevant ads, even as you showed them more data.
+[6:15] AI has really taken off recently due to the rise of neural
+[6:19] networks and deep learning.
+[6:20] I'll define these terms more precisely in a later video, so don't
+[6:23] worry too much about what it means for now.
+[6:24] But with modern AI, with neural networks and deep learning, what we
+[6:28] saw was that if you train a small neural network, then the
+[6:31] performance kind of looks like this, whereas if
+[6:34] needed more data, performance keeps getting better for much longer.
+[6:38] And if you train a even slightly larger neural network,
+[6:42] say a medium-sized neuronet, then the performance may look like that.
+[6:47] And if you train a very large neural network,
+[6:50] then the performance just, you know, kind of keeps on getting better and better.
+[6:55] And for applications like speech recognition, online advertising, building a self-driving car,
+[7:01] where having a high-performance, highly accurate, say speech recognition system is important,
+[7:06] this has enabled these AI systems to get much better and make,
+[7:10] say speech recognition products much more acceptable to users, much more valuable
+[7:15] to companies and to users. Now, here a couple
+[7:18] implications of this figure.
+[7:20] If you want the best possible levels of performance, you performance to
+[7:23] be up here to hit this level of performance,
+[7:25] then you kind of need two things. One is, it really helps
+[7:28] to have a lot of data.
+[7:30] So that's why sometimes you hear about big data.
+[7:34] Having more data almost always helps.
+[7:36] And the second thing is, you want to be able to train
+[7:39] a very large neural network.
+[7:41] And so the rise of fast computers, including Moore's Law, but also
+[7:45] the rise of specialized processors such as graphics processing units or GPUs,
+[7:50] which you'll hear more about in a later video,
+[7:53] has enabled many companies, not just the giant tech companies, but many,
+[7:57] many other companies to be able to train large neural nets on
+[8:00] a large enough amount of data.
+[8:02] in order to get very good performance and drive business value.
+[8:06] In fact, it was also this type of scaling, increasing the amount
+[8:11] of data and the size of the models that was instrumental to
+[8:15] the recent breakthroughs in training generative AI systems, including the large language
+[8:20] models that we discussed just now.
+[8:22] The most important idea in AI has been machine learning and especially
+[8:27] supervised learning, which means A to B or input output mappings.
+[8:31] What enables it to work really well is data.
+[8:35] In the next video, let's take a look at what is data
+[8:38] and what data you might already have and how to think about
+[8:42] feeding this into AI systems.
+[8:43] Let's go on to the next video.

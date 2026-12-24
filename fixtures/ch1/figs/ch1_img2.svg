@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <radialGradient id="aiGrad" cx="0.35" cy="0.35">
+      <stop offset="0%" stop-color="#ebf8ff"/><stop offset="100%" stop-color="#bee3f8"/>
+    </radialGradient>
+    <radialGradient id="mlGrad" cx="0.35" cy="0.35">
+      <stop offset="0%" stop-color="#e6fffa"/><stop offset="100%" stop-color="#b2f5ea"/>
+    </radialGradient>
+    <radialGradient id="dlGrad" cx="0.35" cy="0.35">
+      <stop offset="0%" stop-color="#f0fff4"/><stop offset="100%" stop-color="#c6f6d5"/>
+    </radialGradient>
+    <radialGradient id="dsGrad" cx="0.35" cy="0.35">
+      <stop offset="0%" stop-color="#fefcbf"/><stop offset="100%" stop-color="#faf089"/>
+    </radialGradient>
+  </defs>
+  <rect width="680" height="380" fill="#ffffff" rx="8"/>
+  <text x="340" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#1a1a2e">AI 术语关系全景</text>
+
+  <!-- AI (outer circle) -->
+  <ellipse cx="310" cy="210" rx="130" ry="100" fill="url(#aiGrad)" stroke="#3182ce" stroke-width="2"/>
+  <text x="310" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#2b6cb0">人工智能</text>
+  <text x="310" y="222" text-anchor="middle" font-size="10" fill="#4a5568">Artificial Intelligence</text>
+
+  <!-- ML (middle circle) -->
+  <ellipse cx="310" cy="200" rx="95" ry="70" fill="url(#mlGrad)" stroke="#319795" stroke-width="2"/>
+  <text x="310" y="197" text-anchor="middle" font-size="14" font-weight="700" fill="#234e52">机器学习</text>
+  <text x="310" y="213" text-anchor="middle" font-size="10" fill="#4a5568">Machine Learning</text>
+  <text x="310" y="226" text-anchor="middle" font-size="9" fill="#718096">A→B 映射 · 监督学习</text>
+
+  <!-- DL (inner circle) -->
+  <ellipse cx="310" cy="195" rx="62" ry="45" fill="url(#dlGrad)" stroke="#38a169" stroke-width="2"/>
+  <text x="310" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#22543d">深度学习</text>
+  <text x="310" y="208" text-anchor="middle" font-size="10" fill="#4a5568">Deep Learning</text>
+  <text x="310" y="222" text-anchor="middle" font-size="9" fill="#718096">神经网络</text>
+
+  <!-- DS (intersecting ellipse) -->
+  <ellipse cx="430" cy="260" rx="100" ry="75" fill="url(#dsGrad)" stroke="#d69e2e" stroke-width="2" opacity="0.85"/>
+  <text x="430" y="255" text-anchor="middle" font-size="14" font-weight="700" fill="#744210">数据科学</text>
+  <text x="430" y="272" text-anchor="middle" font-size="10" fill="#4a5568">Data Science</text>
+  <text x="430" y="286" text-anchor="middle" font-size="9" fill="#718096">分析洞察 · 报告 · 决策支持</text>
+
+  <!-- Intersection label -->
+  <text x="375" y="295" text-anchor="middle" font-size="9" fill="#975a16" font-style="italic">数据科学横跨其中，借用 AI 和机器学习的工具</text>
+
+  <!-- Key distinctions (right side) -->
+  <rect x="555" y="75" width="110" height="48" rx="6" fill="#ebf4ff" stroke="#90cdf4" stroke-width="1"/>
+  <text x="610" y="95" text-anchor="middle" font-size="10" font-weight="600" fill="#2b6cb0">ML = 运行系统</text>
+  <text x="610" y="111" text-anchor="middle" font-size="9" fill="#4a5568">软件 · API · 持续运行</text>
+
+  <rect x="555" y="138" width="110" height="48" rx="6" fill="#fefcbf" stroke="#f6e05e" stroke-width="1"/>
+  <text x="610" y="158" text-anchor="middle" font-size="10" font-weight="600" fill="#744210">DS = 分析报告</text>
+  <text x="610" y="174" text-anchor="middle" font-size="9" fill="#4a5568">PPT · 洞察 · 供决策用</text>
+
+  <rect x="555" y="240" width="110" height="48" rx="6" fill="#f0fff4" stroke="#9ae6b4" stroke-width="1"/>
+  <text x="610" y="260" text-anchor="middle" font-size="10" font-weight="600" fill="#22543d">DL = 深层网络</text>
+  <text x="610" y="276" text-anchor="middle" font-size="9" fill="#4a5568">图像 · 语音 · NLP</text>
+
+</svg>

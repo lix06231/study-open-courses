@@ -1,0 +1,30 @@
+# Specimen Desk Orientation · 8:30 · Synthetic fixture
+# https://example.org/paper-ledger/01_week-1-introduction
+0:03 Welcome to the specimen desk.
+0:05 Each paper sample travels with a card.
+0:14 You will find two gray sheets on the practice bench.
+0:21 Before picking one up, read the card at its upper left.
+0:29 Carry the card with the sheet to the next bench.
+0:37 The old slot will be empty while you work.
+0:44 Start with the number on the card, even when two samples look alike.
+0:52 Make sure the card stays with the paper after a move.
+1:06 Leave the original slot clear for the return.
+1:18 The large mark on the cabinet door is its location code.
+1:27 Cabinet codes identify storage locations; sample codes stay with the paper.
+1:40 Update the location grid when a whole group moves.
+1:46 The prefix names the arrival batch, and the suffix gives the order within that batch.
+1:54 The second sheet in the Fog batch is Fog-02.
+2:06 Read both parts; the next batch can also contain a sheet numbered 02.
+2:16 Put chipped cards in the tray with their matching samples.
+2:26 Compare the sample number, the arrival date, and the visible condition.
+2:38 The sample number is at the upper left of the card.
+2:54 Copy the date from the arrival stamp on the right.
+3:15 Record the folds, gaps, or water marks you can see now.
+3:40 Try finding Fog-02 in the register before putting it away.
+3:54 Turn to the Fog batch first, then look up the slot number.
+4:22 Bring the other gray sheet over from the practice bench.
+5:08 Ask a partner to read out one sample code without naming its color.
+6:12 Show them the slot on the grid before touching either sheet.
+7:06 Compare the two codes and walk through the move one more time.
+7:38 Put the card back on the matching sheet.
+8:27 Return both sheets to the practice bench.

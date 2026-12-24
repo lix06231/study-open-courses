@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI for Everyone · 第一章 · 每日学习版（改版样张）</title>
+<style>
+:root{
+  --ink:#18201d; --muted:#64706b; --paper:#fbfaf6; --panel:#f0eee6; --line:#d9ddd6;
+  --accent:#146c5a; --accent-soft:#dff1ea; --warm:#9b5d27; --warm-soft:#f8eadc;
+  --bad:#a63d32; --bad-soft:#f7e3df;
+  --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  --sans:Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans)}
+button{font:inherit;color:inherit}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.1rem 5rem}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(251,250,246,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-in{max-width:40rem;margin:0 auto;padding:.6rem 1.1rem .55rem}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.brand{font-size:.8rem;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--ink);font-weight:700}
+.bar{height:4px;background:var(--panel);border-radius:2px;margin:.45rem 0 .5rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.1rem}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .8rem;font-size:.85rem;cursor:pointer;position:relative}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.done::after{content:"✓";margin-left:.3rem;color:var(--accent);font-weight:700}
+.tab[aria-selected="true"].done::after{color:#9fe0c9}
+.tab .cnt{display:inline-block;min-width:1.2rem;padding:0 .3rem;margin-left:.3rem;border-radius:999px;background:var(--bad);color:#fff;font-size:.72rem;line-height:1.2rem;text-align:center}
+.tab .cnt:empty{display:none}
+
+/* cover */
+.cover{padding:2.2rem 0 1.4rem;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;font-size:.74rem;margin:0}
+h1{font-family:var(--serif);font-size:1.9rem;line-height:1.3;margin:.5rem 0 .4rem;font-weight:700}
+.sub{color:var(--muted);margin:0 0 1rem;font-size:1rem}
+.how{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;font-size:.93rem}
+.how ol{margin:.3rem 0 0;padding-left:1.2rem}
+.how li{margin:.15rem 0}
+.today{display:block;width:100%;margin-top:1rem;padding:.8rem;border:0;border-radius:.6rem;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+
+/* day */
+.day{padding-top:1.6rem}
+.kicker{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.06em;margin:0}
+h2{font-family:var(--serif);font-size:1.5rem;line-height:1.35;margin:.35rem 0 .7rem}
+.goals{list-style:none;margin:0 0 1.2rem;padding:.75rem 1rem;background:var(--accent-soft);border-radius:.6rem;font-size:.93rem}
+.goals li::before{content:"学完你能 ";color:var(--accent);font-weight:700;font-size:.8rem}
+.goals li+li{margin-top:.2rem}
+.step{margin:1.6rem 0}
+.step-h{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem;margin-bottom:.6rem}
+.step-h .n{display:inline-grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.85rem}
+.step-h .t{margin-left:auto;font-weight:500;color:var(--muted);font-size:.8rem}
+h3{font-family:var(--serif);font-size:1.15rem;margin:1.5rem 0 .4rem;line-height:1.45}
+p{margin:.55rem 0}
+.lesson ul{padding-left:1.2rem;margin:.4rem 0}
+.lesson li{margin:.2rem 0}
+.src{border:0;background:var(--panel);color:var(--muted);font-size:.72rem;border-radius:.3rem;padding:.05rem .4rem;margin-left:.3rem;vertical-align:.15em;cursor:pointer;line-height:1.5}
+.src-note{display:block;font-size:.78rem;color:var(--muted);margin:.2rem 0 .4rem;padding-left:.6rem;border-left:2px solid var(--line)}
+.extra{margin:1rem 0;padding:.75rem 1rem;background:var(--warm-soft);border-radius:0 .5rem .5rem 0;border-left:3px solid var(--warm);font-size:.95rem}
+.extra .lab{display:block;font-size:.74rem;font-weight:700;color:var(--warm);letter-spacing:.04em;margin-bottom:.15rem}
+.key{font-weight:700;background:linear-gradient(transparent 62%,#cfeee2 62%)}
+figure{margin:1.1rem -.3rem;padding:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem;background:#fff}
+figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.35rem}
+
+/* recall cards */
+.recall{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.6rem 0}
+.recall .q{font-weight:600;margin:0}
+.recall .tag{font-size:.72rem;color:var(--bad);font-weight:700;display:block;margin-bottom:.15rem}
+.reveal,.rate button,.opt,.copy,.finish,.ghost{cursor:pointer}
+.reveal{margin-top:.5rem;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:.4rem;padding:.3rem .75rem;font-size:.88rem}
+.recall .a{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line);font-size:.95rem}
+.rate{display:flex;gap:.5rem;margin-top:.5rem}
+.rate button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:.4rem;padding:.35rem;font-size:.88rem}
+.rate button.on-ok{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.rate button.on-no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+
+/* quiz */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.85rem 1rem;margin:.7rem 0}
+.quiz .q{font-weight:600;margin:0 0 .5rem}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:.45rem;padding:.55rem .75rem;margin:.35rem 0;font-size:.95rem;line-height:1.5}
+.opt.right{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.explain{margin-top:.5rem;font-size:.93rem;padding:.55rem .75rem;border-radius:.45rem;background:var(--panel)}
+.explain b{display:block}
+
+/* practice */
+textarea{width:100%;min-height:7rem;border:1px solid var(--line);border-radius:.5rem;padding:.7rem;font:inherit;font-size:.95rem;background:#fff;resize:vertical}
+.saved{font-size:.75rem;color:var(--muted);min-height:1.1rem}
+details{border:1px solid var(--line);border-radius:.6rem;background:#fff;margin:.7rem 0}
+details>summary{cursor:pointer;padding:.65rem 1rem;font-weight:700;font-size:.95rem;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"＋";display:inline-block;width:1.2rem;color:var(--accent)}
+details[open]>summary::before{content:"－"}
+details .in{padding:0 1rem .8rem;font-size:.95rem}
+details.deep{background:var(--panel);border-style:dashed}
+details.deep>summary .skip{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:.3rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.internal td:first-child{white-space:nowrap}
+
+/* stuck + finish */
+.stuck{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0;padding:.8rem 1rem;border-radius:.6rem;background:#fff;border:1px solid var(--line);font-size:.92rem}
+.stuck span{flex:1 1 12rem;color:var(--muted)}
+.copy{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:.45rem;padding:.4rem .8rem;font-weight:700;font-size:.88rem}
+.finish{display:block;width:100%;padding:.9rem;border:0;border-radius:.6rem;background:var(--ink);color:#fff;font-weight:800;font-size:1.02rem;margin-top:1.2rem}
+.finish.is-done{background:var(--accent)}
+.next-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.6rem}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:.45rem;padding:.35rem .8rem;font-size:.85rem}
+
+/* mistakes */
+.mist-empty{color:var(--muted);text-align:center;padding:2rem 0}
+.mist{background:#fff;border:1px solid var(--line);border-left:3px solid var(--bad);border-radius:0 .5rem .5rem 0;padding:.7rem 1rem;margin:.6rem 0}
+.mist .from{font-size:.74rem;color:var(--muted)}
+.mist .q{font-weight:600;margin:.15rem 0}
+.mist .a{font-size:.93rem;margin:.25rem 0 .5rem}
+
+.score{font-family:var(--serif);font-size:1.3rem;text-align:center;margin:1rem 0;padding:1rem;background:var(--accent-soft);border-radius:.6rem}
+.internal{margin-top:3rem;border-color:var(--warm)}
+.internal>summary{color:var(--warm)}
+.toast{position:fixed;left:50%;bottom:1.5rem;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(150%);background:var(--ink);color:#fff;padding:.55rem 1rem;border-radius:.5rem;font-size:.9rem;transition:transform .25s;z-index:9}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+[hidden]{display:none!important}
+@media (min-width:720px){body{font-size:17.5px} h1{font-size:2.2rem}}
+@media print{.top,.stuck,.finish,.today,.copy,.reveal,.rate,.internal{display:none!important} [hidden]{display:block!important} .day{break-before:page}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <div class="top-row">
+    <div class="brand"><b>AI for Everyone</b> · 第一章 什么是 AI</div>
+    <div class="brand" id="prog-text">0 / 4 天</div>
+  </div>
+  <div class="bar"><i id="prog-bar"></i></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-go="home" aria-selected="true">开始</button>
+    <button class="tab" role="tab" data-go="1">第 1 天</button>
+    <button class="tab" role="tab" data-go="2">第 2 天</button>
+    <button class="tab" role="tab" data-go="3">第 3 天</button>
+    <button class="tab" role="tab" data-go="4">第 4 天</button>
+    <button class="tab" role="tab" data-go="test">章末小测</button>
+    <button class="tab" role="tab" data-go="mist">错题本<span class="cnt" id="mist-cnt"></span></button>
+  </div>
+</div></div>
+
+<div class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="pane" data-pane="home">
+  <div class="cover">
+    <p class="eyebrow">吴恩达 · AI for Everyone · 中文学习版</p>
+    <h1>第一章　什么是 AI</h1>
+    <p class="sub">每天 15 分钟左右，4 天学完。原课本章是约 60 分钟的视频。</p>
+    <div class="how">
+      <b>每天这样学</b>
+      <ol>
+        <li><b>热身</b>：先回忆上一天的内容，没记住的题会进错题本。</li>
+        <li><b>今天学</b>：一段完整讲解和一张图。</li>
+        <li><b>马上试</b>：做一两道小题，当场看解析。</li>
+        <li><b>用到你身上</b>：拿你自己的工作做一个小练习。</li>
+      </ol>
+      <p style="margin:.5rem 0 0;color:var(--muted);font-size:.85rem">标着“想深入”的内容可以跳过。浅色“出处”标签点开能看到对应的原课视频和时间段；棕色框是补充讲解，不是吴恩达的原话。</p>
+    </div>
+    <button class="today" id="go-today">开始今天的学习</button>
+  </div>
+</section>
+
+<!-- ============ DAY 1 ============ -->
+<section class="pane day" data-pane="1" hidden>
+  <p class="kicker">第 1 天 · 约 15 分钟</p>
+  <h2>AI 的价值在哪里，监督学习是什么</h2>
+  <ul class="goals">
+    <li>说出 AI 的经济价值主要来自哪类技术</li>
+    <li>用“输入 A → 输出 B”描述一个 AI 应用</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：先猜一猜<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d1w1" data-day="1">
+      <p class="q">先别往下看：你觉得目前 AI 最赚钱的一种用途是什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>吴恩达给的答案是<b>在线广告</b>：根据广告和用户的信息，预测用户会不会点击。猜错很正常，先猜再学会记得更牢。</div>
+    </div>
+    <div class="recall" data-id="d1w2" data-day="1">
+      <p class="q">ChatGPT 这类生成式 AI，在 AI 预期创造的全部价值里大约占多少？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>大约<b>两成左右</b>。下面会讲剩下的大头来自哪里。</div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">5 分钟</span></div>
+
+    <h3>AI 的价值，大头不在聊天机器人</h3>
+    <p>课程一开始，吴恩达引用了麦肯锡全球研究院的估算：AI 每年潜在可以创造 13–22 万亿美元的经济价值。这是对“潜力”的估计，不是已经赚到的钱。<button class="src" data-src="Week 1 · Introduction 视频 0:00–8:00">出处</button></p>
+    <p>这里面，生成式 AI 贡献约 3–4 万亿，只占两成左右。<span class="key">更大的一块来自监督学习这类不那么热闹、但已经大量落地的技术</span>，这也是这门课的重点。</p>
+    <p>价值也不只在软件行业。AI 已经在互联网行业创造了大量价值，但麦肯锡认为，未来的大部分价值会出现在软件行业之外：零售、旅游、交通、汽车、材料、制造。</p>
+    <p>吴恩达讲过一个小故事。他和朋友比赛说出一个“AI 影响不到的行业”，他想到的最好答案是美发，AI 总不能帮人剪头发。结果有一次他在台上这么说完，台下一位观众站起来说，她就在一家美发连锁负责供应链，已经在用 AI 优化护发产品的供应链了。</p>
+
+    <h3>监督学习：看到 A，给出 B</h3>
+    <p>机器学习里最常用的一类叫<b>监督学习</b>：让 AI 学会从输入 A 到输出 B 的对应关系。<button class="src" data-src="Week 1 · Machine Learning 视频 0:00–7:00">出处</button></p>
+    <ul>
+      <li>一封邮件 → 是不是垃圾邮件</li>
+      <li>一段录音 → 对应的文字</li>
+      <li>一句英文 → 中文</li>
+      <li>广告和用户信息 → 用户会不会点击（目前 AI 最赚钱的应用）</li>
+      <li>车载摄像头和雷达数据 → 其他车辆的位置</li>
+      <li>生产线上的手机照片 → 有没有划痕</li>
+    </ul>
+    <p>要做成这件事需要两样东西：<span class="key">大量带答案的 (A, B) 样本，也就是数据；再加一个 AI 团队</span>。</p>
+    <figure><img src="{{FIG_A2B}}" alt="监督学习 A→B 映射示意图"><figcaption>同一个思路，换不同的 A 和 B，就是不同的 AI 应用</figcaption></figure>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>可以把监督学习想成一个勤奋的学徒。你给他看一万封标好“垃圾”或“正常”的邮件，他慢慢摸出规律，之后看到新邮件马上就能判断。他靠的不是背你写的规则，而是从例子里归纳出来的模式，所以垃圾邮件换了花样，他也能跟着学。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">2 分钟</span></div>
+    <div class="quiz" data-id="d1q1" data-day="1" data-answer="c">
+      <p class="q">下面哪一个<b>不是</b>典型的监督学习问题？</p>
+      <button class="opt" data-k="a">根据房子的面积和卧室数，预测房价</button>
+      <button class="opt" data-k="b">根据用户的购买记录，预测他会不会买某件商品</button>
+      <button class="opt" data-k="c">让电脑自己和自己下围棋，越下越强</button>
+      <div class="explain" hidden><b>答案：第三个。</b>前两个都有明确的 A 和 B，可以用历史数据训练。下围棋靠的是和自己对弈、根据输赢调整，属于另一类方法（强化学习），不是从带答案的 (A, B) 样本里学。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>写下你工作里 2 个“看到 X，就决定 Y”的判断。每个标出 A 和 B，再想一想：有没有历史记录可以拿来当数据？</p>
+    <textarea data-note="d1" placeholder="例：A = 客户的留言内容 → B = 是不是投诉。历史记录：客服系统里有过去一年的留言，但没人标过哪些是投诉。"></textarea>
+    <div class="saved" data-saved="d1"></div>
+    <details><summary>参考思路（以餐饮店为例）</summary><div class="in">
+      <ul>
+        <li>A = 历史订单、日期、天气 → B = 明天每道菜大概卖多少</li>
+        <li>A = 食材照片 → B = 新不新鲜</li>
+        <li>A = 历史客流、节假日 → B = 每个时段需要几个人</li>
+      </ul>
+      检查两点：A 的数据你拿得到，B 有清楚的定义。两点都满足，才是适合监督学习的问题。
+    </div></details>
+  </div>
+
+  <details class="deep"><summary>想深入<span class="skip">可跳过 · 约 3 分钟</span></summary><div class="in">
+    <p><b>监督学习什么时候不灵？</b></p>
+    <ul>
+      <li>A 里根本没有判断 B 需要的信息。比如拿星座预测股价，数据再多也没用。</li>
+      <li>B 定义不清、没法核对。比如“这个方案好不好”，人和人之间都很难达成一致。</li>
+      <li>手上的数据没有 B。存了很多记录，但没人标过答案。</li>
+    </ul>
+    <p style="color:var(--muted);font-size:.85rem">以上是补充讲解，不是课程原话。</p>
+  </div></details>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI，让它用你的例子再讲一遍。</span>
+    <button class="copy" data-prompt="我在学吴恩达《AI for Everyone》第一章，今天的内容是：AI 的价值大部分来自监督学习，监督学习就是学会从输入 A 到输出 B 的映射。我的工作是：______。请用我工作里的例子，帮我找出 3 个可以写成 A→B 的判断，并告诉我每个需要什么样的数据。最后出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="1">完成第 1 天</button>
+  <p class="next-note" data-next="1" hidden>明天学：数据到底是什么，几个容易混的 AI 术语。</p>
+</section>
+
+<!-- ============ DAY 2 ============ -->
+<section class="pane day" data-pane="2" hidden>
+  <p class="kicker">第 2 天 · 约 15 分钟</p>
+  <h2>数据是什么，几个容易混的词</h2>
+  <ul class="goals">
+    <li>看出一张表里哪列是 A、哪列是 B</li>
+    <li>分清机器学习和数据科学</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 1 天<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d2w1" data-day="2">
+      <p class="q">用一句话说说：监督学习在做什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>学会从输入 A 到输出 B 的对应关系，靠的是大量带答案的 (A, B) 样本。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d2w2" data-day="2">
+      <p class="q">AI 价值的大头，来自生成式 AI 吗？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>不是。生成式 AI 约占两成左右，更大的部分来自监督学习等已经落地的技术。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="review-slot" data-day="2"></div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">5 分钟</span></div>
+
+    <h3>数据，往往就是一张表</h3>
+    <p>吴恩达用房价举例。最简单的数据集只有两列：面积和价格。这时 A 是面积，B 是价格。再加一列卧室数，A 就变成了两列，B 还是价格。<button class="src" data-src="Week 1 · What is Data? 视频 0:00–7:00">出处</button></p>
+    <table><tr><th>面积（平方英尺）</th><th>卧室数</th><th>房价（美元）</th></tr><tr><td>1,500</td><td>2</td><td>300,000</td></tr><tr><td>2,000</td><td>3</td><td>400,000</td></tr><tr><td>2,500</td><td>3</td><td>500,000</td></tr></table>
+    <p>这一节最重要的一句话：<span class="key">拿到一张表，哪列当 A、哪列当 B，由你的业务问题决定</span>。同一张房屋表也可以反过来用：A 是你的预算，B 是你能买到的最大面积。</p>
+    <p>图片也是数据。识别猫的系统，数据看起来不像表格，但本质一样：A 是一张图，B 是“是不是猫”。</p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>不管原始数据是表格、文字、图片还是声音，机器最后处理的都是数字。一张 1000×1000 的彩色照片，就是 300 万个数字（每个像素有红、绿、蓝三个值）。<br><br>还有一个常见误会：“我们数据很多，肯定能做 AI。”不一定。存了十万条客户留言，却没人标过哪条是投诉，这些数据对监督学习的用处就很有限。数据里有没有 B，往往比数据有多少更关键。</div>
+
+    <h3>几个容易混的词</h3>
+    <p>同一张房价表，可以拿来做两件完全不同的事。<button class="src" data-src="Week 1 · The Terminology of AI 视频 0:00–7:00">出处</button></p>
+    <ul>
+      <li><b>机器学习</b>：做一个随时自动估价的软件，输入房屋信息，输出价格。产出是一个一直在运行的系统。</li>
+      <li><b>数据科学</b>：分析这张表，得出“三居室比两居室贵很多”“翻新过的房子更贵”这类结论，做成 PPT 给管理层做决策。产出是洞察和报告。</li>
+    </ul>
+    <p><b>深度学习</b>是机器学习里的一个分支，用的工具叫神经网络。名字借了大脑神经元的说法，但实际工作方式和大脑几乎无关。</p>
+    <p>分不清的时候，<span class="key">看产出：一直在跑的软件是机器学习，一份结论是数据科学</span>。</p>
+    <figure><img src="{{FIG_TERMS}}" alt="AI 术语关系图"><figcaption>深度学习在机器学习里面；数据科学和机器学习有交集，但产出不同</figcaption></figure>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">2 分钟</span></div>
+    <div class="quiz" data-id="d2q1" data-day="2" data-answer="a">
+      <p class="q">银行想<b>实时</b>判断每一笔刷卡是不是盗刷。这更像哪一种？</p>
+      <button class="opt" data-k="a">机器学习</button>
+      <button class="opt" data-k="b">数据科学</button>
+      <div class="explain" hidden><b>答案：机器学习。</b>需要一个每笔交易都自动跑的系统。如果是“分析去年盗刷集中在哪些地区、哪些时段”，那才是数据科学。</div>
+    </div>
+    <div class="quiz" data-id="d2q2" data-day="2" data-answer="b">
+      <p class="q">电商想搞清楚：上季度华东区的退货率为什么突然升高？</p>
+      <button class="opt" data-k="a">机器学习</button>
+      <button class="opt" data-k="b">数据科学</button>
+      <div class="explain" hidden><b>答案：数据科学。</b>要回答的是“为什么”，产出是一份分析结论，不需要一个一直运行的系统。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>打开你最常用的一张表格（Excel 就行），找出两种不同的 A→B 用法。如果某个 B 表里没有，记一笔“需要补数据”。</p>
+    <textarea data-note="d2" placeholder="例：客户订单表。用法 1：A = 历史购买品类 → B = 下次会买什么。用法 2：……"></textarea>
+    <div class="saved" data-saved="d2"></div>
+    <details><summary>参考思路（客户订单表）</summary><div class="in">
+      <ul>
+        <li>推荐：A = 客户买过的品类 → B = 下次可能买什么</li>
+        <li>风控：A = 金额、下单时间、收货地址改了几次 → B = 是不是欺诈（需要历史上标过的欺诈记录）</li>
+        <li>客服：A = 订单问题类型、金额 → B = 会不会投诉（需要投诉记录）</li>
+      </ul>
+    </div></details>
+  </div>
+
+  <details class="deep"><summary>想深入<span class="skip">可跳过 · 约 3 分钟</span></summary><div class="in">
+    <table>
+      <tr><th>词</th><th>一句话</th><th>典型产出</th></tr>
+      <tr><td>AI</td><td>让机器表现出智能的整个领域</td><td>各种智能系统</td></tr>
+      <tr><td>机器学习</td><td>从数据里学规律，而不是人手写规则</td><td>一直运行的软件</td></tr>
+      <tr><td>监督学习</td><td>机器学习的一种，从带答案的 (A, B) 里学</td><td>分类器、预测器</td></tr>
+      <tr><td>深度学习</td><td>用多层神经网络的机器学习</td><td>图像、语音识别等</td></tr>
+      <tr><td>数据科学</td><td>从数据里找洞察和结论</td><td>分析报告、PPT</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:.85rem">这张表是补充整理，不是课程原话。</p>
+  </div></details>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+    <button class="copy" data-prompt="我在学吴恩达《AI for Everyone》第一章，今天学了：一张数据表里哪列当输入 A、哪列当输出 B 由业务问题决定；机器学习的产出是一直运行的系统，数据科学的产出是分析结论。我手上有一张表，列名是：______。请帮我找出 2 种不同的 A→B 用法，并判断每种更像机器学习还是数据科学。最后出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="2">完成第 2 天</button>
+  <p class="next-note" data-next="2" hidden>明天学：AI 能做什么、不能做什么，以及什么才算 AI 公司。</p>
+</section>
+
+<!-- ============ DAY 3 ============ -->
+<section class="pane day" data-pane="3" hidden>
+  <p class="kicker">第 3 天 · 约 18 分钟</p>
+  <h2>AI 能做什么，不能做什么</h2>
+  <ul class="goals">
+    <li>用“一秒规则”快速判断一件事适不适合交给 AI</li>
+    <li>说出“AI 公司”和“用了 AI 的公司”的差别</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 2 天<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d3w1" data-day="3">
+      <p class="q">同一张数据表，哪列当 A、哪列当 B，由什么决定？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>由你的业务问题决定。同一张表可以有好几种 A→B 用法。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d3w2" data-day="3">
+      <p class="q">机器学习和数据科学，最简单的区分方法是什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>看产出：一直在跑的软件是机器学习，一份分析结论是数据科学。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="review-slot" data-day="3"></div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">6 分钟</span></div>
+
+    <h3>一秒规则</h3>
+    <p>吴恩达给了一条不完美、但很好用的经验：<span class="key">一个人想一秒钟以内就能做出的判断，现在或者很快就能用监督学习自动化</span>。<button class="src" data-src="Week 1 · What Machine Learning Can and Cannot Do 视频 0:00–7:00">出处</button></p>
+    <ul>
+      <li>前面有没有车：一秒以内，可以</li>
+      <li>手机屏幕有没有划痕：一秒以内，可以</li>
+      <li>路人冲着车挥手是什么意思：要结合情境推理，很难</li>
+    </ul>
+    <p>他也提醒，这条规则适合用来初筛项目。真正立项之前，还需要工程师做详细的可行性评估。</p>
+
+    <h3>再看四个例子</h3>
+    <p><button class="src" data-src="Week 1 · More Examples of What ML Can and Cannot Do 视频 0:00–6:00">出处</button></p>
+    <ul>
+      <li>从摄像头和雷达数据里找出其他车辆：<b>可以</b>，行业已经积累了足够的数据。</li>
+      <li>看懂路人对车做的手势：<b>很难</b>。同样是抬手，可能是“停”，可能是打招呼，也可能只是扶一下帽子。</li>
+      <li>从胸部 X 光片判断有没有肺炎：<b>可以</b>，已经有团队做到了。</li>
+      <li>看 X 光片写出一份完整的诊断报告：<b>很难</b>，要综合多个部位和病史做推理。</li>
+    </ul>
+    <figure><img src="{{FIG_ONESEC}}" alt="一秒规则判断框架"><figcaption>左边是一眼就能判断的事，右边是需要想一想的事</figcaption></figure>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>这些例子背后有个规律：现在的 AI 擅长“感知”，也就是看、听、识别；不擅长“认知”，也就是推理、权衡、下结论。规划近一两年的 AI 项目，优先挑感知类的任务，成功率会高很多。一个复杂的判断，也常常可以先拆成几个感知类的小任务，再交给 AI。</div>
+
+    <h3>什么才算 AI 公司</h3>
+    <p>吴恩达先拿互联网打比方：一家商场开了个网站卖东西，并不会因此变成互联网公司。真正的互联网公司能随时做 A/B 测试，产品迭代很快，还把很多决策交给工程师和产品经理。<button class="src" data-src="Week 1 · What Makes an AI Company? 视频 0:00–5:00">出处</button></p>
+    <p>同样，<span class="key">用上 AI 工具，不等于成了 AI 公司</span>。AI 公司是把 AI 擅长的事做得很好的公司，通常会：有计划地积累数据；把分散在各部门的数据集中起来；让各层员工都能发现可以自动化的工作；设立机器学习工程师这类新岗位。</p>
+    <p>大型消费互联网公司还会受益于一个正向循环：用户越多，数据越多，产品越好，用户又更多。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">2 分钟</span></div>
+    <div class="quiz" data-id="d3q1" data-day="3" data-answer="a">
+      <p class="q">用一秒规则判断：从安检 X 光图像里自动识别违禁品。</p>
+      <button class="opt" data-k="a">大概率可行</button>
+      <button class="opt" data-k="b">很难</button>
+      <div class="explain" hidden><b>答案：大概率可行。</b>看图找出某类物品，是人一眼就能做的视觉判断，属于感知类任务。</div>
+    </div>
+    <div class="quiz" data-id="d3q2" data-day="3" data-answer="b">
+      <p class="q">用一秒规则判断：读完一份合同，判断里面的免责条款合不合理。</p>
+      <button class="opt" data-k="a">大概率可行</button>
+      <button class="opt" data-k="b">很难</button>
+      <div class="explain" hidden><b>答案：很难。</b>“合不合理”要结合法律、行业惯例和具体情境推理，远不是一秒的直觉判断。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">7 分钟</span></div>
+    <p>列出你工作中经常要做的 5 个判断，按一秒规则标上“AI 可行”或“AI 很难”。再挑一个“可行”的，写出 A、B，以及你大概能拿到多少条历史记录。</p>
+    <textarea data-note="d3" placeholder="例：1. 这条留言是不是投诉（可行）2. 这条投诉该不该赔（很难）……"></textarea>
+    <div class="saved" data-saved="d3"></div>
+    <details><summary>参考思路（客服主管）</summary><div class="in">
+      <ul>
+        <li>“这条留言是不是投诉”：可行，属于文本分类。</li>
+        <li>“这条投诉该不该赔偿”：很难，要看政策和具体情况。不过可以拆开：先让 AI 提取客户的诉求，再找出相关的赔偿条款，最后由人来决定。</li>
+      </ul>
+      这个练习的目的，是养成用 A→B 的眼光重新看自己工作的习惯，标得准不准不是重点。
+    </div></details>
+  </div>
+
+  <details class="deep"><summary>想深入<span class="skip">可跳过 · 约 4 分钟</span></summary><div class="in">
+    <p><b>给你的公司做个自评。</b>按课程里 AI 公司的四个特征，各打 0–5 分：</p>
+    <ul>
+      <li>有没有计划地积累数据</li>
+      <li>数据是不是集中在一处，各部门都能用</li>
+      <li>员工能不能发现可以自动化的工作</li>
+      <li>有没有 AI 相关的岗位和人</li>
+    </ul>
+    <p>找出最弱的一项，想想先补哪一项最划算。</p>
+    <p>另外，吴恩达在第三周会讲到：AI 战略不该是第一步。先做几个试点项目、有了手感，再定战略。</p>
+    <p style="color:var(--muted);font-size:.85rem">自评方法是补充练习，四个特征来自课程。</p>
+  </div></details>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+    <button class="copy" data-prompt="我在学吴恩达《AI for Everyone》第一章，今天学了“一秒规则”：人一秒内能做出的直觉判断，现在或很快能用监督学习自动化；AI 擅长看、听、识别，不擅长推理和下结论。我工作中经常要做这些判断：______。请帮我逐个判断适不适合交给 AI，对很难的那些，试着拆成 AI 能做的小步骤。最后出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="3">完成第 3 天</button>
+  <p class="next-note" data-next="3" hidden>明天学：神经网络到底是什么。学完就能做章末小测。</p>
+</section>
+
+<!-- ============ DAY 4 ============ -->
+<section class="pane day" data-pane="4" hidden>
+  <p class="kicker">第 4 天 · 约 15 分钟</p>
+  <h2>神经网络到底是什么</h2>
+  <ul class="goals">
+    <li>用“乐高积木”解释神经网络</li>
+    <li>说出神经网络看图片时，一层层学到了什么</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 3 天<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d4w1" data-day="4">
+      <p class="q">一秒规则说的是什么？它适合用在哪一步？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>人一秒内能做出的直觉判断，现在或很快能用监督学习自动化。适合用来初筛项目，不能代替正式的可行性评估。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d4w2" data-day="4">
+      <p class="q">用了第三方 AI 工具的公司，算不算 AI 公司？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>不一定。AI 公司会系统地积累数据、集中数据、在各个岗位上找自动化的机会，并且有自己的 AI 人才。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="review-slot" data-day="4"></div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">5 分钟</span></div>
+
+    <h3>从一个神经元开始</h3>
+    <p>假设你开网店卖 T 恤：价格越高，卖得越少。描述“价格 → 销量”这条曲线的那个小单元，在 AI 里叫一个<b>人工神经元</b>。<button class="src" data-src="Week 1 · Non-Technical Explanation of Deep Learning Part 1 视频 0:00–8:00">出处</button></p>
+    <p>只看价格不够。再加上运费、营销投入、面料，输入就从 1 个变成了 4 个。这时网络里会有好几个神经元：前面的各自学一种关系，后面的把这些关系组合起来，做出更复杂的判断。</p>
+    <p>吴恩达的比喻是：<span class="key">一个神经元就像一块乐高积木，神经网络就是把很多积木一层层堆起来</span>。每块只做一件很简单的计算，但堆得足够多，就能学会非常复杂的 A→B。</p>
+
+    <h3>神经网络怎么“看”图片</h3>
+    <p>你看一张人脸照片，看到的是眼睛、鼻子、嘴；电脑看到的是一大堆数字。一张 1000×1000 的彩色照片，就是 300 万个数字。<button class="src" data-src="Week 1 · Non-Technical Explanation of Deep Learning Part 2 视频 0:00–5:00">出处</button></p>
+    <p>用大量人脸照片训练之后，神经网络会自己学出层次：前面的层认出各种方向的短边缘，往后把边缘组合成眼角、鼻梁这样的局部形状，再往后组合成眼睛和鼻子，最后认出整张脸是谁。</p>
+    <p><span class="key">没有人告诉它眼睛长什么样，这些层次是它从数据里自己学出来的</span>。</p>
+    <figure><img src="{{FIG_VISION}}" alt="神经网络分层识别人脸示意图"><figcaption>从像素到边缘，再到五官和整张脸</figcaption></figure>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>神经网络学到的是统计规律，不是常识：它能认出猫，却不知道猫会叫、有四条腿。层数多的网络在内部算些什么，人往往也看不懂。另外，想训练一个准确的图像识别系统，通常需要大量标好的图片，准备和标注数据往往是 AI 项目里最费工夫的部分。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">2 分钟</span></div>
+    <div class="quiz" data-id="d4q1" data-day="4" data-answer="b">
+      <p class="q">训练一个识别“猫还是狗”的神经网络，它<b>最前面</b>那几层最可能学到什么？</p>
+      <button class="opt" data-k="a">猫耳朵和狗鼻子的形状</button>
+      <button class="opt" data-k="b">各种方向的短边缘和色块</button>
+      <button class="opt" data-k="c">“猫”和“狗”这两个词</button>
+      <div class="explain" hidden><b>答案：短边缘和色块。</b>前面的层学最基础的视觉元素，越往后组合得越复杂。耳朵、鼻子这类部件出现在中间的层。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>选一个你关心的预测问题（比如“下个月某款商品能卖多少”），画一张简单的网络草图：输入有哪些？最后输出什么？注意，输入只能用<b>做预测那一刻</b>拿得到的信息。</p>
+    <textarea data-note="d4" placeholder="例：输入：过去 6 个月销量、下月营销预算、天气预报 → 输出：下月销量"></textarea>
+    <div class="saved" data-saved="d4"></div>
+    <details><summary>参考思路：哪些能当输入</summary><div class="in">
+      <ul>
+        <li>过去 6 个月的销量：可以</li>
+        <li>下个月的营销预算：可以，你事先就知道</li>
+        <li>下个月的天气预报：可以，预测时拿得到</li>
+        <li>下个月的<b>真实</b>天气：不可以，预测时还不知道。把它放进输入，模型在训练时看着很准，真正用起来就会失灵。</li>
+      </ul>
+    </div></details>
+  </div>
+
+  <details class="deep"><summary>想深入<span class="skip">可跳过 · 约 3 分钟</span></summary><div class="in">
+    <p><b>图片数据不够怎么办？</b>常见做法有三种：</p>
+    <ul>
+      <li>拿别人已经用大量图片训练好的模型做起点，再用你的少量数据微调。</li>
+      <li>把现有图片旋转、裁剪、调色，生成更多训练样本。</li>
+      <li>先缩小问题：识别 20 种缺陷的数据不够，就先只识别最常见的两三种。</li>
+    </ul>
+    <p style="color:var(--muted);font-size:.85rem">这部分是补充讲解，课程第二周会讲到更多相关内容。</p>
+  </div></details>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+    <button class="copy" data-prompt="我在学吴恩达《AI for Everyone》第一章，今天学了神经网络：一个神经元像一块乐高积木，很多积木叠起来就能学很复杂的 A→B；识别图片时，前面的层学边缘，后面的层学五官和整张脸。请用一个生活里的例子再给我讲一遍，不要用数学。然后看看我画的网络草图有没有问题：______。最后出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="4">完成第 4 天</button>
+  <p class="next-note" data-next="4" hidden>第一章正文学完了，去做章末小测吧。</p>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="pane day" data-pane="test" hidden>
+  <p class="kicker">章末小测 · 约 8 分钟</p>
+  <h2>第一章，你掌握了多少？</h2>
+  <p style="color:var(--muted)">5 道题，混合了这 4 天的内容。答错的题会进错题本。</p>
+
+  <div class="quiz" data-id="t1" data-day="test" data-answer="a">
+    <p class="q">1. 网站想实时判断每个访客是不是机器人。最合适的是：</p>
+    <button class="opt" data-k="a">监督学习</button>
+    <button class="opt" data-k="b">数据科学</button>
+    <button class="opt" data-k="c">目前不适合用 AI</button>
+    <div class="explain" hidden><b>答案：监督学习。</b>A = 访客的行为特征，B = 是不是机器人，是一个要实时运行的 A→B 系统。</div>
+  </div>
+  <div class="quiz" data-id="t2" data-day="test" data-answer="b">
+    <p class="q">2. 分析过去一年的销售数据，找出增长卡在哪里。最合适的是：</p>
+    <button class="opt" data-k="a">监督学习</button>
+    <button class="opt" data-k="b">数据科学</button>
+    <button class="opt" data-k="c">目前不适合用 AI</button>
+    <div class="explain" hidden><b>答案：数据科学。</b>要的是一份分析结论，不是一个自动运行的系统。</div>
+  </div>
+  <div class="quiz" data-id="t3" data-day="test" data-answer="b">
+    <p class="q">3. 有人说：“既然 AI 能从 X 光片里查出肺炎，它肯定也能写出完整的体检报告。”这个推断：</p>
+    <button class="opt" data-k="a">合理，都是看 X 光片</button>
+    <button class="opt" data-k="b">不合理，从识别跳到了推理</button>
+    <div class="explain" hidden><b>答案：不合理。</b>查肺炎是看图识别，属于感知；写完整报告要综合推理，属于认知。这正是第 3 天四个例子里的一组对比。</div>
+  </div>
+  <div class="quiz" data-id="t4" data-day="test" data-answer="c">
+    <p class="q">4. 一家公司“有十万条客户聊天记录”，想用监督学习自动识别投诉。最可能卡在哪里？</p>
+    <button class="opt" data-k="a">数据太多，电脑处理不了</button>
+    <button class="opt" data-k="b">聊天记录是文字，不算数据</button>
+    <button class="opt" data-k="c">这些记录里没有标出哪条是投诉</button>
+    <div class="explain" hidden><b>答案：没有标签。</b>监督学习需要带答案的 (A, B)。只有 A 没有 B，数据再多也用不上。</div>
+  </div>
+  <div class="quiz" data-id="t5" data-day="test" data-answer="a">
+    <p class="q">5. 神经网络识别人脸时，“眼睛长什么样”是怎么来的？</p>
+    <button class="opt" data-k="a">从大量照片里自己学出来的</button>
+    <button class="opt" data-k="b">工程师提前写好了眼睛的规则</button>
+    <button class="opt" data-k="c">它真的理解了什么是眼睛</button>
+    <div class="explain" hidden><b>答案：自己学出来的。</b>没人告诉它眼睛的样子。但它学到的是统计规律，不是真正的理解。</div>
+  </div>
+  <div class="score" id="score" hidden></div>
+</section>
+
+<!-- ============ MISTAKES ============ -->
+<section class="pane day" data-pane="mist" hidden>
+  <p class="kicker">错题本</p>
+  <h2>需要再看一眼的题</h2>
+  <p style="color:var(--muted)">答错的题和热身里“没记住”的题都会出现在这里。之后几天的热身会自动带上它们。掌握了就点“已掌握”。</p>
+  <div id="mist-list"></div>
+</section>
+
+<details class="internal"><summary>改版说明（内部对比，不对外）</summary><div class="in">
+{{INTERNAL}}
+</div></details>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY="afe-ch1-daily-v1";
+  var mem={done:{},quiz:{},recall:{},notes:{},wrong:{}};
+  var store={get:function(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}},
+             set:function(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+  var st=store.get()||mem; ["done","quiz","recall","notes","wrong"].forEach(function(k){st[k]=st[k]||{}});
+  function save(){store.set(st)}
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("show")},1800)}
+  var dayName={"1":"第 1 天","2":"第 2 天","3":"第 3 天","4":"第 4 天","test":"章末小测"};
+
+  function show(id){
+    $$(".pane").forEach(function(p){p.hidden=p.dataset.pane!==id});
+    $$(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.go===id?"true":"false")});
+    if(id==="mist")renderMist();
+    if(/^[234]$/.test(id))renderReview(id);
+    window.scrollTo(0,0);
+    try{history.replaceState(null,"","#"+id)}catch(e){}
+  }
+  function firstTodo(){for(var d=1;d<=4;d++){if(!st.done[d])return String(d)}return "test"}
+  function updateProgress(){
+    var n=0;for(var d=1;d<=4;d++)if(st.done[d])n++;
+    $("#prog-text").textContent=n+" / 4 天";
+    $("#prog-bar").style.width=(n/4*100)+"%";
+    $$(".tab").forEach(function(t){t.classList.toggle("done",!!st.done[t.dataset.go])});
+    $$(".finish").forEach(function(b){var d=b.dataset.day;if(st.done[d]){b.classList.add("is-done");b.textContent="已完成 ✓（点这里去下一步）";var nn=$('[data-next="'+d+'"]');if(nn)nn.hidden=false}});
+    var c=Object.keys(st.wrong).length;$("#mist-cnt").textContent=c?String(c):"";
+    $("#go-today").textContent=n===0?"开始第 1 天":(n<4?"继续："+dayName[firstTodo()]:"去做章末小测");
+  }
+  function addWrong(id,from,q,a){st.wrong[id]={from:from,q:q,a:a,t:Date.now()};save();updateProgress()}
+
+  // recall cards
+  function bindRecall(card){
+    var btn=$(".reveal",card),ans=$(".a",card);
+    btn.addEventListener("click",function(){ans.hidden=false;btn.hidden=true});
+    $$(".rate button",card).forEach(function(b){
+      b.addEventListener("click",function(){
+        var id=card.dataset.id;
+        $$(".rate button",card).forEach(function(x){x.classList.remove("on-ok","on-no")});
+        if(b.dataset.r==="ok"){b.classList.add("on-ok");st.recall[id]="ok";if(st.wrong[id]&&card.dataset.review!=="1"){delete st.wrong[id]}}
+        else{b.classList.add("on-no");st.recall[id]="no";
+          var aText=ans.cloneNode(true);var r=$(".rate",aText);if(r)r.remove();
+          addWrong(id,dayName[card.dataset.day]+" · 热身",$(".q",card).textContent,aText.textContent.trim())}
+        if(card.dataset.review==="1"&&b.dataset.r==="ok"){delete st.wrong[card.dataset.wid];toast("已从错题本移除")}
+        save();updateProgress();
+      });
+    });
+    var id=card.dataset.id;
+    if(st.recall[id]){ans.hidden=false;btn.hidden=true;var on=$('.rate button[data-r="'+st.recall[id]+'"]',card);if(on)on.classList.add(st.recall[id]==="ok"?"on-ok":"on-no")}
+  }
+  $$(".recall").forEach(bindRecall);
+
+  // quizzes
+  function applyQuiz(qz,k,fresh){
+    var ans=qz.dataset.answer;
+    $$(".opt",qz).forEach(function(o){o.disabled=true;if(o.dataset.k===ans)o.classList.add("right");if(o.dataset.k===k&&k!==ans)o.classList.add("wrong")});
+    $(".explain",qz).hidden=false;
+    if(fresh&&k!==ans){
+      var right=$('.opt[data-k="'+ans+'"]',qz).textContent;
+      addWrong(qz.dataset.id,dayName[qz.dataset.day]+" · 小题",$(".q",qz).textContent.replace(/^\d+\.\s*/,""),"答案："+right+"。"+$(".explain",qz).textContent.replace(/^答案：[^。]*。/,""));
+    }
+  }
+  $$(".quiz").forEach(function(qz){
+    $$(".opt",qz).forEach(function(o){o.addEventListener("click",function(){
+      st.quiz[qz.dataset.id]=o.dataset.k;save();applyQuiz(qz,o.dataset.k,true);
+      if(qz.dataset.day==="test")renderScore();
+    })});
+    var prev=st.quiz[qz.dataset.id];if(prev)applyQuiz(qz,prev,false);
+  });
+  function renderScore(){
+    var qs=$$('.quiz[data-day="test"]'),done=0,ok=0;
+    qs.forEach(function(q){var k=st.quiz[q.dataset.id];if(k){done++;if(k===q.dataset.answer)ok++}});
+    var el=$("#score");if(done<qs.length){el.hidden=true;return}
+    el.hidden=false;el.innerHTML="答对 "+ok+" / "+qs.length+"<br><span style='font-size:.9rem;font-family:var(--sans);color:var(--muted)'>"+(ok===qs.length?"第一章过关。":"错的题已放进错题本，过两天再看一遍。")+"</span>";
+  }
+  renderScore();
+
+  // notes
+  $$("textarea[data-note]").forEach(function(t){
+    var id=t.dataset.note;if(st.notes[id])t.value=st.notes[id];
+    var tm;t.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){st.notes[id]=t.value;save();var s=$('[data-saved="'+id+'"]');if(s)s.textContent="已保存在这台设备上"},400)});
+  });
+
+  // review slot: bring back mistakes from earlier days
+  function renderReview(day){
+    var slot=$('.review-slot[data-day="'+day+'"]');if(!slot)return;
+    slot.innerHTML="";
+    var items=Object.keys(st.wrong).map(function(k){return [k,st.wrong[k]]}).sort(function(a,b){return a[1].t-b[1].t});
+    var picked=items.filter(function(x){var f=x[1].from;var m=f.match(/第 (\d) 天/);return m&&Number(m[1])<Number(day)}).slice(0,2);
+    picked.forEach(function(x){
+      var c=document.createElement("div");c.className="recall";c.dataset.id="rv-"+day+"-"+x[0];c.dataset.wid=x[0];c.dataset.day=day;c.dataset.review="1";
+      c.innerHTML='<span class="tag">错题本 · 来自'+x[1].from+'</span><p class="q"></p><button class="reveal">想好了，看答案</button><div class="a" hidden><span class="txt"></span><div class="rate"><button data-r="ok">这次记得</button><button data-r="no">还没记住</button></div></div>';
+      $(".q",c).textContent=x[1].q;$(".txt",c).textContent=x[1].a;
+      slot.appendChild(c);
+      var btn=$(".reveal",c),ans=$(".a",c);
+      btn.addEventListener("click",function(){ans.hidden=false;btn.hidden=true});
+      $$(".rate button",c).forEach(function(b){b.addEventListener("click",function(){
+        $$(".rate button",c).forEach(function(y){y.classList.remove("on-ok","on-no")});
+        if(b.dataset.r==="ok"){b.classList.add("on-ok");delete st.wrong[x[0]];toast("已从错题本移除")}else{b.classList.add("on-no");toast("留在错题本里，过几天再看")}
+        save();updateProgress();
+      })});
+    });
+  }
+
+  function renderMist(){
+    var box=$("#mist-list");box.innerHTML="";
+    var keys=Object.keys(st.wrong);
+    if(!keys.length){box.innerHTML='<p class="mist-empty">还没有错题。</p>';return}
+    keys.forEach(function(k){var w=st.wrong[k];var d=document.createElement("div");d.className="mist";
+      d.innerHTML='<div class="from"></div><p class="q"></p><p class="a"></p><button class="ghost">已掌握</button>';
+      $(".from",d).textContent=w.from;$(".q",d).textContent=w.q;$(".a",d).textContent=w.a;
+      $(".ghost",d).addEventListener("click",function(){delete st.wrong[k];save();updateProgress();renderMist()});
+      box.appendChild(d)});
+  }
+
+  // copy prompt
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t)}
+    return new Promise(function(res,rej){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")?res():rej()}catch(e){rej(e)}a.remove()});
+  }
+  $$(".copy").forEach(function(b){b.addEventListener("click",function(){
+    copyText(b.dataset.prompt).then(function(){toast("已复制，把横线处换成你的情况再发给 AI")},function(){window.prompt("复制下面这段：",b.dataset.prompt)});
+  })});
+
+  // source chips
+  $$(".src").forEach(function(b){b.addEventListener("click",function(){
+    var n=b.nextElementSibling;
+    if(n&&n.classList&&n.classList.contains("src-note")){n.remove();return}
+    var s=document.createElement("span");s.className="src-note";s.textContent="原课："+b.dataset.src;b.insertAdjacentElement("afterend",s);
+  })});
+
+  // finish
+  $$(".finish").forEach(function(b){b.addEventListener("click",function(){
+    var d=b.dataset.day;
+    if(st.done[d]){show(firstTodo());return}
+    st.done[d]=Date.now();save();updateProgress();
+    toast(d==="4"?"第一章正文学完了":"第 "+d+" 天完成，明天见");
+  })});
+
+  $$(".tab").forEach(function(t){t.addEventListener("click",function(){show(t.dataset.go)})});
+  $("#go-today").addEventListener("click",function(){show(firstTodo())});
+
+  updateProgress();
+  var h=(location.hash||"").slice(1);
+  show(dayName[h]||h==="mist"||h==="home"?h:"home");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" font-family="sans-serif">
+  <rect width="640" height="420" fill="#fff"/>
+  <ellipse cx="300" cy="210" rx="285" ry="195" fill="#eaf2f8" stroke="#2e86c1" stroke-width="3"/>
+  <text x="300" y="50" font-size="24" text-anchor="middle" fill="#1b4f72" font-weight="bold">AI</text>
+  <ellipse cx="270" cy="195" rx="175" ry="125" fill="#d4efdf" stroke="#1e8449" stroke-width="3"/>
+  <text x="200" y="110" font-size="21" text-anchor="middle" fill="#145a32">机器学习</text>
+  <ellipse cx="250" cy="220" rx="90" ry="65" fill="#fdebd0" stroke="#ca6f1e" stroke-width="3"/>
+  <text x="250" y="215" font-size="19" text-anchor="middle" fill="#784212">深度学习 /</text>
+  <text x="250" y="240" font-size="19" text-anchor="middle" fill="#784212">神经网络</text>
+  <ellipse cx="465" cy="230" rx="165" ry="80" fill="none" stroke="#7d3c98" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="530" y="236" font-size="20" text-anchor="middle" fill="#5b2c6f">数据科学</text>
+  <text x="300" y="365" font-size="17" text-anchor="middle" fill="#1b4f72">其他工具：规划、知识图谱、图模型……</text>
+</svg>

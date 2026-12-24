@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="100%" role="img" aria-label="反向传播中提高目标神经元激活值的三条途径及向后汇总">
+  <rect width="640" height="230" rx="12" fill="#f8fafc"/>
+  <!-- Left: previous layer -->
+  <rect x="30" y="30" width="170" height="170" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="115" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b4b">前一层神经元</text>
+  <circle cx="70" cy="90" r="12" fill="#4f46e5"/>
+  <text x="95" y="94" font-size="13" fill="#1e293b">很亮（激活高）</text>
+  <circle cx="70" cy="135" r="12" fill="#a5b4fc"/>
+  <text x="95" y="139" font-size="13" fill="#1e293b">较暗（激活低）</text>
+  <text x="115" y="178" text-anchor="middle" font-size="12" fill="#4338ca">③ 希望正权重相连的变亮</text>
+
+  <!-- Middle: weights -->
+  <line x1="200" y1="90" x2="410" y2="115" stroke="#059669" stroke-width="4"/>
+  <line x1="200" y1="135" x2="410" y2="115" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="230" y="45" width="155" height="44" rx="8" fill="#ecfdf5" stroke="#059669"/>
+  <text x="307" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">② 调高权重</text>
+  <text x="307" y="81" text-anchor="middle" font-size="12" fill="#047857">最亮连接的权重影响最大</text>
+
+  <!-- Right: target neuron -->
+  <rect x="410" y="30" width="200" height="170" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="510" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#7c2d12">目标输出神经元（如 2）</text>
+  <circle cx="510" cy="115" r="24" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+  <text x="510" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">调高</text>
+  <text x="510" y="168" text-anchor="middle" font-size="12" fill="#9a3412">① 调高偏置 b</text>
+  <text x="510" y="186" text-anchor="middle" font-size="12" fill="#9a3412">（与其他输出神经元共同传回愿望）</text>
+
+  <!-- Backprop arrow -->
+  <path d="M 410 170 L 220 170" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+  <polygon points="220,164 206,170 220,176" fill="#dc2626"/>
+  <text x="310" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">汇总期望，向后传播</text>
+</svg>

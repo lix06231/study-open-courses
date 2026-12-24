@@ -1,0 +1,52 @@
+---
+platform: coursera
+course: Learning How to Learn
+video: Introduction to Memory
+url: https://www.coursera.org/learn/learning-how-to-learn/lecture/X7E9r/introduction-to-memory
+duration: 4:38
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:00] When I look back on my childhood, or I remember some words from Spanish or from Russian,
+[0:09] or I bring to mind one of Maxwell's equations, I'm drawing on portions of my brain involved
+[0:15] in long-term memory. But when I'm trying to hold a few ideas in mind to connect them together so I
+[0:21] can understand a concept or solve a problem, I'm using my working memory. Obviously, sometimes
+[0:28] I'll bring something from my long-term memory into my working memory so I can think about it.
+[0:33] So the two types of memory are related. There are lots of different ways to slice our understanding
+[0:40] of memory, but for this course on learning, we're going to talk about only these two
+[0:45] major memory systems, working memory and long-term memory. Working memory is the
+[0:51] part of memory that has to do with what you're immediately and consciously processing in your
+[0:56] mind. Your working memory is centered out of the prefrontal cortex, although as we'll see later,
+[1:02] there are also connections to other parts of your brain so you can access long-term memories.
+[1:08] Researchers used to think that our working memory could hold around seven items or chunks, but now
+[1:15] it's widely believed that the working memory holds only about four chunks of information. We tend to
+[1:22] automatically group memory items into chunks so it seems our working memory is bigger than it
+[1:27] actually is. Although your working memory is like a blackboard, it's not a very good blackboard. You
+[1:35] often need to keep repeating what you're trying to work with so it stays in your working memory.
+[1:41] For example, you'll sometimes repeat a phone number to yourself until you have a chance to
+[1:46] write it down. Repetitions needed so that your metabolic vampires, that is natural dissipating
+[1:54] processes, don't suck those memories away. You may find yourself shutting your eyes to keep any other
+[2:01] items from intruding into the limited slots of your working memory as you concentrate.
+[2:08] So we know that short-term memory is something like an inefficient mental blackboard. The other
+[2:15] form of memory, long-term memory, is like a storage warehouse. And just like a warehouse,
+[2:22] it's distributed over a big area. Different kinds of long-term memories are stored in different
+[2:29] regions of the brain. Research has shown that when you first try to put an item of information
+[2:36] in long-term memory, you need to revisit it at least a few times to increase the chances that
+[2:42] you'll be able to find it later when you might need it. The long-term memory storage warehouse
+[2:48] is immense. It's got room for billions of items. In fact, there can be so many items they can bury
+[2:55] each other. So it can be difficult for you to find the information you need unless you practice and
+[3:01] repeat at least a few times. Long-term memory is important because it's where you store fundamental
+[3:08] concepts and techniques that are often involved in whatever you're learning about.
+[3:13] When you encounter something new, you often use your working memory to handle it. If you want to
+[3:20] move that information into your long-term memory, it often takes time and practice. To help with this
+[3:27] process, use a technique called spaced repetition. This technique involves repeating what you're
+[3:34] trying to retain. But what you want to do is space this repetition out, repeating a new vocabulary
+[3:41] word or a problem-solving technique, for example, over a number of days. Extending your practice over
+[3:49] several days does make a difference. Research has shown that if you try to glue things into your
+[3:54] memory by repeating something 20 times in one evening, for example, it won't stick nearly as
+[4:01] well as if you practice it the same number of times over several days. This is like building
+[4:07] the brick wall we saw earlier. If you don't leave time for the mortar to dry, that is, time for the
+[4:14] synoptic connections to form and strengthen, you won't have a very good structure. And talk about
+[4:21] lasting structure. Look at this part of the Acropolis here. Thanks for learning about learning.
+[4:28] I'm Barbara Oakley.

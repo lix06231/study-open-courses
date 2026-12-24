@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Codebasics 深度学习教程 · 第 1–4、6 集 · 每日学习版</title>
+<style>
+:root{
+  --ink:#18201d; --muted:#64706b; --paper:#fbfaf6; --panel:#f0eee6; --line:#d9ddd6;
+  --accent:#146c5a; --accent-soft:#dff1ea; --warm:#9b5d27; --warm-soft:#f8eadc;
+  --bad:#a63d32; --bad-soft:#f7e3df;
+  --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  --sans:Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans)}
+button{font:inherit;color:inherit}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.1rem 5rem}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(251,250,246,.96);border-bottom:1px solid var(--line)}
+.top-in{max-width:40rem;margin:0 auto;padding:.6rem 1.1rem .55rem}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.brand{font-size:.8rem;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--ink);font-weight:700}
+.bar{height:4px;background:var(--panel);border-radius:2px;margin:.45rem 0 .5rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.1rem}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .8rem;font-size:.85rem;cursor:pointer;position:relative}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.done::after{content:"✓";margin-left:.3rem;color:var(--accent);font-weight:700}
+.tab[aria-selected="true"].done::after{color:#9fe0c9}
+.tab .cnt{display:inline-block;min-width:1.2rem;padding:0 .3rem;margin-left:.3rem;border-radius:999px;background:var(--bad);color:#fff;font-size:.72rem;line-height:1.2rem;text-align:center}
+.tab .cnt:empty{display:none}
+
+/* cover */
+.cover{padding:2.2rem 0 1.4rem;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;font-size:.74rem;margin:0}
+h1{font-family:var(--serif);font-size:1.9rem;line-height:1.3;margin:.5rem 0 .4rem;font-weight:700}
+.sub{color:var(--muted);margin:0 0 1rem;font-size:1rem}
+.how{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;font-size:.93rem}
+.how ol{margin:.3rem 0 0;padding-left:1.2rem}
+.how li{margin:.15rem 0}
+.today{display:block;width:100%;margin-top:1rem;padding:.8rem;border:0;border-radius:.6rem;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+
+/* day */
+.day{padding-top:1.6rem}
+.kicker{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.06em;margin:0}
+h2{font-family:var(--serif);font-size:1.5rem;line-height:1.35;margin:.35rem 0 .7rem}
+.goals{list-style:none;margin:0 0 1.2rem;padding:.75rem 1rem;background:var(--accent-soft);border-radius:.6rem;font-size:.93rem}
+.goals li::before{content:"学完你能 ";color:var(--accent);font-weight:700;font-size:.8rem}
+.goals li+li{margin-top:.2rem}
+.step{margin:1.6rem 0}
+.step-h{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem;margin-bottom:.6rem}
+.step-h .n{display:inline-grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.85rem}
+.step-h .t{margin-left:auto;font-weight:500;color:var(--muted);font-size:.8rem}
+h3{font-family:var(--serif);font-size:1.15rem;margin:1.5rem 0 .4rem;line-height:1.45}
+p{margin:.55rem 0}
+.lesson ul{padding-left:1.2rem;margin:.4rem 0}
+.lesson li{margin:.2rem 0}
+.extra{margin:1rem 0;padding:.75rem 1rem;background:var(--warm-soft);border-radius:.5rem;border:1px solid var(--warm);font-size:.95rem}
+.extra .lab{display:block;font-size:.74rem;font-weight:700;color:var(--warm);letter-spacing:.04em;margin-bottom:.15rem}
+.key{font-weight:700;background:linear-gradient(transparent 62%,#cfeee2 62%)}
+figure{margin:1.1rem -.3rem;padding:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem;background:#fff}
+figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.35rem}
+
+/* recall cards */
+.recall{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.6rem 0}
+.recall .q{font-weight:600;margin:0}
+.recall .tag{font-size:.72rem;color:var(--bad);font-weight:700;display:block;margin-bottom:.15rem}
+.reveal,.rate button,.opt,.copy,.finish,.ghost{cursor:pointer}
+.reveal{margin-top:.5rem;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:.4rem;padding:.3rem .75rem;font-size:.88rem}
+.recall .a{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line);font-size:.95rem}
+.rate{display:flex;gap:.5rem;margin-top:.5rem}
+.rate button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:.4rem;padding:.35rem;font-size:.88rem}
+.rate button.on-ok{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.rate button.on-no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+
+/* quiz */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.85rem 1rem;margin:.7rem 0}
+.quiz .q{font-weight:600;margin:0 0 .5rem}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:.45rem;padding:.55rem .75rem;margin:.35rem 0;font-size:.95rem;line-height:1.5}
+.opt.right{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.explain{margin-top:.5rem;font-size:.93rem;padding:.55rem .75rem;border-radius:.45rem;background:var(--panel)}
+.explain b{display:block}
+
+/* practice */
+textarea{width:100%;min-height:7rem;border:1px solid var(--line);border-radius:.5rem;padding:.7rem;font:inherit;font-size:.95rem;background:#fff;resize:vertical}
+.saved{font-size:.75rem;color:var(--muted);min-height:1.1rem}
+details{border:1px solid var(--line);border-radius:.6rem;background:#fff;margin:.7rem 0}
+details>summary{cursor:pointer;padding:.65rem 1rem;font-weight:700;font-size:.95rem;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"＋";display:inline-block;width:1.2rem;color:var(--accent)}
+details[open]>summary::before{content:"－"}
+details .in{padding:0 1rem .8rem;font-size:.95rem}
+details.deep{background:var(--panel);border-style:dashed}
+details.deep>summary .skip{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:.3rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.internal td:first-child{white-space:nowrap}
+
+/* stuck + finish */
+.stuck{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0;padding:.8rem 1rem;border-radius:.6rem;background:#fff;border:1px solid var(--line);font-size:.92rem}
+.stuck span{flex:1 1 12rem;color:var(--muted)}
+.copy{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:.45rem;padding:.4rem .8rem;font-weight:700;font-size:.88rem}
+.finish{display:block;width:100%;padding:.9rem;border:0;border-radius:.6rem;background:var(--ink);color:#fff;font-weight:800;font-size:1.02rem;margin-top:1.2rem}
+.finish.is-done{background:var(--accent)}
+.next-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.6rem}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:.45rem;padding:.35rem .8rem;font-size:.85rem}
+
+/* mistakes */
+.mist-empty{color:var(--muted);text-align:center;padding:2rem 0}
+.mist{background:#fff;border:1px solid var(--bad);border-radius:.5rem;padding:.7rem 1rem;margin:.6rem 0}
+.mist .from{font-size:.74rem;color:var(--muted)}
+.mist .q{font-weight:600;margin:.15rem 0}
+.mist .a{font-size:.93rem;margin:.25rem 0 .5rem}
+
+.score{font-family:var(--serif);font-size:1.3rem;text-align:center;margin:1rem 0;padding:1rem;background:var(--accent-soft);border-radius:.6rem}
+.internal{margin-top:3rem;border-color:var(--warm)}
+.internal>summary{color:var(--warm)}
+.toast{position:fixed;left:50%;bottom:1.5rem;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(150%);background:var(--ink);color:#fff;padding:.55rem 1rem;border-radius:.5rem;font-size:.9rem;transition:transform .25s;z-index:9}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+.term{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:1.5px dotted var(--accent);cursor:pointer;line-height:inherit}
+.term-note{display:block;list-style:none;font-size:.85rem;color:var(--ink);background:var(--accent-soft);border-radius:.35rem;margin:.3rem 0 .5rem;padding:.35rem .6rem}
+a.src{display:inline-block;background:none;border:0;padding:0 .1rem;margin-left:.35rem;font-size:.75rem;line-height:1.4;color:var(--muted);text-decoration:none;border-bottom:1px dotted #b9c2bd;vertical-align:.12em;overflow-wrap:anywhere;max-width:100%}
+.recap{margin:1.4rem 0 .4rem;padding:.85rem 1rem;border:1.5px solid var(--accent);border-radius:.6rem;background:#fff;font-size:.98rem}
+.recap b{display:block;color:var(--accent);font-size:.8rem;letter-spacing:.06em;margin-bottom:.2rem}
+.lesson ol{padding-left:1.3rem;margin:.4rem 0}
+.lesson ol li{margin:.35rem 0}
+.extra p{margin:0}
+caption{caption-side:bottom}
+.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.brand#prog-text{flex-shrink:0;font-variant-numeric:tabular-nums}
+.wrap{overflow-wrap:anywhere}
+.step-h .n,.step-h .t{flex-shrink:0}
+.tab{min-height:2.75rem}
+.tabs-hint{font-size:.75rem;color:var(--muted);margin:.15rem 0 0}
+.internal:has(.in:empty){display:none}
+@media (max-width:420px){table{table-layout:fixed}.internal td:first-child{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
+[hidden]{display:none!important}
+@media (min-width:720px){body{font-size:17.5px} h1{font-size:2.2rem}}
+@media print{.top,.stuck,.finish,.today,.copy,.reveal,.rate,.internal{display:none!important} [hidden]{display:block!important} .day{break-before:page}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <div class="top-row">
+    <div class="brand"><b>Codebasics 深度学习教程 · 第 1–4、6 集 · 每日学习版</b></div>
+    <div class="brand" id="prog-text" aria-live="polite"></div>
+  </div>
+  <div class="bar"><i id="prog-bar"></i></div>
+  <div class="tabs" role="tablist" aria-label="学习进度">
+    <button class="tab" role="tab" data-go="home" hidden>开始</button>
+    <button class="tab" role="tab" data-go="1">第 1 天</button>
+    <button class="tab" role="tab" data-go="2">第 2 天</button>
+    <button class="tab" role="tab" data-go="3">第 3 天</button>
+    <button class="tab" role="tab" data-go="4">第 4 天</button>
+    <button class="tab" role="tab" data-go="5">第 5 天</button>
+    <button class="tab" role="tab" data-go="test" hidden>章末小测</button>
+    <button class="tab" role="tab" data-go="mist" hidden>错题本<span class="cnt" id="mist-cnt"></span></button>
+  </div>
+  <p class="tabs-hint" id="tabs-hint" hidden>横滑切换学习日</p>
+</div></div>
+
+<main class="wrap">
+<section class="pane" data-pane="home">
+  <div class="cover">
+    <p class="eyebrow">Codebasics · 深度学习教程 · 中文学习版</p>
+    <h1>从一个神经元到一张神经网络</h1>
+    <p class="sub">5 天学完，每天 20 分钟左右。对应原课第 1–4、6 集，共 5 段视频，约 39 分钟。</p>
+    <div class="how">
+      <b>每天这样学</b>
+      <ol>
+        <li><b>热身</b>：第 1 天先猜一猜，之后每天回忆前一天。没记住的题会进错题本，之后几天还会再出现。</li>
+        <li><b>今天学</b>：按原课顺序讲，最后用“一句话记住”收尾。</li>
+        <li><b>马上试</b>：三道小题，做完马上看解析。</li>
+        <li><b>用到你身上</b>：拿你自己的工作或生活做一个小练习，写下的内容保存在这台设备上。</li>
+      </ol>
+      <p style="margin:.5rem 0 0;color:var(--muted);font-size:.85rem">带虚线下划线的词点一下能看解释。段落后的灰色小字是原课出处（视频名和时间），打开 YouTube 视频后拖到对应时间即可对照。棕色框是补充讲解，不是讲者的原话。原课只有英文自动字幕，人名按字幕拼写。</p>
+    </div>
+    <button class="today" id="go-today">开始今天的学习</button>
+  </div>
+</section>
+
+<!-- ============ DAY 1 ============ -->
+<section class="pane day" data-pane="1" hidden>
+  <p class="kicker">第 1 天 · 约 19 分钟</p>
+  <h2>这套课怎么学，深度学习为什么最近才火</h2>
+  <ul class="goals">
+    <li>说出跟这套课需要哪些基础、会用到哪些工具</li>
+    <li>说出讲者列举的深度学习起飞的原因，以及他认为可能最重要的那一个</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：先猜一猜<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d1w1" data-day="1">
+      <p class="q">讲者 2003 年就用 C++ 写过神经网络的反向传播算法。神经网络这么“老”，为什么最近几年才火起来？先想出两三个原因。</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>讲者讲了数据量变大、硬件进步、Python 和开源生态、云、AI 热潮。他认为<b>可能最重要的是 Python 和开源生态</b>。看看你猜中了几个。</div>
+    </div>
+    <div class="recall" data-id="d1w2" data-day="1">
+      <p class="q">想学这套深度学习课，必须先有很强的数学和统计背景吗？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>不需要。讲者的目标是没有数学、统计背景的新手也能跟下来，需要的数学概念边讲边补。但要会一点 Python、pandas 和机器学习。</div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">8 分钟</span></div>
+
+    <h3>这套课是给谁的</h3>
+    <p>讲者开宗明义：这是一套用 Python 讲的深度学习教程，面向完全的初学者，不需要任何深度学习背景。需要的是会一点 Python、pandas 和机器学习，他建议这样准备：<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="第 1 集 Introduction" data-t="0:00" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a></p>
+    <ul>
+      <li>Python：跟他的 Python 播放列表学前 16 个视频。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="第 1 集 Introduction" data-t="0:16" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a></li>
+      <li>pandas：大概学前 9 个视频，弄清用 pandas 清洗数据的流程。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="第 1 集 Introduction" data-t="0:24" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a></li>
+      <li>机器学习：学他机器学习播放列表里的一部分教程，比如 SVM、决策树、线性回归；列表里的项目不做也可以。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="第 1 集 Introduction" data-t="0:32" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a></li>
+    </ul>
+    <p>工具方面，他会用 Keras 和 TensorFlow，可能也会用 PyTorch，但还不确定。他说深度学习偏重数学和统计，很多人跟不上；他的目标是让没有数学或统计背景的新手也能跟下来，写出深度学习程序，需要的数学概念会在后面逐步讲。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="第 1 集 Introduction" data-t="1:21" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a></p>
+    <p>他还提到，NVIDIA 免费送了他一块 Titan RTX <button class="term" data-def="图形处理器，原本用来处理图像，擅长同时做大量简单计算，所以常用来跑深度学习。">GPU</button>，价值 2,500 美元。他说做比较重的深度学习任务就得用 GPU；但他也说，你可能用不着这些，用自己的笔记本也能跑。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="第 1 集 Introduction" data-t="2:23" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a></p>
+
+    <h3>神经网络早就有了，为什么最近才火</h3>
+    <p>讲者 2003 年就用 C++ 实现过<button class="term" data-def="训练神经网络的一种算法：算出结果和正确答案的差距，再从后往前把这个误差传回去，调整网络里的数值。第 4 天会用考拉的例子讲它的思路。">反向传播</button>算法，那是他大学最后一年的项目。神经网络的概念已经存在很多年，那为什么最近几年深度学习才这么火？他讲了几个原因。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="第 2 集 Why deep learning is becoming so popular" data-t="0:00" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <p>原因一：数据量变大了。现在企业普遍用软件管理业务，还有手机 App，几年前并不是这样，于是业务交易数据越来越多；社交媒体上很多人发内容、照片、表达喜欢和不喜欢，这些数据的增长让 Twitter 情感分析这类有意思的事成为可能。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="第 2 集 Why deep learning is becoming so popular" data-t="0:15" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <p>讲者说，数据量越大，深度学习效果越好；需要大量数据，是神经网络背后的一般原则。既然业务数据和个人数据都在增长，现在做深度学习就说得通了。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="第 2 集 Why deep learning is becoming so popular" data-t="1:03" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <p>原因二：硬件进步了。2003 年他的笔记本只有 500MB 内存，甚至更少，一个深度学习任务要跑几个小时；现在同样的任务，他的电脑几秒钟就能跑完。还出现了专用硬件：GPU 和 TPU。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="第 2 集 Why deep learning is becoming so popular" data-t="1:20" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <p>讲者曾在 NVIDIA 工作，见证了 GPU 的演进。他说 GPU 擅长并行计算，深度学习正适合这种计算；TPU 是 Google 最近开始造的，也能用来跑深度学习。这些硬件进步让像你我这样的普通人也能在本地电脑或云上跑深度学习任务。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="第 2 集 Why deep learning is becoming so popular" data-t="1:50" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>TPU 的官方全称是 Tensor Processing Unit（张量处理单元），讲者口头说成了 “tensorflow processing unit”。</div>
+    <p>原因三：Python 和开源生态。讲者说这<span class="key">可能是最重要的原因</span>。2003 年他用 C++ 做深度学习，C++ 难写，得是软件工程师才行；Python 很容易学，用他的话说“五年级学生都能学”。现在很多有数学或统计背景、但不会编程的人，几天就能学会 Python，写出深度学习程序，这在以前不可能。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="第 2 集 Why deep learning is becoming so popular" data-t="2:36" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <p>开源生态的另一部分是深度学习<button class="term" data-def="写深度学习程序用的现成工具库，常用的计算都已经写好，直接调用即可。">框架</button>：PyTorch 来自 Facebook，TensorFlow 来自 Google，都能免费装在自己的电脑上，用来写神经网络程序。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="第 2 集 Why deep learning is becoming so popular" data-t="3:33" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <p>讲者接着讲了另一个原因：云。没有 GPU 或 TPU，可以在云上租服务器跑深度学习任务，不用花很多钱买硬件。所以入门门槛整体在降低，无论是成本还是学习难度。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="第 2 集 Why deep learning is becoming so popular" data-t="3:57" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <p>最后是 AI 热潮：每家公司都想做 AI，Google 宣布从“移动优先”转向“AI 优先”。讲者说，不做机器学习或 AI 就有点落后了，大多数企业高管都想往这方面投钱，这又进一步加快了深度学习的发展。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="第 2 集 Why deep learning is becoming so popular" data-t="4:36" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>讲者明确编了号的只有前三个原因（数据、硬件、Python 与开源生态）；云和 AI 热潮是他接着补充的。</div>
+
+    <div class="recap"><b>一句话记住</b>神经网络不是新东西；数据多了、硬件强了、Python 和开源框架让门槛变低（讲者认为这条可能最重要），再加上云和 AI 热潮，深度学习才在最近几年起飞。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d1q1" data-day="1" data-answer="c">
+      <p class="q">讲者说，深度学习起飞的原因里，哪一个“可能是最重要的”？</p>
+      <button class="opt" data-k="a">数据量增长</button>
+      <button class="opt" data-k="b">GPU 和 TPU 等硬件进步</button>
+      <button class="opt" data-k="c">Python 和开源生态</button>
+      <div class="explain" hidden><b>答案：Python 和开源生态。</b>数据和硬件分别是他说的第一、第二个原因，但他说“可能最重要”的是第三个：Python 好学，框架免费，不会编程的人几天也能上手。</div>
+    </div>
+    <div class="quiz" data-id="d1q2" data-day="1" data-answer="a">
+      <p class="q">讲者为什么说 GPU 适合深度学习？</p>
+      <button class="opt" data-k="a">GPU 擅长并行计算，深度学习正适合这种计算</button>
+      <button class="opt" data-k="b">GPU 的内存一定比电脑内存大</button>
+      <button class="opt" data-k="c">只有 GPU 能运行 Python</button>
+      <div class="explain" hidden><b>答案：擅长并行计算。</b>讲者原话的意思是：要并行计算时 GPU 很好用，而深度学习正适合并行。</div>
+    </div>
+    <div class="quiz" data-id="d1q3" data-day="1" data-answer="b">
+      <p class="q">按讲者的说法，跟这套课必须先买一块高端 GPU 吗？</p>
+      <button class="opt" data-k="a">必须，否则跑不动</button>
+      <button class="opt" data-k="b">不必，用笔记本也能跑；做比较重的深度学习任务才需要 GPU</button>
+      <button class="opt" data-k="c">不必，因为课程全部在云上运行</button>
+      <div class="explain" hidden><b>答案：不必。</b>他说需要的是一台还不错的电脑，笔记本也能跑；比较重的任务才要用 GPU。云是第 2 集讲的另一回事：没有 GPU 时可以租云服务器。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>给自己做一张起步清单：讲者要求的三样基础（Python、pandas、机器学习），每样给自己打 0–2 分，写下分数最低的那样准备怎么补。再写一个你身边“数据越来越多”的地方。</p>
+    <textarea data-note="d1" placeholder="例：Python 1 分，pandas 0 分，机器学习 1 分。先补 pandas：这周学完前 9 个视频。数据越来越多的地方：公司的客服聊天记录，每天几百条。"></textarea>
+    <div class="saved" data-saved="d1"></div>
+    <details><summary>参考思路</summary><div class="in">
+      <ul>
+        <li>打分标准可以简单些：0 = 没碰过，1 = 跟着教程能写，2 = 能独立完成小任务。</li>
+        <li>“数据越来越多”的地方，可以对照讲者举的两类：业务数据（订单、交易、App 使用记录）和社交数据（帖子、照片、点赞）。</li>
+      </ul>
+    </div></details>
+  </div>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI，让它用你的例子再讲一遍。</span>
+    <button class="copy" data-prompt="我在学 Codebasics 的深度学习入门课。今天学了：深度学习这几年起飞的原因——数据量变大、GPU/TPU 等硬件进步、Python 和开源框架（讲者认为可能最重要）、云、AI 热潮。我的背景是：______。请用我熟悉的领域举例，解释这几个原因分别是怎么降低深度学习门槛的，最后出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="1">完成第 1 天</button>
+  <p class="next-note" data-next="1" hidden>明天学：从“年龄 → 会不会买保险”出发，看懂 sigmoid 函数。</p>
+</section>
+
+<!-- ============ DAY 2 ============ -->
+<section class="pane day" data-pane="2" hidden>
+  <p class="kicker">第 2 天 · 约 19 分钟</p>
+  <h2>从一条直线到 S 形曲线</h2>
+  <ul class="goals">
+    <li>说出线性回归做这个分类时遇到的问题</li>
+    <li>说出 sigmoid 函数做了什么，以及 0.5 分界的作用</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 1 天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="2"></div>
+    <div class="recall" data-id="d2w1" data-day="2">
+      <p class="q">讲者认为深度学习起飞“可能最重要”的原因是什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>Python 和开源生态：Python 好学，PyTorch、TensorFlow 这些框架可以免费装。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d2w2" data-day="2">
+      <p class="q">讲者明确编了号的前三个原因是哪三个？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>数据量增长、硬件进步（GPU、TPU）、Python 和开源生态。之后他又补充了云和 AI 热潮。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>一个二分类问题</h3>
+    <p>这一集讲单个神经元背后的理论。用的数据集很简单：每个人的年龄，以及这个人有没有保险。目标是做一个函数，给出年龄，预测这个人会不会买保险。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="0:00" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>输入是年龄，输出只有 0 或 1：0 表示不会买，1 表示可能会买。讲者说这就是一个<button class="term" data-def="输出只有两种结果的预测问题，比如买或不买、是不是垃圾邮件，通常记作 0 和 1。">二分类</button>问题。可以用<button class="term" data-def="一种用于分类问题的算法。今天和明天会看到，它其实就是“先画直线，再套 sigmoid”两步。">逻辑回归</button>来解，它是一种可以用于分类问题的算法；讲者的逻辑回归教程是这一集的先修，不看也行，他会再讲一遍理论。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="0:18" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+
+    <h3>先试试用一条直线</h3>
+    <p>把数据画成散点图：横轴是年龄，纵轴是 0 和 1，0 表示没有保险，1 表示有保险。用线性回归可以画一条<button class="term" data-def="不可能有一条直线穿过所有点时，按某种标准找到的离这些点整体最近的那条线。">最佳拟合线</button>：一条直线不可能穿过所有点，所以要找一条最合适的。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="1:19" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>这条线就是预测函数。比如想知道一位 85 岁的奶奶会不会买保险：在横轴 85 处，线上的值大于 1。规定 0.5 及以上算会买、以下算不会买，就得到一条分界；从坐标轴上看，大约 42 岁开始买保险。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="2:24" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>讲者说，对这个问题，线性回归其实效果很好，但有一个问题：如果数据里有离群点，比如有几位年纪很大、也有保险的人，最佳拟合线就会变成另一条。再用 0.5 分界，门槛就成了 48 岁及以上才买，原来一些有保险的人被判成了不需要保险，分错了。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="3:17" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+
+    <h3>换成 S 形曲线</h3>
+    <p>如果能画一条 S 形的线，分界时就不会把那些点分错。当然还会有个别离群点分不对，讲者说这没关系：机器学习做的就是找一个最好的猜测函数，不一定完美，对大多数数据点有效就行。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="4:11" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>这条像字母 S 的曲线叫 sigmoid 函数，也叫 logit 函数。讲者特意说，别被数学名词吓到，它是个很简单的函数，公式是 1 / (1 + e<sup>−z</sup>)。其中 e 是欧拉数，约 2.71，就像 π 一样，是一个常数。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="4:42" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>严格地说，数学上 logit 是 sigmoid 的反函数。课程这里把两个名字并列，跟着课程理解“S 形曲线”就行。</div>
+    <p>这个函数做的事就是把输入 z 转到 0 到 1 的范围。代入 200 这样的大正数，e<sup>−z</sup> 变得非常小，1 除以一个略大于 1 的数，结果接近 1；代入负数，那一项会变得很大，结果趋近 0。往正方向超过某个点就被“封顶”到 1，往负方向超过某个点就到 0。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="5:40" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgMzAwIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiI+CjxyZWN0IHdpZHRoPSI1NjAiIGhlaWdodD0iMzAwIiBmaWxsPSIjZmZmIi8+CjxsaW5lIHgxPSI2MCIgeTE9IjI1MCIgeDI9IjUzMCIgeTI9IjI1MCIgc3Ryb2tlPSIjMTgyMDFkIi8+CjxsaW5lIHgxPSIyOTUuMCIgeTE9IjI1MCIgeDI9IjI5NS4wIiB5Mj0iMzAiIHN0cm9rZT0iI2Q5ZGRkNiIvPgo8bGluZSB4MT0iNjAiIHkxPSI0MCIgeDI9IjUzMCIgeTI9IjQwIiBzdHJva2U9IiNkOWRkZDYiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIvPgo8bGluZSB4MT0iNjAiIHkxPSIxNDUuMCIgeDI9IjUzMCIgeTI9IjE0NS4wIiBzdHJva2U9IiM5YjVkMjciIHN0cm9rZS1kYXNoYXJyYXk9IjYgNSIvPgo8cG9seWxpbmUgcG9pbnRzPSI2MC4wLDI0OS41IDYzLjksMjQ5LjQgNjcuOCwyNDkuNCA3MS44LDI0OS4zIDc1LjcsMjQ5LjIgNzkuNiwyNDkuMSA4My41LDI0OS4xIDg3LjQsMjQ5LjAgOTEuMywyNDguOCA5NS4zLDI0OC43IDk5LjIsMjQ4LjYgMTAzLjEsMjQ4LjQgMTA3LjAsMjQ4LjMgMTEwLjksMjQ4LjEgMTE0LjgsMjQ3LjkgMTE4LjgsMjQ3LjcgMTIyLjcsMjQ3LjUgMTI2LjYsMjQ3LjIgMTMwLjUsMjQ2LjkgMTM0LjQsMjQ2LjYgMTM4LjMsMjQ2LjIgMTQyLjIsMjQ1LjggMTQ2LjIsMjQ1LjQgMTUwLjEsMjQ0LjkgMTU0LjAsMjQ0LjQgMTU3LjksMjQzLjggMTYxLjgsMjQzLjIgMTY1LjgsMjQyLjUgMTY5LjcsMjQxLjggMTczLjYsMjQwLjkgMTc3LjUsMjQwLjAgMTgxLjQsMjM5LjAgMTg1LjMsMjM4LjAgMTg5LjIsMjM2LjggMTkzLjIsMjM1LjUgMTk3LjEsMjM0LjEgMjAxLjAsMjMyLjUgMjA0LjksMjMwLjkgMjA4LjgsMjI5LjEgMjEyLjgsMjI3LjEgMjE2LjcsMjI1LjAgMjIwLjYsMjIyLjcgMjI0LjUsMjIwLjIgMjI4LjQsMjE3LjYgMjMyLjMsMjE0LjcgMjM2LjIsMjExLjcgMjQwLjIsMjA4LjUgMjQ0LjEsMjA1LjAgMjQ4LjAsMjAxLjQgMjUxLjksMTk3LjYgMjU1LjgsMTkzLjUgMjU5LjgsMTg5LjMgMjYzLjcsMTg0LjkgMjY3LjYsMTgwLjMgMjcxLjUsMTc1LjYgMjc1LjQsMTcwLjcgMjc5LjMsMTY1LjcgMjgzLjIsMTYwLjYgMjg3LjIsMTU1LjUgMjkxLjEsMTUwLjIgMjk1LjAsMTQ1LjAgMjk4LjksMTM5LjggMzAyLjgsMTM0LjUgMzA2LjgsMTI5LjQgMzEwLjcsMTI0LjMgMzE0LjYsMTE5LjMgMzE4LjUsMTE0LjQgMzIyLjQsMTA5LjcgMzI2LjMsMTA1LjEgMzMwLjMsMTAwLjcgMzM0LjIsOTYuNSAzMzguMSw5Mi40IDM0Mi4wLDg4LjYgMzQ1LjksODUuMCAzNDkuOCw4MS41IDM1My44LDc4LjMgMzU3LjcsNzUuMyAzNjEuNiw3Mi40IDM2NS41LDY5LjggMzY5LjQsNjcuMyAzNzMuMyw2NS4wIDM3Ny4yLDYyLjkgMzgxLjIsNjAuOSAzODUuMSw1OS4xIDM4OS4wLDU3LjUgMzkyLjksNTUuOSAzOTYuOCw1NC41IDQwMC44LDUzLjIgNDA0LjcsNTIuMCA0MDguNiw1MS4wIDQxMi41LDUwLjAgNDE2LjQsNDkuMSA0MjAuMyw0OC4yIDQyNC4yLDQ3LjUgNDI4LjIsNDYuOCA0MzIuMSw0Ni4yIDQzNi4wLDQ1LjYgNDM5LjksNDUuMSA0NDMuOCw0NC42IDQ0Ny44LDQ0LjIgNDUxLjcsNDMuOCA0NTUuNiw0My40IDQ1OS41LDQzLjEgNDYzLjQsNDIuOCA0NjcuMyw0Mi41IDQ3MS4yLDQyLjMgNDc1LjIsNDIuMSA0NzkuMSw0MS45IDQ4My4wLDQxLjcgNDg2LjksNDEuNiA0OTAuOCw0MS40IDQ5NC43LDQxLjMgNDk4LjcsNDEuMiA1MDIuNiw0MS4wIDUwNi41LDQwLjkgNTEwLjQsNDAuOSA1MTQuMyw0MC44IDUxOC4yLDQwLjcgNTIyLjIsNDAuNiA1MjYuMSw0MC42IDUzMC4wLDQwLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0NmM1YSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KPHRleHQgeD0iNTIiIHk9IjI1NSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzE4MjAxZCI+MDwvdGV4dD4KPHRleHQgeD0iNTIiIHk9IjQ1IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMTgyMDFkIj4xPC90ZXh0Pgo8dGV4dCB4PSI1MiIgeT0iMTUwLjAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM5YjVkMjciPjAuNTwvdGV4dD4KPHRleHQgeD0iNTI2IiB5PSIxMzcuMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzliNWQyNyI+4omlIDAuNSDorrDkuLogMe+8jCZsdDsgMC41IOiusOS4uiAwPC90ZXh0Pgo8dGV4dCB4PSI1MzAiIHk9IjI3NCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzY0NzA2YiI+6L6T5YWlIHog4oaSPC90ZXh0Pgo8dGV4dCB4PSIzMDEuMCIgeT0iMjc0IiBmb250LXNpemU9IjE1IiBmaWxsPSIjNjQ3MDZiIj4wPC90ZXh0Pgo8dGV4dCB4PSI2NiIgeT0iMjc0IiBmb250LXNpemU9IjE1IiBmaWxsPSIjNjQ3MDZiIj7otJ/mlbDlvojlpKcg4oaSIOi2i+i/kSAwPC90ZXh0Pgo8dGV4dCB4PSI1MjYiIHk9Ijg2LjE5OTk5OTk5OTk5OTk5IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjE1IiBmaWxsPSIjNjQ3MDZiIj7mraPmlbDlvojlpKcg4oaSIOaOpei/kSAxPC90ZXh0Pgo8dGV4dCB4PSI2NiIgeT0iMjYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNDZjNWEiPnNpZ21vaWTvvJoxIC8gKDEgKyBlXijiiJJ6KSk8L3RleHQ+Cjwvc3ZnPg==" alt="sigmoid S 形曲线示意"><figcaption>sigmoid 曲线：任何输入都被转到 0 到 1 之间，再用 0.5 分界</figcaption></figure>
+
+    <h3>两步走</h3>
+    <p>为什么需要 sigmoid？讲者把整个过程拆成两步：第一步仍然用线性回归画直线 y = mx + b，x 是年龄，b 是<button class="term" data-def="bias，方程里那个不跟输入相乘的常数项，相当于直线的截距。">偏置</button>；第二步把第一步的输出 y 送进 sigmoid，直线就变成 S 形曲线，更适合分类。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="6:54" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>分类问题只关心 0 和 1。回想回归问题：比如预测房价，输入卧室数、面积等，输出的是连续的值，比如 40 万或 50 万美元；分类则是 0 或 1、是不是垃圾邮件这样的类别。sigmoid 正是为此而用：把任何值转到 0 到 1，之后小于 0.5 算 0，大于 0.5 算 1，就能做分类了。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="8:05" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>sigmoid 输出的是 0 到 1 之间的数，比如 0.48、0.57；“算 0 还是算 1”是接着用 0.5 这条线切出来的，不是 sigmoid 自己给的。</div>
+
+    <div class="recap"><b>一句话记住</b>线性回归的直线容易被离群点带偏；把直线的输出再送进 sigmoid，得到 0 到 1 之间的数，用 0.5 一分，就能做分类。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d2q1" data-day="2" data-answer="b">
+      <p class="q">讲者说用线性回归直线做这个分类，问题出在哪？</p>
+      <button class="opt" data-k="a">数据点太少，画不出直线</button>
+      <button class="opt" data-k="b">有离群点时直线被带偏，分界从约 42 岁变成 48 岁，一些人被分错</button>
+      <button class="opt" data-k="c">线性回归不能处理年龄这样的数字</button>
+      <div class="explain" hidden><b>答案：离群点把直线带偏。</b>讲者说没有离群点时线性回归效果其实很好；加上几位年纪很大、有保险的人，分界就移到了 48 岁。</div>
+    </div>
+    <div class="quiz" data-id="d2q2" data-day="2" data-answer="a">
+      <p class="q">sigmoid 函数做的事是什么？</p>
+      <button class="opt" data-k="a">把任何输入转成 0 到 1 之间的数</button>
+      <button class="opt" data-k="b">把输入四舍五入成 0 或 1</button>
+      <button class="opt" data-k="c">把输入变成正数</button>
+      <div class="explain" hidden><b>答案：转到 0 到 1 之间。</b>大正数接近 1，负数趋近 0。最后判成 0 还是 1，靠的是再用 0.5 分界。</div>
+    </div>
+    <div class="quiz" data-id="d2q3" data-day="2" data-answer="b">
+      <p class="q">讲者拆的两步，顺序是哪样？</p>
+      <button class="opt" data-k="a">先套 sigmoid，再画直线</button>
+      <button class="opt" data-k="b">先用线性回归算 y = mx + b，再把 y 送进 sigmoid</button>
+      <button class="opt" data-k="c">先用 0.5 分界，再画直线</button>
+      <div class="explain" hidden><b>答案：先直线，后 sigmoid。</b>sigmoid 处理的是第一步算出来的 y。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">5 分钟</span></div>
+    <p>在你的工作或生活里找一个二分类问题，写下：输入是什么，输出的 0 和 1 各代表什么，0.5 分界在这里意味着什么。再想一想：数据里可能有什么“离群点”？</p>
+    <textarea data-note="d2" placeholder="例：输入 = 会员上次消费距今多少天；1 = 下个月会续费，0 = 不会。0.5 分界：模型算出 0.5 以上就当作会续费。离群点：长期不来、但每年固定续费一次的老会员。"></textarea>
+    <div class="saved" data-saved="d2"></div>
+    <details><summary>参考思路</summary><div class="in">
+      <p>讲者的例子是“年龄 → 会不会买保险”，离群点是几位年纪很大但有保险的人。你的例子里，离群点通常是“少数、但数值特别极端”的那几条记录。</p>
+    </div></details>
+  </div>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI，让它用你的例子再讲一遍。</span>
+    <button class="copy" data-prompt="我在学 Codebasics 的深度学习入门课。今天学了：用年龄预测会不会买保险是二分类问题；线性回归画直线会被离群点带偏；sigmoid 函数 1/(1+e^(-z)) 把任何值转到 0 到 1，再用 0.5 分界做分类。请用我身边的例子（______）讲一遍这两步，并出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="2">完成第 2 天</button>
+  <p class="next-note" data-next="2" hidden>明天学：把两步合起来，就是一个神经元。</p>
+</section>
+
+<!-- ============ DAY 3 ============ -->
+<section class="pane day" data-pane="3" hidden>
+  <p class="kicker">第 3 天 · 约 20 分钟</p>
+  <h2>逻辑回归就是一个神经元</h2>
+  <ul class="goals">
+    <li>说出一个神经元的两部分</li>
+    <li>分清特征、权重和偏置</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 2 天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="3"></div>
+    <div class="recall" data-id="d3w1" data-day="3">
+      <p class="q">sigmoid 函数把输入变成什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>0 到 1 之间的数：大正数接近 1，负数趋近 0。再用 0.5 分界，就能做分类。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d3w2" data-day="3">
+      <p class="q">为什么讲者觉得线性回归的直线不够好？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>数据里有几位年纪很大、有保险的离群点时，直线被带偏，分界从约 42 岁变成 48 岁，一些人被分错。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>真实的数字</h3>
+    <p>用线性回归解这个方程，其实就是求出 m 和 b。在这个保险数据集上，m = 0.042，b = −1.53。讲者强调这些数字不是随便写的：他的逻辑回归教程里算出的系数是 0.0415，截距是 −1.527，四舍五入就是这两个数。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="9:11" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>两步合起来，第一步用 m 和 b 算出 y，第二步把 y 送进 sigmoid，这就是逻辑回归。把年龄 35 代进去，算出来是 0.48，小于 0.5，表示这个人不会买保险，所以讲者用了红色；年龄 43 算出来是 0.57，大于 0.5，表示会买。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="10:17" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>自己按公式算一遍：35 岁，第一步 y = 0.042 × 35 − 1.53 = −0.06，第二步 1 / (1 + e<sup>0.06</sup>) ≈ 0.485；43 岁，y ≈ 0.28，sigmoid 后 ≈ 0.57。所以 0.48 和 0.57 都是两步做完后的结果。字幕里没有逐步说明，这是按公式推算的。</div>
+
+    <h3>这已经是一个神经元</h3>
+    <p>讲者说，这看起来已经像一个神经元了：图里那个圆圈就是神经元。神经元有两部分，第一部分是线性方程，第二部分是<button class="term" data-def="神经元的第二部分，把第一部分算出的数转换一下再输出。这一集用的是 sigmoid。">激活函数</button>，这里的激活函数就是 sigmoid。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="11:28" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>“激活”是什么意思？讲者用家里的 LED 灯打比方：灯被激活就亮，没被激活就灭，0、1、0、1。sigmoid 也是这样，把任何值转到 0 到 1 之间，于是可以分类。所以，逻辑回归可以看作一个单独的神经元。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="11:51" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+
+    <h3>不止一个特征</h3>
+    <p>到目前为止只用了一个特征。在机器学习的术语里，年龄叫<button class="term" data-def="拿来做预测的输入信息，比如年龄、收入。">特征</button>，也叫输入参数或自变量；这个人会不会买保险，叫因变量。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="12:25" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>现实中可以有多个因素，比如年龄、收入和教育程度：收入高的人可能会买保险；完全没受过教育、没有健康意识的人可能不买。有了这三个特征，方程就变成三项。讲者说明，这个例子里的数字是他随手写的，没有做任何计算。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="12:47" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>通用写法是 w1·x1 + w2·x2 + w3·x3 + b：x1、x2、x3 是数据集的特征；w1、w2、w3 这些常数叫<button class="term" data-def="每个特征前面乘的那个数，决定这个特征对结果的影响有多大。">权重</button>；b 还是偏置。特征可能是 3 个，也可能是 5 个、10 个、100 个，所以数学上写成把所有 w<sub>i</sub>·x<sub>i</sub> 加起来再加 b，得到 y。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="13:39" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NjAgMzAwIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiI+CjxyZWN0IHdpZHRoPSI2NjAiIGhlaWdodD0iMzAwIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjEwIiB5PSI1NSIgd2lkdGg9IjExMiIgaGVpZ2h0PSI0MCIgcng9IjgiIGZpbGw9IiNkZmYxZWEiIHN0cm9rZT0iIzE0NmM1YSIvPgo8dGV4dCB4PSI2NiIgeT0iODEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMxODIwMWQiPngxIOW5tOm+hDwvdGV4dD4KPGxpbmUgeDE9IjEyMiIgeTE9Ijc1IiB4Mj0iMjQzIiB5Mj0iMTE2LjI1IiBzdHJva2U9IiMxODIwMWQiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjE4MS4wIiB5PSI4Ny42MjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM5YjVkMjciPncxPC90ZXh0Pgo8cmVjdCB4PSIxMCIgeT0iMTMwIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iI2RmZjFlYSIgc3Ryb2tlPSIjMTQ2YzVhIi8+Cjx0ZXh0IHg9IjY2IiB5PSIxNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMxODIwMWQiPngyIOaUtuWFpTwvdGV4dD4KPGxpbmUgeDE9IjEyMiIgeTE9IjE1MCIgeDI9IjI0MyIgeTI9IjE1MC4wIiBzdHJva2U9IiMxODIwMWQiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjE4MS4wIiB5PSIxNDIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzliNWQyNyI+dzI8L3RleHQ+CjxyZWN0IHg9IjEwIiB5PSIyMDUiIHdpZHRoPSIxMTIiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjZGZmMWVhIiBzdHJva2U9IiMxNDZjNWEiLz4KPHRleHQgeD0iNjYiIHk9IjIzMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzE4MjAxZCI+eDMg5pWZ6IKyPC90ZXh0Pgo8bGluZSB4MT0iMTIyIiB5MT0iMjI1IiB4Mj0iMjQzIiB5Mj0iMTgzLjc1IiBzdHJva2U9IiMxODIwMWQiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjE4MS4wIiB5PSIxOTYuMzc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjOWI1ZDI3Ij53MzwvdGV4dD4KPGNpcmNsZSBjeD0iMzIwIiBjeT0iMTUwIiByPSI4MCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTQ2YzVhIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8bGluZSB4MT0iMzIwIiB5MT0iNzgiIHgyPSIzMjAiIHkyPSIyMjIiIHN0cm9rZT0iI2Q5ZGRkNiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMjgyIiB5PSIxNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMxODIwMWQiPs6jIHfhtaJ44bWiPC90ZXh0Pgo8dGV4dCB4PSIyODIiIHk9IjE3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzE4MjAxZCI+KyBiPC90ZXh0Pgo8dGV4dCB4PSIzNjAiIHk9IjE1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzE4MjAxZCI+c2lnbW9pZDwvdGV4dD4KPHRleHQgeD0iMzEyIiB5PSIyNTYiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiM2NDcwNmIiPuKRoCDnur/mgKfpg6jliIY8L3RleHQ+Cjx0ZXh0IHg9IjMyOCIgeT0iMjU2IiBmb250LXNpemU9IjE1IiBmaWxsPSIjNjQ3MDZiIj7ikaEg5r+A5rS75Ye95pWwPC90ZXh0Pgo8bGluZSB4MT0iNDAwIiB5MT0iMTUwIiB4Mj0iNDQ4IiB5Mj0iMTUwIiBzdHJva2U9IiMxODIwMWQiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjxwb2x5Z29uIHBvaW50cz0iNDQ4LDE0NCA0NjAsMTUwIDQ0OCwxNTYiIGZpbGw9IiMxODIwMWQiLz4KPHRleHQgeD0iNDY4IiB5PSIxMjAiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNDZjNWEiPjAg5YiwIDEg5LmL6Ze0PC90ZXh0Pgo8dGV4dCB4PSI0NjgiIHk9IjE1MiIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzE4MjAxZCI+4omlIDAuNe+8mua/gOa0uzwvdGV4dD4KPHRleHQgeD0iNDY4IiB5PSIxNzQiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxODIwMWQiPu+8iOS8muS5sO+8iTwvdGV4dD4KPHRleHQgeD0iNDY4IiB5PSIyMDIiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxODIwMWQiPiZsdDsgMC4177ya5pyq5r+A5rS7PC90ZXh0Pgo8dGV4dCB4PSIxMCIgeT0iMjYiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiM2NDcwNmIiPueJueW+ge+8iOi+k+WFpe+8iTwvdGV4dD4KPHRleHQgeD0iMTgxLjAiIHk9IjI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmaWxsPSIjOWI1ZDI3Ij7mnYPph408L3RleHQ+Cjx0ZXh0IHg9IjMyMCIgeT0iMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxNDZjNWEiPuS4gOS4quelnue7j+WFgzwvdGV4dD4KPC9zdmc+" alt="单个神经元示意：特征乘权重求和加偏置，再经过 sigmoid"><figcaption>一个神经元：特征乘权重相加（加偏置），再经过激活函数 sigmoid</figcaption></figure>
+    <p>换成神经网络的画法：中间是单个神经元；输入是年龄、收入、教育这些特征，记作 x1、x2、x3；连线上是权重 w1、w2、w3。神经元先算 w1·x1 + w2·x2 + w3·x3，再用激活函数 sigmoid 把结果转到 0 到 1 之间。结果大于等于 0.5 就是“是”，神经元被激活；小于 0.5，神经元没有被激活。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="14:36" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>讲者的结论：神经元其实很简单，懂逻辑回归就已经懂了它。这一集只讲单个神经元，之后会讲更多数学和理论，并用 TensorFlow 写 Python 代码，搭出这个单神经元网络来做预测。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="第 3 集 What is a neuron" data-t="15:38" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>一个神经元 = 线性部分（特征乘权重相加，再加偏置）＋ 激活函数（这里是 sigmoid）；逻辑回归就是一个神经元。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d3q1" data-day="3" data-answer="b">
+      <p class="q">在 w1·x1 + w2·x2 + w3·x3 + b 里，年龄、收入、教育对应哪一部分？</p>
+      <button class="opt" data-k="a">权重 w1、w2、w3</button>
+      <button class="opt" data-k="b">特征 x1、x2、x3</button>
+      <button class="opt" data-k="c">偏置 b</button>
+      <div class="explain" hidden><b>答案：特征 x。</b>特征是输入信息；权重是乘在特征前面的常数；偏置 b 是最后加上的常数。</div>
+    </div>
+    <div class="quiz" data-id="d3q2" data-day="3" data-answer="a">
+      <p class="q">讲者说一个神经元由哪两部分组成？</p>
+      <button class="opt" data-k="a">线性方程 + 激活函数</button>
+      <button class="opt" data-k="b">输入层 + 输出层</button>
+      <button class="opt" data-k="c">权重 + 数据集</button>
+      <div class="explain" hidden><b>答案：线性方程 + 激活函数。</b>这一集的激活函数是 sigmoid。“输入层、输出层”是第 4 天讲的多个神经元组成网络时的说法。</div>
+    </div>
+    <div class="quiz" data-id="d3q3" data-day="3" data-answer="b">
+      <p class="q">年龄 35 的人两步算完得到 0.48，结论是什么？</p>
+      <button class="opt" data-k="a">会买，因为已经很接近 0.5</button>
+      <button class="opt" data-k="b">不会买，因为小于 0.5</button>
+      <button class="opt" data-k="c">无法判断，要再算一次</button>
+      <div class="explain" hidden><b>答案：不会买。</b>分界就是 0.5，小于 0.5 算 0。43 岁算出 0.57，才算会买。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>拿第 2 天你写的二分类问题，给它画一个“单神经元”：列出 2–3 个特征，猜一猜每个特征的权重该大还是小、是正还是负，写下理由。最后说说激活后的 0.5 分界意味着什么。</p>
+    <textarea data-note="d3" placeholder="例：问题：会员下个月会不会续费。x1 = 上次消费距今天数（权重为负：越久越不会续费）；x2 = 过去一年消费次数（权重为正、较大）；x3 = 是否领过优惠券（权重为正、较小）。"></textarea>
+    <div class="saved" data-saved="d3"></div>
+    <details><summary>参考思路</summary><div class="in">
+      <p>这里的权重是你凭经验猜的。讲者在多特征的例子里也说明，那些数字是随手写的；真实的权重要靠数据训练出来，就像保险例子里的 0.042 和 −1.53。</p>
+    </div></details>
+  </div>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI，让它用你的例子再讲一遍。</span>
+    <button class="copy" data-prompt="我在学 Codebasics 的深度学习入门课。今天学了：逻辑回归就是一个神经元，由线性部分（w1·x1 + w2·x2 + … + b）和激活函数 sigmoid 组成；x 是特征，w 是权重，b 是偏置，结果 ≥ 0.5 算激活。请用我的例子（______）讲一遍特征、权重、偏置分别是什么，并出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="3">完成第 3 天</button>
+  <p class="next-note" data-next="3" hidden>明天学：很多神经元组成一个网络，以及它是怎么训练的。</p>
+</section>
+
+<!-- ============ DAY 4 ============ -->
+<section class="pane day" data-pane="4" hidden>
+  <p class="kicker">第 4 天 · 约 19 分钟</p>
+  <h2>一群学生学认考拉：神经网络和它的训练</h2>
+  <ul class="goals">
+    <li>指出考拉例子里的输入层、隐藏层、输出层</li>
+    <li>说出训练时误差是怎么传递的</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 3 天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="4"></div>
+    <div class="recall" data-id="d4w1" data-day="4">
+      <p class="q">一个神经元由哪两部分组成？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>线性部分（特征乘权重相加，再加偏置）和激活函数（第 3 天用的是 sigmoid）。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d4w2" data-day="4">
+      <p class="q">在 w1·x1 + w2·x2 + w3·x3 + b 里，w、x、b 分别叫什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>w 是权重，x 是特征，b 是偏置。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+
+    <h3>一群没见过考拉的学生</h3>
+    <p>讲者要不用复杂的数学讲神经网络，讲到高中生也能懂。设想有一群学生从没见过考拉，这是澳大利亚一种可爱的动物。任务是训练这群学生：给他们一张图，他们能说出图里有没有考拉。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="0:00" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>可以做成团队合作，给每个人分一项任务：Mike 只负责检测眼睛，Mohan 只负责检测鼻子，每个学生只检测考拉身体的某一个部位。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="0:36" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>他们用 0 到 1 的分数表达判断：0 表示绝对不是考拉的眼睛，0.5 表示看着像但不确定、五五开，1 表示绝对是。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="0:57" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>先假设他们已经训练好了；怎么训练也是神经网络很重要的部分，视频后面再讲。Mike 成了考拉眼睛检测专家，Mohan 成了考拉鼻子检测专家。给一张狮子的图，Mike 给 0.03：狮子的眼睛也是圆的，但不像考拉的。分数大于 0.5，才算是考拉的眼睛或鼻子。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="1:12" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+
+    <h3>一层一层往后汇总</h3>
+    <p>再让 Shakib 负责检测耳朵。三个人把结果交给 Serena，由她判断图里有没有考拉的脸。她用一个公式：考拉的鼻子很突出，和其他动物不一样，突出的特征就给更多权重。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="2:07" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>在讲者给的示例分数下，Serena 算出“脸”的分数是 0.79，大于 0.5，就是考拉的脸；换成狮子的图，脸的分数是 0.15，只有一点点像考拉的脸。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="3:12" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>其他同学也这样分工：Jyoti 检测腿，Chain 检测尾巴，把结果交给 Nidhi，由她判断有没有考拉的身体。最后 Serena 和 Nidhi 把结果交给 Sergey，由他给出最终答案。Sergey 也用某种公式，讲者在这里给“脸”更多权重，因为识别人或动物时，脸更重要。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="3:44" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>讲者说，这就是神经网络：每个人是一个神经元，各做一个子任务，再把结果传给下一组。Mike、Mohan 等人组成<button class="term" data-def="神经网络的第一层，直接接收输入的那一层。">输入层</button>，也就是第一层；Serena 和 Nidhi 是<button class="term" data-def="夹在输入层和输出层中间的层，外面看不到它们的结果，只传给下一层。">隐藏层</button>；Sergey 是<button class="term" data-def="神经网络的最后一层，给出最终答案。">输出层</button>，也就是最后一层。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="4:24" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzQwIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzQwIiBmaWxsPSIjZmZmIi8+CjxsaW5lIHgxPSIxNDYiIHkxPSI2MCIgeDI9IjIzNCIgeTI9IjEyMCIgc3Ryb2tlPSIjNjQ3MDZiIiBzdHJva2Utd2lkdGg9IjEuMyIvPgo8bGluZSB4MT0iMTQ2IiB5MT0iMTIwIiB4Mj0iMjM0IiB5Mj0iMTIwIiBzdHJva2U9IiM2NDcwNmIiIHN0cm9rZS13aWR0aD0iMS4zIi8+CjxsaW5lIHgxPSIxNDYiIHkxPSIxODAiIHgyPSIyMzQiIHkyPSIxMjAiIHN0cm9rZT0iIzY0NzA2YiIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KPGxpbmUgeDE9IjE0NiIgeTE9IjI1MCIgeDI9IjIzNCIgeTI9IjI4MCIgc3Ryb2tlPSIjNjQ3MDZiIiBzdHJva2Utd2lkdGg9IjEuMyIvPgo8bGluZSB4MT0iMTQ2IiB5MT0iMzEwIiB4Mj0iMjM0IiB5Mj0iMjgwIiBzdHJva2U9IiM2NDcwNmIiIHN0cm9rZS13aWR0aD0iMS4zIi8+CjxsaW5lIHgxPSIzNjYiIHkxPSIxMjAiIHgyPSI0NDQiIHkyPSIyMDAiIHN0cm9rZT0iIzY0NzA2YiIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KPGxpbmUgeDE9IjM2NiIgeTE9IjI4MCIgeDI9IjQ0NCIgeTI9IjIwMCIgc3Ryb2tlPSIjNjQ3MDZiIiBzdHJva2Utd2lkdGg9IjEuMyIvPgo8cmVjdCB4PSIxNCIgeT0iMzUiIHdpZHRoPSIxMzIiIGhlaWdodD0iNTAiIHJ4PSIyNSIgZmlsbD0iI2RmZjFlYSIgc3Ryb2tlPSIjMTQ2YzVhIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSI4MCIgeT0iNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxODIwMWQiPk1pa2U8L3RleHQ+Cjx0ZXh0IHg9IjgwIiB5PSI3NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzE4MjAxZCI+55y8552bPC90ZXh0Pgo8cmVjdCB4PSIxNCIgeT0iOTUiIHdpZHRoPSIxMzIiIGhlaWdodD0iNTAiIHJ4PSIyNSIgZmlsbD0iI2RmZjFlYSIgc3Ryb2tlPSIjMTQ2YzVhIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSI4MCIgeT0iMTE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTgyMDFkIj5Nb2hhbjwvdGV4dD4KPHRleHQgeD0iODAiIHk9IjEzNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzE4MjAxZCI+6by75a2QPC90ZXh0Pgo8cmVjdCB4PSIxNCIgeT0iMTU1IiB3aWR0aD0iMTMyIiBoZWlnaHQ9IjUwIiByeD0iMjUiIGZpbGw9IiNkZmYxZWEiIHN0cm9rZT0iIzE0NmM1YSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iODAiIHk9IjE3NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE4MjAxZCI+U2hha2liPC90ZXh0Pgo8dGV4dCB4PSI4MCIgeT0iMTk1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmaWxsPSIjMTgyMDFkIj7ogLPmnLU8L3RleHQ+CjxyZWN0IHg9IjE0IiB5PSIyMjUiIHdpZHRoPSIxMzIiIGhlaWdodD0iNTAiIHJ4PSIyNSIgZmlsbD0iI2RmZjFlYSIgc3Ryb2tlPSIjMTQ2YzVhIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSI4MCIgeT0iMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTgyMDFkIj5KeW90aTwvdGV4dD4KPHRleHQgeD0iODAiIHk9IjI2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzE4MjAxZCI+6IW/PC90ZXh0Pgo8cmVjdCB4PSIxNCIgeT0iMjg1IiB3aWR0aD0iMTMyIiBoZWlnaHQ9IjUwIiByeD0iMjUiIGZpbGw9IiNkZmYxZWEiIHN0cm9rZT0iIzE0NmM1YSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iODAiIHk9IjMwNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE4MjAxZCI+Q2hhaW48L3RleHQ+Cjx0ZXh0IHg9IjgwIiB5PSIzMjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxODIwMWQiPuWwvuW3tDwvdGV4dD4KPHJlY3QgeD0iMjM0IiB5PSI5NSIgd2lkdGg9IjEzMiIgaGVpZ2h0PSI1MCIgcng9IjI1IiBmaWxsPSIjZjhlYWRjIiBzdHJva2U9IiM5YjVkMjciIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjMwMCIgeT0iMTE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTgyMDFkIj5TZXJlbmE8L3RleHQ+Cjx0ZXh0IHg9IjMwMCIgeT0iMTM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmaWxsPSIjMTgyMDFkIj7ohLg8L3RleHQ+CjxyZWN0IHg9IjIzNCIgeT0iMjU1IiB3aWR0aD0iMTMyIiBoZWlnaHQ9IjUwIiByeD0iMjUiIGZpbGw9IiNmOGVhZGMiIHN0cm9rZT0iIzliNWQyNyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMzAwIiB5PSIyNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxODIwMWQiPk5pZGhpPC90ZXh0Pgo8dGV4dCB4PSIzMDAiIHk9IjI5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzE4MjAxZCI+6Lqr5L2TPC90ZXh0Pgo8cmVjdCB4PSI0NDQiIHk9IjE3NSIgd2lkdGg9IjEzMiIgaGVpZ2h0PSI1MCIgcng9IjI1IiBmaWxsPSIjMTgyMDFkIiBzdHJva2U9IiMxODIwMWQiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjUxMCIgeT0iMTk2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmIj5TZXJnZXk8L3RleHQ+Cjx0ZXh0IHg9IjUxMCIgeT0iMjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmaWxsPSIjZmZmIj7mmK/kuI3mmK/ogIPmi4k8L3RleHQ+Cjx0ZXh0IHg9IjgwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE0NmM1YSI+6L6T5YWl5bGCPC90ZXh0Pgo8dGV4dCB4PSIzMDAiIHk9IjIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQ2YzVhIj7pmpDol4/lsYI8L3RleHQ+Cjx0ZXh0IHg9IjUxMCIgeT0iMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNDZjNWEiPui+k+WHuuWxgjwvdGV4dD4KPC9zdmc+" alt="考拉识别小组的三层结构示意"><figcaption>考拉识别小组：每个人是一个神经元，给 0 到 1 的分数；后一层按权重汇总前一层的分数（人名按字幕拼写）</figcaption></figure>
+
+    <h3>这个小组怎么训练</h3>
+    <p>上面说的是一个已经训练好的网络。讲者说，神经网络最重要的是怎么训练它、怎么学会检测这些特征。设想学生们还没训练，把他们放进教室，给一张图：一开始每个人都随机猜，最后 Sergey 给出结论。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="5:04" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>Sergey 走出教室，外面站着一位知道正确答案的监督者。Sergey 说“这不像考拉”，监督者说“错了，这是考拉”。Sergey 回到教室说“这其实是考拉，你们给我的什么分”；Serena 和 Nidhi 再去告诉 Mike、Mohan、Shakib：这其实是考拉的耳朵、眼睛和鼻子，下次要小心。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="5:42" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>这个错误从 Sergey 传到 Serena 和 Nidhi，再传到其他人。这个过程叫<span class="key">反向误差传播</span>（backward error propagation）：犯了错，收到反馈，再把反馈传给其他人，让他们调整自己的权重。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="6:30" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>用很多张考拉图重复这个过程：随机猜，Sergey 去问监督者，误差反馈传回去，大家不断调整权重，也就是调整自己的“大脑”。可以给几千张、一万张图；一开始会错很多，随着训练不断改进，最后这个小组越来越会识别考拉。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="6:52" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>每个人是一个神经元，一层层把分数按权重往后汇总；训练时由知道答案的监督者指出对错，误差从输出层一层层往回传，大家据此调整权重。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d4q1" data-day="4" data-answer="b">
+      <p class="q">在考拉小组里，哪些人是隐藏层？</p>
+      <button class="opt" data-k="a">Mike、Mohan、Shakib</button>
+      <button class="opt" data-k="b">Serena 和 Nidhi</button>
+      <button class="opt" data-k="c">Sergey</button>
+      <div class="explain" hidden><b>答案：Serena 和 Nidhi。</b>Mike、Mohan 等人是输入层（第一层），Sergey 是输出层（最后一层），中间的 Serena 和 Nidhi 是隐藏层。</div>
+    </div>
+    <div class="quiz" data-id="d4q2" data-day="4" data-answer="b">
+      <p class="q">训练时，误差是怎么传的？</p>
+      <button class="opt" data-k="a">从 Mike 等人往后传给 Sergey</button>
+      <button class="opt" data-k="b">从 Sergey 传到 Serena 和 Nidhi，再传到其他人</button>
+      <button class="opt" data-k="c">监督者直接走进教室，告诉每个人该打几分</button>
+      <div class="explain" hidden><b>答案：从输出往回传。</b>监督者只告诉 Sergey 答案对不对；误差由 Sergey 往回一层层传，这就是“反向”误差传播。</div>
+    </div>
+    <div class="quiz" data-id="d4q3" data-day="4" data-answer="a">
+      <p class="q">还没训练的时候，学生们怎么判断一张图？</p>
+      <button class="opt" data-k="a">随机猜</button>
+      <button class="opt" data-k="b">按监督者事先给的规则判断</button>
+      <button class="opt" data-k="c">看哪个部位最突出就判断哪个</button>
+      <div class="explain" hidden><b>答案：随机猜。</b>一开始会错很多，靠一次次反馈调整权重，才慢慢变准。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">5 分钟</span></div>
+    <p>挑一个你熟悉的判断任务（比如判断一封邮件要不要马上处理），像考拉小组一样拆开：输入层每个人看什么，隐藏层汇总成什么，输出层给出什么结论。再写一句：判断错了以后，反馈怎么一层层传回去。</p>
+    <textarea data-note="d4" placeholder="例：输入层：看发件人、看标题有没有“紧急”、看有没有截止日期；隐藏层：“这个人重不重要”“事情急不急”；输出层：现在处理 / 稍后处理。错了：老板说这封其实很急 → 告诉“事情急不急” → 它再提醒“截止日期”那位下次看仔细。"></textarea>
+    <div class="saved" data-saved="d4"></div>
+    <details><summary>参考思路</summary><div class="in">
+      <p>对照讲者的例子检查三点：每个人只做一个子任务；后一层按权重汇总前一层的分数；有一个知道正确答案的“监督者”，错误从最后一层往回传。</p>
+    </div></details>
+  </div>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI，让它用你的例子再讲一遍。</span>
+    <button class="copy" data-prompt="我在学 Codebasics 的深度学习入门课。今天学了用一群学生识别考拉来比喻神经网络：每个学生是一个神经元，检测眼睛、鼻子等的是输入层，判断脸和身体的是隐藏层，给最终答案的是输出层；训练时监督者告诉输出层对错，误差一层层往回传，大家调整权重（反向误差传播）。请换一个我熟悉的场景（______）再讲一遍，并出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="4">完成第 4 天</button>
+  <p class="next-note" data-next="4" hidden>明天学：神经网络最有意思的地方，以及 PyTorch、TensorFlow、Keras 的关系。</p>
+</section>
+
+<!-- ============ DAY 5 ============ -->
+<section class="pane day" data-pane="5" hidden>
+  <p class="kicker">第 5 天 · 约 18 分钟</p>
+  <h2>神经网络最有意思的地方，以及用什么工具写</h2>
+  <ul class="goals">
+    <li>说出讲者认为神经网络最有意思的是什么</li>
+    <li>分清 PyTorch、TensorFlow、Keras 的关系</li>
+  </ul>
+
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身：回忆第 4 天<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="5"></div>
+    <div class="recall" data-id="d5w1" data-day="5">
+      <p class="q">考拉小组里，输入层、隐藏层、输出层分别是谁？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>输入层：Mike、Mohan、Shakib 等检测部位的人；隐藏层：Serena（脸）和 Nidhi（身体）；输出层：Sergey。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+    <div class="recall" data-id="d5w2" data-day="5">
+      <p class="q">“反向误差传播”说的是什么过程？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>监督者告诉 Sergey 答案错了，错误再从 Sergey 传到 Serena、Nidhi，再传到其他人，大家据此调整权重。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">8 分钟</span></div>
+
+    <h3>调权重靠数学，灵感来自人脑</h3>
+    <p>权重到底怎么调？讲者说要用到导数和一些数学，这一集不展开；想看数学的，他推荐 3Blue1Brown 一个讲神经网络的热门视频。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="7:47" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>神经网络的灵感来自人脑的工作方式。回想小时候学骑自行车：先摔倒，再试，又摔倒，再试，最后学会了。讲者说，在这样的试错中，大脑里数十亿甚至可能上万亿个神经元一直在进行这种训练：有一个误差循环，也就是反向传播式的反馈，神经元之间的权重不断调整，直到犯的错最少。所以你学深度学习的时候，你的大脑里也正在进行“深度学习”。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="8:03" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+
+    <h3>最有意思的是训练本身</h3>
+    <p>有点软件工程背景的人回看考拉的例子，可能会说：这更像<button class="term" data-def="把一个大任务拆给很多台机器（或很多人）各做一部分，最后把结果汇总起来。">分布式计算</button>，每个人做一件定义清楚的事，结果在后面汇总。讲者说这样想也可以，但这不是神经网络最有意思的地方。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="9:00" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>讲者说，最有意思的是训练本身：你并没有告诉每个学生该做什么，他们虽然一开始什么都不懂，却能聪明地自己弄清该做哪个子任务、该看哪个特征。背后的数学以后再讲。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="9:26" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>现实中处理复杂的数据集时，你并不知道该看哪些特征。所以你只需要搭一个神经网络，包括输入层、几个隐藏层和输出层，网络会自己弄清楚；每个神经元会自己找到该做的子任务，你要做的是给它大量数据。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="第 4 集 Neural Network Simply Explained" data-t="9:57" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>回到第 4 天：Mike 管眼睛、Mohan 管鼻子，这种分工是讲者为了讲清结构而设定的。按今天这段话，真实的网络里没人给神经元分工，分工是在训练中自己形成的。</div>
+
+    <h3>PyTorch、TensorFlow 和 Keras</h3>
+    <p>（原课第 6 集）PyTorch 和 TensorFlow 是两个最流行的深度学习框架。还有第三个框架 CNTK，来自 Microsoft，但没有那两个流行。PyTorch 来自 Facebook，TensorFlow 来自 Google。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="第 6 集 Pytorch vs Tensorflow vs Keras" data-t="0:00" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a></p>
+    <p>那 Keras 是什么？讲者说，Keras 不是像 PyTorch、TensorFlow 那样完整的深度学习框架，它只是包在 TensorFlow、CNTK 和 Theano 外面的一层好用的“包装”。以前直接用 TensorFlow 或 CNTK 写程序不太容易，于是有了 Keras，它只是提供方便。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="第 6 集 Pytorch vs Tensorflow vs Keras" data-t="0:17" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a></p>
+    <p>想单独安装 Keras，用 pip install keras 就行。而从 TensorFlow 2.0 起，Keras 已经成了 TensorFlow 库的一部分，可以直接从 TensorFlow 里用。所以这套教程不单独安装 Keras，只用 TensorFlow 和它内置的 Keras。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="第 6 集 Pytorch vs Tensorflow vs Keras" data-t="1:03" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a></p>
+    <p>以前用 Keras 时可以指定<button class="term" data-def="Keras 背后真正做计算的那个框架。">后端</button>：默认是 TensorFlow，也可以换成 CNTK 或 Theano。讲者说这些不展开，本系列只用 TensorFlow 和其中的 Keras。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="第 6 集 Pytorch vs Tensorflow vs Keras" data-t="1:36" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a></p>
+
+    <div class="recap"><b>一句话记住</b>神经网络最有意思的不是分工，而是训练让每个神经元自己找到该做的子任务；写代码时，这套课用 TensorFlow 和它内置的 Keras。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d5q1" data-day="5" data-answer="b">
+      <p class="q">讲者认为神经网络最有意思的部分是什么？</p>
+      <button class="opt" data-k="a">像分布式计算一样分工，最后汇总结果</button>
+      <button class="opt" data-k="b">训练本身：没人告诉神经元做什么，它们自己弄清该做的子任务</button>
+      <button class="opt" data-k="c">不需要任何数据也能学会</button>
+      <div class="explain" hidden><b>答案：训练本身。</b>讲者说把它看成分布式计算也可以，但那不是最有意思的部分；而且网络需要你给它大量数据。</div>
+    </div>
+    <div class="quiz" data-id="d5q2" data-day="5" data-answer="b">
+      <p class="q">Keras 和 TensorFlow 是什么关系？</p>
+      <button class="opt" data-k="a">Keras 是和 TensorFlow 一样完整的深度学习框架</button>
+      <button class="opt" data-k="b">Keras 是包在 TensorFlow 等框架外面的一层包装，TensorFlow 2.0 起内置在 TensorFlow 里</button>
+      <button class="opt" data-k="c">Keras 是 Facebook 做的框架，用来替代 TensorFlow</button>
+      <div class="explain" hidden><b>答案：包装层，已内置。</b>Keras 不是完整框架，只是让 TensorFlow、CNTK、Theano 用起来更方便。Facebook 做的是 PyTorch。</div>
+    </div>
+    <div class="quiz" data-id="d5q3" data-day="5" data-answer="b">
+      <p class="q">处理复杂的真实数据时，讲者说你要做的是什么？</p>
+      <button class="opt" data-k="a">先告诉每个神经元该看哪个特征</button>
+      <button class="opt" data-k="b">搭好输入层、几个隐藏层和输出层，给它大量数据</button>
+      <button class="opt" data-k="c">只用一个神经元，避免太复杂</button>
+      <div class="explain" hidden><b>答案：搭好网络、给大量数据。</b>现实中你往往不知道该看哪些特征，让网络自己弄清楚。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">5 分钟</span></div>
+    <p>用你自己的话，向一位不懂技术的朋友解释神经网络，150 字以内，必须用到这四个词：神经元、权重、隐藏层、训练。写完读一遍，看看有没有把“分工是训练出来的”讲清楚。</p>
+    <textarea data-note="d5" placeholder="例：神经网络像一个小组，每个成员是一个神经元……"></textarea>
+    <div class="saved" data-saved="d5"></div>
+    <details><summary>参考思路</summary><div class="in">
+      <p>可以借讲者的考拉比喻，但最后补一句今天的重点：真实的网络里，没人告诉每个神经元该看什么，是在大量数据上一次次犯错、调整权重，分工自己形成的。</p>
+    </div></details>
+  </div>
+
+  <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI，让它用你的例子再讲一遍。</span>
+    <button class="copy" data-prompt="我在学 Codebasics 的深度学习入门课。今天学了：神经网络的灵感来自人脑；它看起来像分布式计算，但最有意思的是训练本身——没人告诉每个神经元做什么，它们在大量数据上自己弄清子任务；PyTorch 和 TensorFlow 是完整框架，Keras 是包装层，TensorFlow 2.0 起内置。这是我写的解释：______。请指出不准确的地方，并出 1 道题考考我。">复制提问</button></div>
+
+  <button class="finish" data-day="5">完成第 5 天</button>
+  <p class="next-note" data-next="5" hidden>正文学完了。去做章末小测，检查一下这 5 天的内容。</p>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="pane day" data-pane="test" hidden>
+  <p class="kicker">章末小测 · 约 8 分钟</p>
+  <h2>这一章，你掌握了多少？</h2>
+  <p style="color:var(--muted)">6 道题，混合了这 5 天的内容。答错的题会进错题本。</p>
+
+  <div class="quiz" data-id="t1" data-day="test" data-answer="a">
+    <p class="q">1. 讲者解释深度学习为什么起飞时，明确编号的前三个原因是：</p>
+    <button class="opt" data-k="a">数据量增长、硬件进步、Python 和开源生态</button>
+    <button class="opt" data-k="b">云、AI 热潮、GPU</button>
+    <button class="opt" data-k="c">数据量增长、云、Keras</button>
+    <div class="explain" hidden><b>答案：数据、硬件、Python 与开源生态。</b>云和 AI 热潮是他之后补充的；其中他认为可能最重要的是 Python 和开源生态。</div>
+  </div>
+  <div class="quiz" data-id="t2" data-day="test" data-answer="a">
+    <p class="q">2. 出现离群点后，按线性回归直线分界，“开始买保险”的年龄门槛怎么变了？</p>
+    <button class="opt" data-k="a">从约 42 岁变成 48 岁</button>
+    <button class="opt" data-k="b">从 48 岁变成约 42 岁</button>
+    <button class="opt" data-k="c">从 35 岁变成 43 岁</button>
+    <div class="explain" hidden><b>答案：约 42 → 48 岁。</b>门槛升高，原来一些有保险的人被判成不需要保险。35 和 43 是第 3 天代入计算的年龄。</div>
+  </div>
+  <div class="quiz" data-id="t3" data-day="test" data-answer="c">
+    <p class="q">3. sigmoid 的输出是 0.57，下面说法正确的是：</p>
+    <button class="opt" data-k="a">sigmoid 直接输出了 1</button>
+    <button class="opt" data-k="b">小于 0.5，判为不会买</button>
+    <button class="opt" data-k="c">大于 0.5，判为会买，神经元被激活</button>
+    <div class="explain" hidden><b>答案：判为会买。</b>sigmoid 给出 0 到 1 之间的数，再用 0.5 分界；0.57 是 43 岁那个例子的结果。</div>
+  </div>
+  <div class="quiz" data-id="t4" data-day="test" data-answer="a">
+    <p class="q">4. 逻辑回归和神经元是什么关系？</p>
+    <button class="opt" data-k="a">逻辑回归可以看作一个单独的神经元</button>
+    <button class="opt" data-k="b">逻辑回归是一个多层神经网络</button>
+    <button class="opt" data-k="c">两者没有关系</button>
+    <div class="explain" hidden><b>答案：一个单独的神经元。</b>线性方程加上激活函数 sigmoid，正是一个神经元的两部分。</div>
+  </div>
+  <div class="quiz" data-id="t5" data-day="test" data-answer="c">
+    <p class="q">5. 考拉例子里，Sergey 属于哪一层？</p>
+    <button class="opt" data-k="a">输入层</button>
+    <button class="opt" data-k="b">隐藏层</button>
+    <button class="opt" data-k="c">输出层</button>
+    <div class="explain" hidden><b>答案：输出层。</b>他给出最终答案，也是训练时第一个从监督者那里得到反馈的人。</div>
+  </div>
+  <div class="quiz" data-id="t6" data-day="test" data-answer="b">
+    <p class="q">6. 这套教程打算怎样使用 Keras？</p>
+    <button class="opt" data-k="a">单独 pip install keras，再把后端换成 CNTK</button>
+    <button class="opt" data-k="b">不单独安装，用 TensorFlow 内置的 Keras</button>
+    <button class="opt" data-k="c">不用 Keras，只用 PyTorch</button>
+    <div class="explain" hidden><b>答案：用 TensorFlow 内置的 Keras。</b>TensorFlow 2.0 起 Keras 已是 TensorFlow 的一部分。</div>
+  </div>
+  <div class="score" id="score" hidden></div>
+</section>
+
+<!-- ============ MISTAKES ============ -->
+<section class="pane day" data-pane="mist" hidden>
+  <p class="kicker">错题本</p>
+  <h2>需要再看一眼的题</h2>
+  <p style="color:var(--muted)">答错的题和热身里“没记住”的题都会出现在这里。之后几天的热身会自动带上它们。掌握了就点“已掌握”。</p>
+  <div id="mist-list"></div>
+</section>
+
+<details class="internal">
+  <summary>内部改版说明</summary>
+  <div class="in"></div>
+</details>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const one = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const panes = new Map(all(".pane[data-pane]").map(pane => [pane.dataset.pane, pane]));
+  const tabs = all(".tab[data-go]").filter(tab => {
+    tab.hidden = !panes.has(tab.dataset.go);
+    return !tab.hidden;
+  });
+  const days = all("section.pane.day[data-pane]")
+    .map(pane => pane.dataset.pane)
+    .filter(id => /^\d+$/.test(id));
+  const dayLabel = id => id === "test" ? "章末小测" : "第 " + id + " 天";
+  const storageKey = "study-open-courses:" + document.title;
+  const progress = one("#prog-text");
+  const tabsStrip = one(".tabs");
+  const hint = one("#tabs-hint");
+  const start = one("#go-today");
+  const state = {done: {}, quiz: {}, recall: {}, notes: {}, wrong: {}};
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    for (const key of Object.keys(state)) {
+      if (stored?.[key] && typeof stored[key] === "object") state[key] = stored[key];
+    }
+  } catch {
+    // The course remains usable when browser storage is unavailable.
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  let toastTimer;
+  function toast(text) {
+    const element = one("#toast");
+    element.textContent = text;
+    element.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => element.classList.remove("show"), 1800);
+  }
+
+  function nextPane() {
+    return days.find(day => !state.done[day]) || (panes.has("test") ? "test" : null);
+  }
+
+  function updateOverflowHint() {
+    const overflow = tabsStrip.scrollWidth - tabsStrip.clientWidth;
+    tabsStrip.classList.toggle("more", tabsStrip.scrollLeft < overflow - 4);
+    hint.hidden = overflow <= 4;
+  }
+
+  function show(id) {
+    if (!panes.has(id)) return;
+    for (const [key, pane] of panes) pane.hidden = key !== id;
+    for (const tab of tabs) {
+      const active = tab.dataset.go === id;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active) tab.scrollIntoView({inline: "nearest", block: "nearest"});
+    }
+    if (id === "mist") renderMistakes();
+    if (days.indexOf(id) > 0) renderReview(id);
+    window.scrollTo(0, 0);
+    try {
+      history.replaceState(null, "", "#" + id);
+    } catch {
+      // Some local-file viewers restrict history changes.
+    }
+    updateOverflowHint();
+  }
+
+  function updateProgress() {
+    const count = days.filter(day => state.done[day]).length;
+    progress.textContent = count + " / " + days.length + " 天";
+    one("#prog-bar").style.width = (count / days.length * 100) + "%";
+    for (const tab of tabs) tab.classList.toggle("done", Boolean(state.done[tab.dataset.go]));
+    for (const button of all(".finish[data-day]")) {
+      const day = button.dataset.day;
+      if (!state.done[day]) continue;
+      button.classList.add("is-done");
+      button.textContent = nextPane() ? "已完成，继续学习" : "已完成";
+      button.disabled = !nextPane();
+      const note = all("[data-next]").find(el => el.dataset.next === day);
+      if (note) note.hidden = false;
+    }
+    const wrong = Object.keys(state.wrong).length;
+    one("#mist-cnt").textContent = wrong || "";
+    if (start) {
+      const next = nextPane();
+      start.disabled = !next;
+      start.textContent = !next ? "本章已完成" : next === "test" ? "去做章末小测" :
+        (count ? "继续学习" : "开始") + dayLabel(next);
+    }
+    updateOverflowHint();
+  }
+
+  function addWrong(id, day, label, question, answer) {
+    state.wrong[id] = {day, from: dayLabel(day) + " · " + label, q: question, a: answer, t: Date.now()};
+  }
+
+  function bindRecall(card, reviewId) {
+    const reveal = one(".reveal", card);
+    const answer = one(".a", card);
+    if (!reveal || !answer) return;
+    const id = card.dataset.id;
+    const ratings = all(".rate button", card);
+    const setRating = rating => {
+      for (const button of ratings) {
+        button.classList.toggle("on-ok", button.dataset.r === "ok" && rating === "ok");
+        button.classList.toggle("on-no", button.dataset.r === "no" && rating === "no");
+      }
+    };
+    const showAnswer = () => {
+      reveal.hidden = true;
+      answer.hidden = false;
+    };
+    reveal.addEventListener("click", showAnswer);
+    if (!reviewId && state.recall[id]) {
+      showAnswer();
+      setRating(state.recall[id]);
+    }
+    for (const button of ratings) button.addEventListener("click", () => {
+      const rating = button.dataset.r;
+      setRating(rating);
+      if (reviewId) {
+        if (rating === "ok") delete state.wrong[reviewId];
+        toast(rating === "ok" ? "已从错题本移除" : "已保留在错题本");
+      } else if (id) {
+        state.recall[id] = rating;
+        if (rating === "ok") {
+          delete state.wrong[id];
+        } else {
+          const copy = answer.cloneNode(true);
+          one(".rate", copy)?.remove();
+          addWrong(id, card.dataset.day, "热身", one(".q", card).textContent, copy.textContent.trim());
+        }
+      }
+      save();
+      updateProgress();
+    });
+  }
+
+  function renderReview(day) {
+    const slot = all(".review-slot").find(el => el.dataset.day === day);
+    if (!slot) return;
+    slot.replaceChildren();
+    const cards = Object.entries(state.wrong)
+      .filter(([, item]) => days.includes(item.day) && days.indexOf(item.day) < days.indexOf(day))
+      .sort(([, a], [, b]) => a.t - b.t)
+      .slice(0, 2);
+    for (const [id, item] of cards) {
+      const card = document.createElement("div");
+      card.className = "recall";
+      card.innerHTML = '<span class="tag"></span><p class="q"></p>' +
+        '<button class="reveal">想好了，看答案</button><div class="a" hidden>' +
+        '<span class="txt"></span><div class="rate"><button data-r="ok">这次记得</button>' +
+        '<button data-r="no">还没记住</button></div></div>';
+      one(".tag", card).textContent = "错题本 · 来自" + item.from;
+      one(".q", card).textContent = item.q;
+      one(".txt", card).textContent = item.a;
+      slot.append(card);
+      bindRecall(card, id);
+    }
+  }
+
+  function renderMistakes() {
+    const box = one("#mist-list");
+    if (!box) return;
+    box.replaceChildren();
+    const entries = Object.entries(state.wrong);
+    if (!entries.length) box.innerHTML = '<p class="mist-empty">还没有错题。</p>';
+    for (const [id, item] of entries) {
+      const card = document.createElement("div");
+      card.className = "mist";
+      card.innerHTML = '<div class="from"></div><p class="q"></p><p class="a"></p>' +
+        '<button class="ghost">已掌握</button>';
+      one(".from", card).textContent = item.from;
+      one(".q", card).textContent = item.q;
+      one(".a", card).textContent = item.a;
+      one(".ghost", card).addEventListener("click", () => {
+        delete state.wrong[id];
+        save();
+        updateProgress();
+        renderMistakes();
+      });
+      box.append(card);
+    }
+  }
+
+  function renderScore() {
+    const score = one("#score");
+    if (!score) return;
+    const quizzes = all('.quiz[data-day="test"]');
+    score.hidden = !quizzes.length || quizzes.some(quiz => !state.quiz[quiz.dataset.id]);
+    if (score.hidden) return;
+    const correct = quizzes.filter(quiz => state.quiz[quiz.dataset.id] === quiz.dataset.answer).length;
+    score.textContent = "答对 " + correct + " / " + quizzes.length;
+  }
+
+  for (const card of all(".recall")) bindRecall(card);
+  for (const quiz of all(".quiz[data-id][data-answer]")) {
+    const options = all(".opt[data-k]", quiz);
+    const explanation = one(".explain", quiz);
+    const correct = quiz.dataset.answer;
+    const id = quiz.dataset.id;
+    function showAnswer(picked) {
+      for (const option of options) {
+        option.disabled = true;
+        option.classList.toggle("right", option.dataset.k === correct);
+        option.classList.toggle("wrong", option.dataset.k === picked && picked !== correct);
+      }
+      if (explanation) explanation.hidden = false;
+    }
+    if (state.quiz[id]) showAnswer(state.quiz[id]);
+    for (const option of options) option.addEventListener("click", () => {
+      const picked = option.dataset.k;
+      state.quiz[id] = picked;
+      showAnswer(picked);
+      if (picked !== correct) {
+        const answer = options.find(el => el.dataset.k === correct)?.textContent || "";
+        const question = one(".q", quiz)?.textContent || "";
+        addWrong(id, quiz.dataset.day, "小题", question, explanation?.textContent.trim() || answer);
+      }
+      save();
+      updateProgress();
+      renderScore();
+    });
+  }
+  renderScore();
+
+  for (const field of all("textarea[data-note]")) {
+    const id = field.dataset.note;
+    field.value = state.notes[id] ?? field.value;
+    const message = all("[data-saved]").find(el => el.dataset.saved === id);
+    field.addEventListener("input", () => {
+      state.notes[id] = field.value;
+      const stored = save();
+      if (message) message.textContent = stored ? "已保存在这台设备上" : "此浏览器无法保存到本机";
+    });
+  }
+
+  for (const button of all(".copy[data-prompt]")) {
+    button.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(button.dataset.prompt);
+        toast("已复制");
+      } catch {
+        window.prompt("复制下面这段", button.dataset.prompt);
+      }
+    });
+  }
+
+  for (const source of all("a.src[data-t]")) {
+    if (!source.dataset.t) continue;
+    source.textContent = "视频 · " + (source.dataset.label || "课程") + " · " + source.dataset.t;
+    source.title = "打开后拖到 " + source.dataset.t;
+  }
+
+  for (const term of all(".term[data-def]")) {
+    const host = term.closest("li,p") || term;
+    let note;
+    term.setAttribute("aria-expanded", "false");
+    term.addEventListener("click", () => {
+      if (note) {
+        note.remove();
+        note = null;
+        term.setAttribute("aria-expanded", "false");
+      } else {
+        note = document.createElement(host.tagName === "LI" ? "li" : "div");
+        note.className = "term-note";
+        note.textContent = term.textContent + "：" + term.dataset.def;
+        host.insertAdjacentElement("afterend", note);
+        term.setAttribute("aria-expanded", "true");
+      }
+    });
+  }
+
+  for (const button of all(".finish[data-day]")) {
+    button.addEventListener("click", () => {
+      const day = button.dataset.day;
+      if (!days.includes(day)) return;
+      if (state.done[day]) {
+        show(nextPane());
+        return;
+      }
+      state.done[day] = Date.now();
+      save();
+      updateProgress();
+      toast(days.every(id => state.done[id]) ? "本章正文学完了" : dayLabel(day) + "完成");
+    });
+  }
+
+  for (const [index, tab] of tabs.entries()) {
+    const id = tab.dataset.go;
+    const pane = panes.get(id);
+    tab.id = "tab-" + id;
+    pane.id ||= "pane-" + id;
+    pane.setAttribute("role", "tabpanel");
+    pane.setAttribute("aria-labelledby", tab.id);
+    tab.setAttribute("aria-controls", pane.id);
+    tab.addEventListener("click", () => show(id));
+    tab.addEventListener("keydown", event => {
+      const target = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      tabs[target].focus();
+      show(tabs[target].dataset.go);
+    });
+  }
+  start?.addEventListener("click", () => show(nextPane()));
+  tabsStrip.addEventListener("scroll", updateOverflowHint, {passive: true});
+  window.addEventListener("resize", updateOverflowHint);
+  updateProgress();
+  const initial = location.hash.slice(1);
+  show(panes.has(initial) ? initial : panes.has("home") ? "home" : days[0]);
+})();
+</script>
+</body>
+</html>

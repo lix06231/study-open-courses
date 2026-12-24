@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" font-family="sans-serif">
+  <rect width="360" height="240" fill="#fff"/>
+  <line x1="50" y1="200" x2="340" y2="200" stroke="#333" stroke-width="1.5"/>
+  <line x1="50" y1="200" x2="50" y2="20" stroke="#333" stroke-width="1.5"/>
+  <text x="40" y="205" font-size="14" text-anchor="end" fill="#333">0</text>
+  <text x="40" y="117" font-size="14" text-anchor="end" fill="#333">0.5</text>
+  <text x="40" y="40" font-size="14" text-anchor="end" fill="#333">1</text>
+  <line x1="50" y1="112" x2="340" y2="112" stroke="#c33" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="50" y1="35" x2="340" y2="35" stroke="#bbb" stroke-width="1" stroke-dasharray="2 4"/>
+  <path d="M55,198 C140,197 160,190 175,160 C185,135 190,120 195,112 C200,104 205,89 215,64 C230,34 250,27 335,26" fill="none" stroke="#1a5fb4" stroke-width="3"/>
+  <text x="300" y="228" font-size="14" text-anchor="middle" fill="#333">输入 z</text>
+  <text x="250" y="60" font-size="13" fill="#1a5fb4">正数越大 → 越接近 1</text>
+  <text x="60" y="185" font-size="13" fill="#1a5fb4">负数 → 趋向 0</text>
+  <text x="210" y="130" font-size="13" fill="#c33">0.5 分界</text>
+</svg>

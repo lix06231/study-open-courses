@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 175" width="100%" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="360" height="175" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <!-- 前一层神经元 -->
+  <circle cx="65" cy="48" r="14" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+  <text x="65" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">亮</text>
+  <circle cx="65" cy="120" r="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="65" y="124" text-anchor="middle" font-size="11" fill="#475569">暗</text>
+  <!-- 连接线 -->
+  <line x1="79" y1="52" x2="218" y2="82" stroke="#16a34a" stroke-width="3"/>
+  <line x1="79" y1="116" x2="218" y2="88" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- 目标神经元 -->
+  <circle cx="235" cy="85" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="235" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">+↑</text>
+  <!-- 三条途径标注 -->
+  <text x="148" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">途径 2：调大权重</text>
+  <text x="148" y="125" text-anchor="middle" font-size="11" fill="#475569">途径 3：调前层激活</text>
+  <text x="298" y="89" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">途径 1：调大偏置</text>
+</svg>

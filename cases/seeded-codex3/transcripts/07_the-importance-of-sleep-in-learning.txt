@@ -1,0 +1,56 @@
+---
+platform: coursera
+course: Learning How to Learn
+video: The Importance of Sleep in Learning
+url: https://www.coursera.org/learn/learning-how-to-learn/lecture/AsWfx/the-importance-of-sleep-in-learning
+duration: 3:09
+language: en
+source: manual
+fetched: 2026-11-26
+---
+[0:00] You might be surprised to learn that just plain
+[0:04] being awake creates toxic products in your brain.
+[0:08] How does the brain get rid of these poisons?
+[0:12] Turns out that when you sleep,
+[0:13] your brain cells shrink.
+[0:16] This causes an increase in the space between your brain cells.
+[0:20] It's like unblocking a stream.
+[0:23] Fluid can flow past these cells and wash the toxins out.
+[0:28] So, sleep which can sometimes seem like such a waste of
+[0:33] time is actually your brain's way of keeping itself clean and healthy.
+[0:37] So, let's get right to a critical idea.
+[0:41] Taking a test without getting enough sleep means you're operating with
+[0:45] a brain that got little metabolic toxins floating around in it,
+[0:50] poisons, and make it so you can't think very clearly.
+[0:53] It's kind of like trying to drive a car that's got sugar in its gas tank,
+[0:57] doesn't work too well.
+[0:59] In fact, getting too little sleep doesn't just make you do worse on tests.
+[1:04] Too little sleep over too long of a time can also be
+[1:09] associated with all sorts of nasty conditions including headaches,
+[1:14] depression, heart disease, diabetes and just plain dying earlier.
+[1:19] But sleep does more than just allow your brain to wash away toxins.
+[1:25] It's actually an important part of the memory and learning process.
+[1:29] It seems that during sleep,
+[1:31] your brain tidies up ideas and concepts you're thinking about and learning.
+[1:36] It erases the less important parts of memories and
+[1:39] simultaneously strengthens areas that you need or want to remember.
+[1:45] During sleep, your brain also rehearses
+[1:48] some of the tougher parts of whatever you're trying to learn,
+[1:51] going over and over neural patterns to deepen and strengthen them.
+[1:57] Sleep has also been shown to make a remarkable difference in your ability
+[2:01] to figure out difficult problems and to understand what you're trying to learn.
+[2:06] It's as if the complete deactivation of the conscious
+[2:10] you in the prefrontal cortex at the forefront of your brain helps
+[2:15] other areas of your brain start talking more easily to one another
+[2:19] allowing them to put together
+[2:21] the neural solution to your learning task while you're sleeping.
+[2:26] Of course, you must also plant the seed for
+[2:28] your diffuse mode by first doing focused mode work.
+[2:33] If you're going over what you're learning right before you
+[2:36] take a nap or going to sleep for the evening,
+[2:39] you have an increased chance of dreaming about it.
+[2:42] If you go even further and set it in mind that you want to dream about
+[2:47] the material it seems to improve your chances of dreaming about it, still further.
+[2:52] Dreaming about what you're studying can substantially enhance your ability to understand.
+[2:58] It somehow consolidate your memories into easier to grasp chunks,
+[3:04] and now, time for a little sleep.

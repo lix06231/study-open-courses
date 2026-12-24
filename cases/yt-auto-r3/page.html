@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Codebasics 深度学习入门 · 每日学习版</title>
+<style>
+:root{
+  --ink:#18201d; --muted:#64706b; --paper:#fbfaf6; --panel:#f0eee6; --line:#d9ddd6;
+  --accent:#146c5a; --accent-soft:#dff1ea; --warm:#9b5d27; --warm-soft:#f8eadc;
+  --bad:#a63d32; --bad-soft:#f7e3df;
+  --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  --sans:Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans)}
+button{font:inherit;color:inherit}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.1rem 5rem}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(251,250,246,.96);border-bottom:1px solid var(--line)}
+.top-in{max-width:40rem;margin:0 auto;padding:.6rem 1.1rem .55rem}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.brand{font-size:.8rem;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--ink);font-weight:700}
+.bar{height:4px;background:var(--panel);border-radius:2px;margin:.45rem 0 .5rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.1rem}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .8rem;font-size:.85rem;cursor:pointer;position:relative}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.done::after{content:"✓";margin-left:.3rem;color:var(--accent);font-weight:700}
+.tab[aria-selected="true"].done::after{color:#9fe0c9}
+.tab .cnt{display:inline-block;min-width:1.2rem;padding:0 .3rem;margin-left:.3rem;border-radius:999px;background:var(--bad);color:#fff;font-size:.72rem;line-height:1.2rem;text-align:center}
+.tab .cnt:empty{display:none}
+
+/* cover */
+.cover{padding:2.2rem 0 1.4rem;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;font-size:.74rem;margin:0}
+h1{font-family:var(--serif);font-size:1.9rem;line-height:1.3;margin:.5rem 0 .4rem;font-weight:700}
+.sub{color:var(--muted);margin:0 0 1rem;font-size:1rem}
+.how{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;font-size:.93rem}
+.how ol{margin:.3rem 0 0;padding-left:1.2rem}
+.how li{margin:.15rem 0}
+.today{display:block;width:100%;margin-top:1rem;padding:.8rem;border:0;border-radius:.6rem;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+
+/* day */
+.day{padding-top:1.6rem}
+.kicker{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.06em;margin:0}
+h2{font-family:var(--serif);font-size:1.5rem;line-height:1.35;margin:.35rem 0 .7rem}
+.goals{list-style:none;margin:0 0 1.2rem;padding:.75rem 1rem;background:var(--accent-soft);border-radius:.6rem;font-size:.93rem}
+.goals li::before{content:"学完你能 ";color:var(--accent);font-weight:700;font-size:.8rem}
+.goals li+li{margin-top:.2rem}
+.step{margin:1.6rem 0}
+.step-h{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem;margin-bottom:.6rem}
+.step-h .n{display:inline-grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.85rem}
+.step-h .t{margin-left:auto;font-weight:500;color:var(--muted);font-size:.8rem}
+h3{font-family:var(--serif);font-size:1.15rem;margin:1.5rem 0 .4rem;line-height:1.45}
+p{margin:.55rem 0}
+.lesson ul{padding-left:1.2rem;margin:.4rem 0}
+.lesson li{margin:.2rem 0}
+.extra{margin:1rem 0;padding:.75rem 1rem;background:var(--warm-soft);border-radius:.5rem;border:1px solid var(--warm);font-size:.95rem}
+.extra .lab{display:block;font-size:.74rem;font-weight:700;color:var(--warm);letter-spacing:.04em;margin-bottom:.15rem}
+.key{font-weight:700;background:linear-gradient(transparent 62%,#cfeee2 62%)}
+figure{margin:1.1rem -.3rem;padding:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem;background:#fff}
+figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.35rem}
+
+/* recall cards */
+.recall{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.6rem 0}
+.recall .q{font-weight:600;margin:0}
+.recall .tag{font-size:.72rem;color:var(--bad);font-weight:700;display:block;margin-bottom:.15rem}
+.reveal,.rate button,.opt,.copy,.finish,.ghost{cursor:pointer}
+.reveal{margin-top:.5rem;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:.4rem;padding:.3rem .75rem;font-size:.88rem}
+.recall .a{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line);font-size:.95rem}
+.rate{display:flex;gap:.5rem;margin-top:.5rem}
+.rate button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:.4rem;padding:.35rem;font-size:.88rem}
+.rate button.on-ok{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.rate button.on-no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+
+/* quiz */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.85rem 1rem;margin:.7rem 0}
+.quiz .q{font-weight:600;margin:0 0 .5rem}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:.45rem;padding:.55rem .75rem;margin:.35rem 0;font-size:.95rem;line-height:1.5}
+.opt.right{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.explain{margin-top:.5rem;font-size:.93rem;padding:.55rem .75rem;border-radius:.45rem;background:var(--panel)}
+.explain b{display:block}
+
+/* practice */
+textarea{width:100%;min-height:7rem;border:1px solid var(--line);border-radius:.5rem;padding:.7rem;font:inherit;font-size:.95rem;background:#fff;resize:vertical}
+.saved{font-size:.75rem;color:var(--muted);min-height:1.1rem}
+details{border:1px solid var(--line);border-radius:.6rem;background:#fff;margin:.7rem 0}
+details>summary{cursor:pointer;padding:.65rem 1rem;font-weight:700;font-size:.95rem;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"＋";display:inline-block;width:1.2rem;color:var(--accent)}
+details[open]>summary::before{content:"－"}
+details .in{padding:0 1rem .8rem;font-size:.95rem}
+details.deep{background:var(--panel);border-style:dashed}
+details.deep>summary .skip{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:.3rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.internal td:first-child{white-space:nowrap}
+
+/* stuck + finish */
+.stuck{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0;padding:.8rem 1rem;border-radius:.6rem;background:#fff;border:1px solid var(--line);font-size:.92rem}
+.stuck span{flex:1 1 12rem;color:var(--muted)}
+.copy{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:.45rem;padding:.4rem .8rem;font-weight:700;font-size:.88rem}
+.finish{display:block;width:100%;padding:.9rem;border:0;border-radius:.6rem;background:var(--ink);color:#fff;font-weight:800;font-size:1.02rem;margin-top:1.2rem}
+.finish.is-done{background:var(--accent)}
+.next-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.6rem}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:.45rem;padding:.35rem .8rem;font-size:.85rem}
+
+/* mistakes */
+.mist-empty{color:var(--muted);text-align:center;padding:2rem 0}
+.mist{background:#fff;border:1px solid var(--bad);border-radius:.5rem;padding:.7rem 1rem;margin:.6rem 0}
+.mist .from{font-size:.74rem;color:var(--muted)}
+.mist .q{font-weight:600;margin:.15rem 0}
+.mist .a{font-size:.93rem;margin:.25rem 0 .5rem}
+
+.score{font-family:var(--serif);font-size:1.3rem;text-align:center;margin:1rem 0;padding:1rem;background:var(--accent-soft);border-radius:.6rem}
+.internal{margin-top:3rem;border-color:var(--warm)}
+.internal>summary{color:var(--warm)}
+.toast{position:fixed;left:50%;bottom:1.5rem;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(150%);background:var(--ink);color:#fff;padding:.55rem 1rem;border-radius:.5rem;font-size:.9rem;transition:transform .25s;z-index:9}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+.term{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:1.5px dotted var(--accent);cursor:pointer;line-height:inherit}
+.term-note{display:block;list-style:none;font-size:.85rem;color:var(--ink);background:var(--accent-soft);border-radius:.35rem;margin:.3rem 0 .5rem;padding:.35rem .6rem}
+a.src{display:inline-block;background:none;border:0;padding:0 .1rem;margin-left:.35rem;font-size:.75rem;line-height:1.4;color:var(--muted);text-decoration:none;border-bottom:1px dotted #b9c2bd;vertical-align:.12em;overflow-wrap:anywhere;max-width:100%}
+.recap{margin:1.4rem 0 .4rem;padding:.85rem 1rem;border:1.5px solid var(--accent);border-radius:.6rem;background:#fff;font-size:.98rem}
+.recap b{display:block;color:var(--accent);font-size:.8rem;letter-spacing:.06em;margin-bottom:.2rem}
+.lesson ol{padding-left:1.3rem;margin:.4rem 0}
+.lesson ol li{margin:.35rem 0}
+.extra p{margin:0}
+caption{caption-side:bottom}
+.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.brand#prog-text{flex-shrink:0;font-variant-numeric:tabular-nums}
+.wrap{overflow-wrap:anywhere}
+.step-h .n,.step-h .t{flex-shrink:0}
+.tab{min-height:2.75rem}
+.tabs-hint{font-size:.75rem;color:var(--muted);margin:.15rem 0 0}
+.internal:has(.in:empty){display:none}
+@media (max-width:420px){table{table-layout:fixed}.internal td:first-child{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
+[hidden]{display:none!important}
+@media (min-width:720px){body{font-size:17.5px} h1{font-size:2.2rem}}
+@media print{.top,.stuck,.finish,.today,.copy,.reveal,.rate,.internal{display:none!important} [hidden]{display:block!important} .day{break-before:page}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <div class="top-row">
+    <div class="brand"><b>Codebasics 深度学习入门 · 每日学习版</b></div>
+    <div class="brand" id="prog-text" aria-live="polite"></div>
+  </div>
+  <div class="bar"><i id="prog-bar"></i></div>
+  <div class="tabs" role="tablist" aria-label="学习进度">
+    <button class="tab" role="tab" data-go="home" hidden>开始</button>
+    <button class="tab" role="tab" data-go="1">第 1 天</button>
+    <button class="tab" role="tab" data-go="2">第 2 天</button>
+    <button class="tab" role="tab" data-go="3">第 3 天</button>
+    <button class="tab" role="tab" data-go="4">第 4 天</button>
+    <button class="tab" role="tab" data-go="test" hidden>章末小测</button>
+    <button class="tab" role="tab" data-go="mist" hidden>错题本<span class="cnt" id="mist-cnt"></span></button>
+  </div>
+  <p class="tabs-hint" id="tabs-hint" hidden>横滑切换学习日</p>
+</div></div>
+
+<main class="wrap">
+<section class="pane" data-pane="home">
+  <div class="cover">
+    <p class="eyebrow">Codebasics 深度学习教程 · 中文学习版</p>
+    <h1>从一个神经元到会学习的网络</h1>
+    <p class="sub">4 天，每天约 20 分钟。对应原课第 1–4 集和第 6 集。先了解课程和工具，再用保险分类和考拉识别理解分数、分类与训练。</p>
+    <div class="how"><b>每天这样学</b><ol><li>先猜一个答案。</li><li>按段阅读，点出处回看原视频。</li><li>做题并看解释。</li><li>把一个自己的例子写进练习栏。</li></ol></div>
+    <button class="today" id="go-today">开始今天的学习</button>
+  </div>
+</section>
+
+<section class="pane day" data-pane="1" hidden>
+  <p class="kicker">第 1 天 · 约 20 分钟</p>
+  <h2>深度学习怎么走进日常工具</h2>
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身<span class="t">2 分钟</span></div>
+    <div class="recall" data-id="d1w1" data-day="1">
+      <p class="q">讲者说他在 2003 年就写过神经网络的程序。你猜，后来什么变化使更多人有条件尝试它？先写下一个猜测。</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>讲者从数据积累、硬件进步和 Python 开源生态讲起，还谈到租用云服务器和他录课时的 AI 投资热潮。</div>
+    </div>
+  </div>
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+    <h3>入门前要会什么</h3>
+    <p>这套教程面向深度学习的初学者，用 Python 写程序。讲者建议先了解一点 Python、<button class="term" data-def="讲者建议用来学习数据清洗的 Python 工具。">pandas</button> 和机器学习。你可以先从基础代码和清理数据练起，深度学习的概念会在系列里逐步介绍。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras &amp; Python)" data-t="0:00" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras &amp; Python)" data-t="0:16" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a></p>
+    <p>讲者给了一条预习路线。Python 播放列表先看前 16 段，pandas 可以看前约 9 段，目的是熟悉清理数据。机器学习部分可以挑几段，例如介绍支持向量机、决策树和线性回归的视频，播放列表里的项目可以先略过。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras &amp; Python)" data-t="0:16" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras &amp; Python)" data-t="0:32" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a></p>
+    <p>在开篇，讲者计划用 <button class="term" data-def="讲者在这套教程中用来编写深度学习程序的框架。">TensorFlow</button> 和 <button class="term" data-def="本系列用到的便捷编程接口，后面会说明怎样从 TensorFlow 使用它。">Keras</button> 写这套教程，当时还没确定会不会用 PyTorch。他打算选简单的数据集，遇到必要的数学和统计概念再逐步解释，练习则视他能安排的时间而定。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:21" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:36" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras &amp; Python)" data-t="2:07" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a></p>
+    <p>设备方面，讲者说普通电脑足以开始，笔记本也可以用。他在介绍自己获得的 NVIDIA GPU 时提到用 <button class="term" data-def="擅长并行计算的处理器，讲者用它来说明如何运行需要较多计算的深度学习任务。">GPU</button> 跑较重的任务。先跟着初学教程写代码和在自己的机器上跑较重的任务，是两种规模的准备。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:04" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras &amp; Python)" data-t="2:23" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras &amp; Python)" data-t="2:37" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Mubj_fqiAv8" data-label="Introduction | Deep Learning Tutorial 1 (Tensorflow Tutorial, Keras &amp; Python)" data-t="3:04" data-v="01_introduction-deep-learning-tutorial-1-tensorflow-t">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="1:50" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <h3>老概念遇到新条件</h3>
+    <p>讲者回忆，自己在 2003 年曾用 C++ 实现<button class="term" data-def="讲者在后面用考拉识别打比方，按照预测误差从输出端往前传反馈。">反向传播</button>，作为毕业那年的项目。这个经历引出了他要回答的问题。神经网络的概念已经存在多年，后来是什么使深度学习受到更多关注？<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="0:00" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="0:15" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="6:30" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>第一项是数据量增长。企业用软件和移动应用处理业务，这些活动积累了交易数据。社交媒体还留下用户分享的内容、照片和喜好。讲者认为，可用数据增长为深度学习创造了条件，他举的应用是分析 Twitter 内容中的情绪倾向。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="0:24" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="0:48" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="1:03" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <p>第二项是硬件进步。讲者说，自己在旧笔记本上跑的任务要数小时，录课时用自己的电脑跑同一任务只要几秒。这是他的经历。接着他介绍了适合并行计算的 GPU，也提到可以运行深度学习任务的 TPU。计算设备既可以在本地使用，也可以在云端使用。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="1:27" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="1:43" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="1:50" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="2:15" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="2:29" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <p>第三项是 Python 和开源生态，讲者认为这可能是最重要的一项。他用自己早年写 C++ 的经历对照学习 Python 的上手过程，也用有数学或统计背景的人来说明，编程上手更容易会让更多人有机会写深度学习程序。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="2:36" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="2:52" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="3:01" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="3:25" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <p>讲者举 PyTorch 和 TensorFlow 作为深度学习工具的例子。这些软件可以免费装到电脑上，用来编写使用神经网络的程序。这里讲的是做实验的软件条件，所需计算资源又是另一个条件。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="3:33" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="3:49" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="3:57" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <h3>用得到的算力与愿意投入的组织</h3>
+    <p>如果手边没有 GPU 或 TPU，讲者建议可以租用云服务器来跑任务。想先试试看的人可以避开一开始买重型硬件的开销。讲者在这里把入门门槛分成费用和学习难度两方面。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="3:57" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="4:06" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="4:22" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <p>最后他说起录课时的 AI 热潮，举 Google 宣布从移动优先转向 AI 优先为例。在他看来，企业主管愿意投资 AI 和机器学习，也会进一步促进深度学习的发展。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="4:36" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="4:43" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yfsTZbwgMSE" data-label="Why deep learning is becoming so popular? | Deep Learning Tutorial 2 (Tensorflow2.0, Keras &amp; Python)" data-t="4:58" data-v="02_why-deep-learning-is-becoming-so-popular-deep-lear">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>
+      <p>回看第 2 集 0:24 和 3:57，分别试着用一句话说出「手头材料怎么增加」与「手头设备不够时怎么办」。再回看 2:36，说说学习工具的门槛降在什么地方。把三个答案分别写成「我有什么数据」「怎么算」「怎么上手」，今晚做练习时可以直接引用这三行。</p>
+    </div>
+    <div class="recap"><b>一句话记住</b> 数据更多、算力更易获得、软件更易上手，都帮助解释讲者观察到的普及。</div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d1q1" data-day="1" data-answer="b">
+      <p class="q">一个人会一点 Python、pandas 和机器学习，只有普通笔记本。按讲者的课程安排，哪一步合理？</p>
+      <button class="opt" data-k="a">先买高级 GPU，再看入门内容</button>
+      <button class="opt" data-k="b">可以开始入门，等遇到较重任务再考虑算力</button>
+      <button class="opt" data-k="c">先完成推荐列表里的所有项目</button>
+      <div class="explain" hidden><b>可以开始入门。</b> 讲者说笔记本也可以用，较重的任务再考虑 GPU；预习列表里的项目也可以先略过。</div>
+    </div>
+    <div class="quiz" data-id="d1q2" data-day="1" data-answer="c">
+      <p class="q">哪项同时用到了讲者关于硬件和云端的解释？</p>
+      <button class="opt" data-k="a">社交媒体产生更多照片和内容</button>
+      <button class="opt" data-k="b">Python 上手较容易</button>
+      <button class="opt" data-k="c">手边没有 GPU，也可以租服务器来跑任务</button>
+      <div class="explain" hidden><b>可以租服务器。</b> 在云端试跑深度学习任务，可以省去购买硬件的前期投入。</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>写三行入门准备清单。第一行写一种你已经会的数据或编程操作。第二行写一个要补的基础，具体到一个小动作。第三行写先用什么设备开始，运行哪个小练习来检验准备情况。</p>
+    <textarea data-note="d1" placeholder="我会……&#10;我想先补……&#10;我打算用……试做……"></textarea>
+    <div class="saved" data-saved="d1"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我刚学了深度学习入门所需的 Python、pandas 与机器学习基础，以及数据、算力和软件的作用。我的背景是：____。帮我把今天的准备写成三行，分别写已有基础、要补的小技能和用现有设备能做的一个小练习。">复制提问</button></div>
+  </div>
+  <button class="finish" data-day="1">完成第 1 天</button>
+  <p class="next-note" data-next="1" hidden>明天学一个神经元怎样用分数作出二选一判断。</p>
+</section>
+
+<section class="pane day" data-pane="2" hidden>
+  <p class="kicker">第 2 天 · 约 20 分钟</p>
+  <h2>一个神经元怎样给出买或不买</h2>
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="2"></div>
+    <div class="recall" data-id="d2w1" data-day="2">
+      <p class="q">昨天讲到，手边没有适合跑重型计算的硬件时，可以从哪里获得算力？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>可以租用云服务器来跑任务。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+    <h3>用年龄做一次二分类</h3>
+    <p>保险示例的输入是年龄。讲者想用过去的年龄和有无保险的数据，做一个函数来预测某个年龄的人会不会买保险。他把这种只有两个类别的任务叫作<button class="term" data-def="预测结果在两个类别中选一个，保险例中用 0 和 1 代表两个类别。">二分类</button>。用 0 表示预测不会买，用 1 表示预测会买。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="0:00" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="0:18" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="8:14" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>讲者把这个例子与房价预测对照。给定卧室数、面积等信息，回归得到的房价可以是不同的数值；保险例最终需要一个类别，像判断邮件是不是垃圾邮件一样。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="8:14" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="8:23" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="8:46" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>他先把数据画成散点，横轴是年龄，纵轴是 0 和 1，代表没有和有保险。由于示例中的点无法全落在同一条直线上，讲者先用<button class="term" data-def="在这个演示里用于拟合一条直线，让它尽量贴近这些数据点。">线性回归</button>找一条拟合线，然后读出每个年龄的分数。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:27" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:45" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="2:08" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>用这条线预测 85 岁时，直线上的值超过 1。讲者的分类规则是用 0.5 作<button class="term" data-def="把分数划为两类的界线。在本例中，分数达到 0.5 时归入预测会买的一类。">阈值</button>，达到或超过它就判为会买，低于它就判为不会买。在这次直线演示里，0.5 对应的年龄在 42 岁左右。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="2:33" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="2:55" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="3:10" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>接着他加入很高龄而且有保险的数据点，拟合线随之变动。阈值仍是 0.5，然而它在这条新直线对应的年龄变成了大约 48 岁，一些点因此被分错。讲者在第 3 集 3:26 开始对照两次演示。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="3:26" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="3:41" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="3:56" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>讲者改用一条 S 形曲线来展示另一种划分。这个示例中的一些错分可以减少，仍有些点可能分错。讲者把拟合出来的函数看作根据数据作出的估计。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="4:11" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="4:18" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="4:25" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <h3>先算线性值，再算激活分数</h3>
+    <p><button class="term" data-def="一种 S 形函数。输入越大，输出越接近 1；输入越小，输出越接近 0。">Sigmoid</button> 可以把输入变成介于 0 和 1 的分数。输入记作 z，讲者给出的公式是 <code>1 / (1 + e<sup>−z</sup>)</code>，其中 e 是一个常数，在视频中近似取 2.71。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="4:42" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="5:06" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="5:21" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="5:40" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>讲者用 200 说明正输入很大时发生什么。此时 e 的负输入次方很小，分母接近 1，因此输出接近 1。输入为很大的负数时，分母会变大，输出就接近 0。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="5:46" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="5:55" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="6:11" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="6:21" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>讲者把逻辑回归的计算分成两步。先把年龄 x 放进直线式 <code>y = mx + b</code> 算出 y，再把 y 当作 sigmoid 的输入。线性式里的 m 是乘年龄的系数，b 是加在后面的<button class="term" data-def="加在线性值里的常数，通常写作 b。">偏置</button>。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="7:00" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="7:15" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="7:32" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="7:49" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="10:17" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>得到 sigmoid 分数后，才和 0.5 比较来选一个类别。讲者把前面两步放在同一个圆圈中，称它为一个<button class="term" data-def="本集用线性式和随后应用的激活函数来解释的计算单元。">神经元</button>。他把 sigmoid 称作这个例子里的<button class="term" data-def="接在线性值之后做变换的函数，本例选用 sigmoid。">激活函数</button>。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="8:55" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="11:28" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="11:44" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="15:13" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>
+      <p>回看第 3 集时留意 Z 的含义。5:06–5:40 讲公式时，Z 是送入 sigmoid 的值。10:26 讲第二步时，讲者用 Z 指代 sigmoid 的结果，15:22 拿来和 0.5 比较的 Z 就是这个输出分数。</p>
+    </div>
+    <p>保险数据示例的系数约为 0.042、截距约为 −1.53。讲者随后对比两个年龄，给出 35 岁的分数 0.48 和 43 岁的分数 0.57，对应低于和高于 0.5，所以分别判作不会买和会买。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="9:18" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="9:50" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="10:35" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="10:51" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="11:14" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>
+      <p>用上面圆整后的系数验算，可以亲手分开这两个中间量。35 × 0.042 − 1.53 约为 −0.06，送入 sigmoid 约为 0.485。43 岁时对应约 0.276 和 0.569。把得到的分数各与 0.5 比一次，就能核对自己在哪一步作了分类决定。</p>
+    </div>
+    <h3>同一个神经元也能接收多项输入</h3>
+    <p>讲者把年龄称为<button class="term" data-def="从样本拿来作为模型输入的一个量，例如这个示例里的年龄。">特征</button>，又设想加入收入和教育程度。现在有三项输入，仍然可以用一个神经元。给额外特征举的两个新系数是讲者为说明写法临时选的。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="12:25" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="12:47" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="13:21" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="13:29" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="14:36" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <p>每一项输入各有一个<button class="term" data-def="乘在某个特征上的系数，例如 w₁ 乘 x₁。">权重</button>。把三个乘积相加再加偏置，线性值就是 <code>w₁x₁ + w₂x₂ + w₃x₃ + b</code>。把这个值送入 sigmoid，随后还可以像一项输入时那样，用 0.5 把分数划为两类。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="13:39" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="13:56" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="14:28" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="15:06" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VhRtaziEWd4" data-label="What is a neuron? | Deep Learning Tutorial 3 (Tensorflow Tutorial, Keras &amp; Python)" data-t="15:22" data-v="03_what-is-a-neuron-deep-learning-tutorial-3-tensorfl">出处</a></p>
+    <div class="recap"><b>一句话记住</b> 在线性组合之后用 sigmoid 得到分数，再按阈值给出类别。</div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d2q1" data-day="2" data-answer="a">
+      <p class="q">讲者得到 0.57，接下来用哪一步得出「预测会买」？</p>
+      <button class="opt" data-k="a">用 0.57 和阈值 0.5 比较</button>
+      <button class="opt" data-k="b">把 0.57 当成输入年龄</button>
+      <button class="opt" data-k="c">把 0.57 设为年龄的权重</button>
+      <div class="explain" hidden><b>比较阈值。</b> 0.57 高过 0.5，所以预测类别为 1。</div>
+    </div>
+    <div class="quiz" data-id="d2q2" data-day="2" data-answer="c">
+      <p class="q">从年龄扩充到年龄、收入和教育程度以后，讲者怎样计算激活之前的值？</p>
+      <button class="opt" data-k="a">分别作三个分类，再把类别相加</button>
+      <button class="opt" data-k="b">把三个输入直接各与 0.5 比较</button>
+      <button class="opt" data-k="c">把各输入乘以对应权重，求和再加偏置</button>
+      <div class="explain" hidden><b>先合并加权输入。</b> 一个神经元可以接收这三项特征，合成一个线性值之后再应用 sigmoid。</div>
+    </div>
+    <div class="quiz" data-id="d2q3" data-day="2" data-answer="b">
+      <p class="q">在直线演示中，加入很高龄且有保险的样本后，哪件事发生了？</p>
+      <button class="opt" data-k="a">分数阈值改成了 48</button>
+      <button class="opt" data-k="b">拟合线改变，0.5 对应的年龄变了</button>
+      <button class="opt" data-k="c">所有点都被正确分类</button>
+      <div class="explain" hidden><b>0.5 对应的年龄变了。</b> 讲者继续用 0.5 划分，拟合线移动就让交点的年龄改变。</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>选一个自己反复遇到的二选一判断。写出两个类别和两三项可观察的输入，再为一条实际发生的记录填上这些输入。想一个分数达到多少才采取行动的规则，把结果留到明天。</p>
+    <textarea data-note="d2" placeholder="我要判断……或……&#10;我可以观察……&#10;一条记录是……&#10;我的分数规则是……"></textarea>
+    <div class="saved" data-saved="d2"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我刚学了一个神经元先合并输入、再得到激活分数，最后比较阈值。我的背景是：____。帮我从工作或生活中挑一个二选一判断，问我有哪些可观察的输入，然后让我用一条自己熟悉的记录试填。">复制提问</button></div>
+  </div>
+  <button class="finish" data-day="2">完成第 2 天</button>
+  <p class="next-note" data-next="2" hidden>明天看多个神经元如何接力汇总分数。</p>
+</section>
+
+<section class="pane day" data-pane="3" hidden>
+  <p class="kicker">第 3 天 · 约 20 分钟</p>
+  <h2>多个神经元怎样接力认出考拉</h2>
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="3"></div>
+    <div class="recall" data-id="d3w1" data-day="3">
+      <p class="q">昨天的一颗神经元收到年龄、收入、教育程度时，在应用 sigmoid 之前要做什么？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>把各项输入分别乘上对应权重，把乘积加起来再加偏置。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+    <h3>从整张图片拆到一个部位</h3>
+    <p>讲者设想一组学生从没见过考拉。任务是训练他们看到一张图片时，能判断里面有没有考拉。为了说明这个小组怎么运作，他先假设学生已经训练好，然后才回头讲训练是怎么发生的。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="0:08" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="0:21" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="1:12" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>讲者把辨认任务分给几个人。比如一个学生专门看眼睛，另一个专门看鼻子。每人看同一张图片，就自己负责的部位给一个 0 到 1 的分数。讲者用眼睛来举例，0 表示非常确定看见的并非考拉眼睛，1 表示非常确定看见的是考拉眼睛，0.5 表示拿不准。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="0:36" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="0:49" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="0:57" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="1:04" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>给他们一张狮子的图片时，负责眼睛的人指出眼睛虽然是圆的，外观和考拉眼睛相差很大，所以只给了 0.03。负责鼻子的学生也会给自己的分数。讲者在这里用大于 0.5 表示某个部位看起来像考拉的。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="1:36" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="1:42" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="1:50" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="1:58" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <h3>用几个部位的结果判断脸</h3>
+    <p>再加入一位专看耳朵的同学。看眼睛、鼻子、耳朵的三个人把各自分数交给负责辨认考拉脸的同学。于是同一张图片有了另一个层次的判断。她要用部位信息算出一个脸的分数。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="2:07" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="2:16" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="2:24" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="2:55" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>讲者认为考拉的鼻子很显眼，在演示公式中给鼻子的分数较大的权重。其他部位也有自己的分数。这里的权重影响的是部位分数怎样进入脸的判断，最后算出来的已经是脸这一级的分数了。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="2:41" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="2:48" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="2:55" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>讲者在第 4 集 3:12 开始比较两张示例照片。对考拉照片算出的脸分是 0.79，超过 0.5。换成狮子图，脸分是 0.15，和辨认考拉脸的门槛差得很远。眼睛的 0.03 是学生给狮子图的单项分数，0.15 是接收了多个部位分数以后给它的脸分。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="1:42" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="3:12" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="3:20" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="3:27" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <h3>把脸与身体汇总成最后判断</h3>
+    <p>这个小组还有一个并行分工。两位学生分别看腿和尾巴，再把判断交给负责辨认考拉身体的同学。这位同学做的是身体层次的判断，就像另一位同学负责脸一样。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="3:44" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="3:53" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>负责脸和负责身体的两位同学再把结果交给作最后判断的同学。他也用公式汇总，讲者在这一级的示例中让脸的权重更大。最后一个答案才是整张图片有没有考拉。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="4:00" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="4:08" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="4:24" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>讲者把各个学生类比为神经元，每个神经元完成一部分工作，再把结果交给后面一组。眼睛、鼻子等部位的判断在第一层，脸和身体的判断属于<button class="term" data-def="在这段比喻里，位于部位判断和最后答案之间，接收前面的结果再继续汇总的一层。">隐藏层</button>，负责整张图片的人对应<button class="term" data-def="本例中给出图片是否有考拉的最终判断的一层。">输出层</button>。这个故事的分工先按已经训练好的状态来讲。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="4:31" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="4:39" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="4:48" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="4:56" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>
+      <p>回看第 4 集 2:07 和 3:44。在纸上画两条汇总路线，把「眼睛、鼻子、耳朵」连到「脸」，把「腿、尾巴」连到「身体」，最后把脸和身体连到整图判断。将 0.03 和 0.15 写在狮子图的相应位置，读出每个分数回答的问题，再给两条路线说一遍相同点。</p>
+    </div>
+    <div class="recap"><b>一句话记住</b> 在考拉比喻里，分数经过部位、脸与身体、整张图三个层次，越往后汇总的范围越大。</div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d3q1" data-day="3" data-answer="c">
+      <p class="q">讲者给狮子图算出的 0.15 负责回答哪一个问题？</p>
+      <button class="opt" data-k="a">它的眼睛像不像考拉眼睛</button>
+      <button class="opt" data-k="b">整张图片有没有考拉</button>
+      <button class="opt" data-k="c">它的脸像不像考拉脸</button>
+      <div class="explain" hidden><b>它的脸像不像考拉脸。</b> 眼睛的单项分数是 0.03，0.15 是汇总后的脸分。</div>
+    </div>
+    <div class="quiz" data-id="d3q2" data-day="3" data-answer="a">
+      <p class="q">最后作整图判断的学生直接接收哪些结果？</p>
+      <button class="opt" data-k="a">脸的判断和身体的判断</button>
+      <button class="opt" data-k="b">眼睛和鼻子的原始分数</button>
+      <button class="opt" data-k="c">腿和尾巴的原始分数</button>
+      <div class="explain" hidden><b>脸和身体的判断。</b> 负责各部位的人先把结果交给中间一层。</div>
+    </div>
+    <div class="quiz" data-id="d3q3" data-day="3" data-answer="b">
+      <p class="q">在讲者的脸部示意公式中，为什么鼻子的权重较大？</p>
+      <button class="opt" data-k="a">负责鼻子的学生也是最终判断者</button>
+      <button class="opt" data-k="b">讲者觉得考拉的鼻子比较显眼</button>
+      <button class="opt" data-k="c">照片中的尾巴要由鼻子的权重表示</button>
+      <div class="explain" hidden><b>考拉的鼻子比较显眼。</b> 讲者用较大的权重表示鼻子的分数对脸部判断影响更大。</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>挑一个你需要从照片里认出的东西，写下三项可见线索。给其中两项线索设一个中间判断，再写清中间结果如何与第三项线索合起来，给出整张图的结论。</p>
+    <textarea data-note="d3" placeholder="我想辨认……&#10;线索一、二合起来先判断……&#10;中间判断和线索三合起来决定……"></textarea>
+    <div class="saved" data-saved="d3"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我刚学了考拉识别里怎样把局部判断逐层汇总。我的背景是：____。请问我常需要从照片认出什么，帮我列三个能观察的局部线索，再提示我把两个线索合成一个中间判断。">复制提问</button></div>
+  </div>
+  <button class="finish" data-day="3">完成第 3 天</button>
+  <p class="next-note" data-next="3" hidden>明天回到小组还没学会时，看他们怎样根据错误调整。</p>
+</section>
+
+<section class="pane day" data-pane="4" hidden>
+  <p class="kicker">第 4 天 · 约 20 分钟</p>
+  <h2>小组怎样从错误中学会辨认</h2>
+  <div class="step">
+    <div class="step-h"><span class="n">1</span>热身<span class="t">2 分钟</span></div>
+    <div class="review-slot" data-day="4"></div>
+    <div class="recall" data-id="d4w1" data-day="4">
+      <p class="q">昨天讲到，作最后判断的同学直接从哪两个人那里接收结果？</p>
+      <button class="reveal">想好了，看答案</button>
+      <div class="a" hidden>负责判断脸的人和负责判断身体的人。<div class="rate"><button data-r="ok">记得</button><button data-r="no">没记住</button></div></div>
+    </div>
+  </div>
+  <div class="step lesson">
+    <div class="step-h"><span class="n">2</span>今天学<span class="t">9 分钟</span></div>
+    <h3>先让小组猜，再对照正确答案</h3>
+    <p>讲者现在回到训练前，把这些学生放在一间教室里，给他们一张图片。学生起初只会猜自己负责的部位像不像。结果逐层传过去，最后的同学根据他们的判断，猜整张图片有没有考拉。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="5:04" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="5:21" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="5:28" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="5:35" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>教室外站着知道正确答案的监督者。讲者用的一轮示例里，作最终判断的同学说图片看着不像考拉，监督者指出错了，照片里确实有考拉。在故事中，这个纠正发生在小组已经交出判断之后。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="5:42" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="5:51" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="6:00" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>最后的同学回到教室，将结果告诉负责脸和负责身体的人，问他们先前给的分数。他们再回到负责各部位的同学那里，把这次出错的消息传过去。于是打分时靠近开头的人也能得到这次反馈。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="6:00" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="6:08" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="6:16" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="6:30" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <h3>把反馈传回去，并用更多样本练习</h3>
+    <p>讲者把反馈由最后判断者往前传称作反向误差传播。在这个故事里，小组得到反馈后会调整各自的权重，然后用许多图片重复。讲者说，这样练习使小组逐渐更擅长辨认。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="6:30" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="6:38" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="6:52" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="7:15" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="7:32" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>讲者提到，计算怎样改善权重时会用到导数，这一段介绍的是反馈如何传，并没有展开具体算法。他也借小时候学骑车来比喻反复试错，练习者一次次试，逐渐更熟练。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="7:47" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="7:55" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="8:03" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="8:20" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>讲者随后重新审视这个故事。先给每个人指定部位、再把结果逐层汇总，看起来像他所说的分布式计算。他更想强调训练本身，设想一开始没有告诉学生各自要负责哪项特征，他们在练习中学会该注意什么。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="9:00" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="9:09" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="9:18" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="9:26" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="9:34" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="9:42" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <p>这个设想联系到讲者谈的复杂数据。面对它时，人可能事先不知道应当找哪些特征。他举出由输入层、隐藏层和输出层组成的网络，说明给网络许多数据来学习特征的思路。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="9:57" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="10:04" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="10:12" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ER2It2mIagI" data-label="Neural Network Simply Explained | Deep Learning Tutorial 4 (Tensorflow2.0, Keras &amp; Python)" data-t="10:20" data-v="04_neural-network-simply-explained-deep-learning-tuto">出处</a></p>
+    <div class="extra"><span class="lab">补充理解 · 不是课程原话</span>
+      <p>回看第 4 集 5:42–6:52。沿着昨天画的学生分工，先用箭头标出判断是怎么传到监督者那里的，再用另一种颜色标出错误反馈沿哪条路线返回。圈出「已经有预测」和「已经知道正确答案」这两个时点。</p>
+    </div>
+    <h3>这套教程从哪里调用 Keras</h3>
+    <p>第 6 集介绍录课时的工具。讲者把 PyTorch 和 TensorFlow 放在深度学习框架一组，也提到微软的 CNTK。他当时用「封装」来解释 Keras，说它可以把使用 TensorFlow、CNTK、Theano 的编程操作变得方便一些。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="0:00" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="0:17" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="0:23" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="0:31" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="0:46" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a></p>
+    <p>讲者先展示了单独使用 Keras 的代码片段，随后展示从 TensorFlow 2.0 里使用 Keras 的片段。以前单独使用 Keras 的做法中，可以指定<button class="term" data-def="讲者在介绍独立 Keras 时用来指底层所依托的计算框架。">后端</button>，视频中举了 TensorFlow、CNTK 和 Theano。可以在第 6 集 1:03 和 1:21 对照这两个片段。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:03" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:12" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:21" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:44" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:53" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a></p>
+    <p>本系列选择从 TensorFlow 里用 Keras 的便捷接口。讲者说按这个系列的做法无需另外安装独立 Keras，也不展开切换后端的做法。<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:29" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:36" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="1:53" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a><a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z-ZR_8BZ1wQ" data-label="Pytorch vs Tensorflow vs Keras | Deep Learning Tutorial 6 (Tensorflow Tutorial, Keras &amp; Python)" data-t="2:01" data-v="05_pytorch-vs-tensorflow-vs-keras-deep-learning-tutor">出处</a></p>
+    <div class="recap"><b>一句话记住</b> 训练时先得到判断，再根据反馈调整；本系列之后用 TensorFlow 里的 Keras 写程序。</div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">3</span>马上试<span class="t">3 分钟</span></div>
+    <div class="quiz" data-id="d4q1" data-day="4" data-answer="b">
+      <p class="q">小组误判图片里没有考拉后，讲者用什么顺序说明反馈？</p>
+      <button class="opt" data-k="a">各部位的学生先告诉监督者正确答案，再请最后一位评分</button>
+      <button class="opt" data-k="b">监督者指出错误，最后判断的人把反馈经中间一层传给前面的人</button>
+      <button class="opt" data-k="c">监督者站在教室外等待，小组只保留第一次猜测</button>
+      <div class="explain" hidden><b>反馈经中间一层往前传。</b> 监督者知道正确答案，讲者用小组传播纠正消息来说明反向误差传播。</div>
+    </div>
+    <div class="quiz" data-id="d4q2" data-day="4" data-answer="a">
+      <p class="q">如果按第 6 集的安排继续跟课程写代码，讲者选了哪个入口？</p>
+      <button class="opt" data-k="a">使用 TensorFlow 里的 Keras</button>
+      <button class="opt" data-k="b">为本系列先切换到 CNTK 后端</button>
+      <button class="opt" data-k="c">本系列的例子只用 PyTorch</button>
+      <div class="explain" hidden><b>从 TensorFlow 调用 Keras。</b> 独立安装 Keras 和切换后端是讲者对比时说到的做法。</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-h"><span class="n">4</span>用到你身上<span class="t">6 分钟</span></div>
+    <p>拿出昨天的图片辨认规则，选一张已知正确答案的图片。先用自己的线索写一次判断，再对照正确答案。写下哪条线索最容易让你猜错，以及拿到下一张图时准备怎么复查它。</p>
+    <textarea data-note="d4" placeholder="我先猜……&#10;正确答案是……&#10;最容易误判的线索是……&#10;下一张我会检查……"></textarea>
+    <div class="saved" data-saved="d4"></div>
+    <div class="stuck"><span>卡住了？把这段提问复制给任意一个 AI。</span>
+      <button class="copy" data-prompt="我刚学了考拉小组如何猜测、接受纠正并调整权重。我的背景是：____。帮我用一个已知答案的图片样本，分别写下初次判断、正确答案、可能误导我的线索和我下次要验证的做法。">复制提问</button></div>
+  </div>
+  <button class="finish" data-day="4">完成第 4 天</button>
+  <p class="next-note" data-next="4" hidden>接下来做章末小测。</p>
+</section>
+
+<section class="pane day" data-pane="test" hidden>
+  <p class="kicker">章末小测</p>
+  <h2>从入门条件到训练反馈</h2>
+  <div class="quiz" data-id="t1" data-day="test" data-answer="b">
+    <p class="q">讲者用哪件事来说明算力条件的变化？</p>
+    <button class="opt" data-k="a">同一张照片上的脸部分数高于眼睛分数</button>
+    <button class="opt" data-k="b">他跑过的一个任务在旧电脑上需要数小时，录课时可以在几秒内运行</button>
+    <button class="opt" data-k="c">pandas 播放列表可以先看前约 9 段</button>
+    <div class="explain" hidden><b>他对比了同一任务的运行时间。</b> 这是讲者用个人经历说明硬件进步的例子。</div>
+  </div>
+  <div class="quiz" data-id="t2" data-day="test" data-answer="a">
+    <p class="q">在保险例里，将线性值送入 sigmoid 会得到什么？</p>
+    <button class="opt" data-k="a">一个介于 0 和 1 的分数</button>
+    <button class="opt" data-k="b">一个新的输入特征</button>
+    <button class="opt" data-k="c">已经确定的购保结果</button>
+    <div class="explain" hidden><b>一个分数。</b> 讲者接下来才用阈值把它归入两个类别之一。</div>
+  </div>
+  <div class="quiz" data-id="t3" data-day="test" data-answer="c">
+    <p class="q">在考拉故事里，负责脸和负责身体的学生对应哪一层？</p>
+    <button class="opt" data-k="a">最终输出层</button>
+    <button class="opt" data-k="b">第一层</button>
+    <button class="opt" data-k="c">隐藏层</button>
+    <div class="explain" hidden><b>隐藏层。</b> 他们接收各部位的结果，再把脸与身体的判断传给最后一位。</div>
+  </div>
+  <div class="quiz" data-id="t4" data-day="test" data-answer="b">
+    <p class="q">在考拉故事中，学生怎么知道小组猜错了？</p>
+    <button class="opt" data-k="a">第一层每位同学本来就知道正确答案</button>
+    <button class="opt" data-k="b">知道正确答案的监督者纠正了最后的预测</button>
+    <button class="opt" data-k="c">脸的分数一高就说明猜错了</button>
+    <div class="explain" hidden><b>监督者提供纠正。</b> 最后一位先报告预测，得到反馈后再传回组内。</div>
+  </div>
+  <div class="quiz" data-id="t5" data-day="test" data-answer="a">
+    <p class="q">讲者谈复杂数据时，想用训练解释哪一种可能性？</p>
+    <button class="opt" data-k="a">网络可以从数据中学会注意什么特征</button>
+    <button class="opt" data-k="b">每个神经元的任务只由人预先逐一指派</button>
+    <button class="opt" data-k="c">训练把所有部位的分数设为同一个数</button>
+    <div class="explain" hidden><b>从数据里学习特征。</b> 讲者用无需预先给每个学生指派观察任务的设想来说明这一点。</div>
+  </div>
+  <div class="quiz" data-id="t6" data-day="test" data-answer="c">
+    <p class="q">哪句话准确描述了第 6 集为本系列作的工具决定？</p>
+    <button class="opt" data-k="a">每次写代码先把独立 Keras 的后端换成 Theano</button>
+    <button class="opt" data-k="b">只用 CNTK 讲模型的训练</button>
+    <button class="opt" data-k="c">使用 TensorFlow 2.0 里的 Keras 接口</button>
+    <div class="explain" hidden><b>使用 TensorFlow 里的 Keras。</b> 这是讲者为该系列后续程序选择的做法。</div>
+  </div>
+  <div class="score" id="score" hidden></div>
+</section>
+
+<section class="pane day" data-pane="mist" hidden>
+  <p class="kicker">错题本</p>
+  <h2>需要再看一眼的题</h2>
+  <div id="mist-list"></div>
+</section>
+
+<details class="internal">
+  <summary>内部改版说明</summary>
+  <div class="in"></div>
+</details>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const one = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const panes = new Map(all(".pane[data-pane]").map(pane => [pane.dataset.pane, pane]));
+  const tabs = all(".tab[data-go]").filter(tab => {
+    tab.hidden = !panes.has(tab.dataset.go);
+    return !tab.hidden;
+  });
+  const days = all("section.pane.day[data-pane]")
+    .map(pane => pane.dataset.pane)
+    .filter(id => /^\d+$/.test(id));
+  const dayLabel = id => id === "test" ? "章末小测" : "第 " + id + " 天";
+  const storageKey = "study-open-courses:" + document.title;
+  const progress = one("#prog-text");
+  const tabsStrip = one(".tabs");
+  const hint = one("#tabs-hint");
+  const start = one("#go-today");
+  const state = {done: {}, quiz: {}, recall: {}, notes: {}, wrong: {}};
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    for (const key of Object.keys(state)) {
+      if (stored?.[key] && typeof stored[key] === "object") state[key] = stored[key];
+    }
+  } catch {
+    // The course remains usable when browser storage is unavailable.
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  let toastTimer;
+  function toast(text) {
+    const element = one("#toast");
+    element.textContent = text;
+    element.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => element.classList.remove("show"), 1800);
+  }
+
+  function nextPane() {
+    return days.find(day => !state.done[day]) || (panes.has("test") ? "test" : null);
+  }
+
+  function updateOverflowHint() {
+    const overflow = tabsStrip.scrollWidth - tabsStrip.clientWidth;
+    tabsStrip.classList.toggle("more", tabsStrip.scrollLeft < overflow - 4);
+    hint.hidden = overflow <= 4;
+  }
+
+  function show(id) {
+    if (!panes.has(id)) return;
+    for (const [key, pane] of panes) pane.hidden = key !== id;
+    for (const tab of tabs) {
+      const active = tab.dataset.go === id;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active) tab.scrollIntoView({inline: "nearest", block: "nearest"});
+    }
+    if (id === "mist") renderMistakes();
+    if (days.indexOf(id) > 0) renderReview(id);
+    window.scrollTo(0, 0);
+    try {
+      history.replaceState(null, "", "#" + id);
+    } catch {
+      // Some local-file viewers restrict history changes.
+    }
+    updateOverflowHint();
+  }
+
+  function updateProgress() {
+    const count = days.filter(day => state.done[day]).length;
+    progress.textContent = count + " / " + days.length + " 天";
+    one("#prog-bar").style.width = (count / days.length * 100) + "%";
+    for (const tab of tabs) tab.classList.toggle("done", Boolean(state.done[tab.dataset.go]));
+    for (const button of all(".finish[data-day]")) {
+      const day = button.dataset.day;
+      if (!state.done[day]) continue;
+      button.classList.add("is-done");
+      button.textContent = nextPane() ? "已完成，继续学习" : "已完成";
+      button.disabled = !nextPane();
+      const note = all("[data-next]").find(el => el.dataset.next === day);
+      if (note) note.hidden = false;
+    }
+    const wrong = Object.keys(state.wrong).length;
+    one("#mist-cnt").textContent = wrong || "";
+    if (start) {
+      const next = nextPane();
+      start.disabled = !next;
+      start.textContent = !next ? "本章已完成" : next === "test" ? "去做章末小测" :
+        (count ? "继续学习" : "开始") + dayLabel(next);
+    }
+    updateOverflowHint();
+  }
+
+  function addWrong(id, day, label, question, answer) {
+    state.wrong[id] = {day, from: dayLabel(day) + " · " + label, q: question, a: answer, t: Date.now()};
+  }
+
+  function bindRecall(card, reviewId) {
+    const reveal = one(".reveal", card);
+    const answer = one(".a", card);
+    if (!reveal || !answer) return;
+    const id = card.dataset.id;
+    const ratings = all(".rate button", card);
+    const setRating = rating => {
+      for (const button of ratings) {
+        button.classList.toggle("on-ok", button.dataset.r === "ok" && rating === "ok");
+        button.classList.toggle("on-no", button.dataset.r === "no" && rating === "no");
+      }
+    };
+    const showAnswer = () => {
+      reveal.hidden = true;
+      answer.hidden = false;
+    };
+    reveal.addEventListener("click", showAnswer);
+    if (!reviewId && state.recall[id]) {
+      showAnswer();
+      setRating(state.recall[id]);
+    }
+    for (const button of ratings) button.addEventListener("click", () => {
+      const rating = button.dataset.r;
+      setRating(rating);
+      if (reviewId) {
+        if (rating === "ok") delete state.wrong[reviewId];
+        toast(rating === "ok" ? "已从错题本移除" : "已保留在错题本");
+      } else if (id) {
+        state.recall[id] = rating;
+        if (rating === "ok") {
+          delete state.wrong[id];
+        } else {
+          const copy = answer.cloneNode(true);
+          one(".rate", copy)?.remove();
+          addWrong(id, card.dataset.day, "热身", one(".q", card).textContent, copy.textContent.trim());
+        }
+      }
+      save();
+      updateProgress();
+    });
+  }
+
+  function renderReview(day) {
+    const slot = all(".review-slot").find(el => el.dataset.day === day);
+    if (!slot) return;
+    slot.replaceChildren();
+    const cards = Object.entries(state.wrong)
+      .filter(([, item]) => days.includes(item.day) && days.indexOf(item.day) < days.indexOf(day))
+      .sort(([, a], [, b]) => a.t - b.t)
+      .slice(0, 2);
+    for (const [id, item] of cards) {
+      const card = document.createElement("div");
+      card.className = "recall";
+      card.innerHTML = '<span class="tag"></span><p class="q"></p>' +
+        '<button class="reveal">想好了，看答案</button><div class="a" hidden>' +
+        '<span class="txt"></span><div class="rate"><button data-r="ok">这次记得</button>' +
+        '<button data-r="no">还没记住</button></div></div>';
+      one(".tag", card).textContent = "错题本 · 来自" + item.from;
+      one(".q", card).textContent = item.q;
+      one(".txt", card).textContent = item.a;
+      slot.append(card);
+      bindRecall(card, id);
+    }
+  }
+
+  function renderMistakes() {
+    const box = one("#mist-list");
+    if (!box) return;
+    box.replaceChildren();
+    const entries = Object.entries(state.wrong);
+    if (!entries.length) box.innerHTML = '<p class="mist-empty">还没有错题。</p>';
+    for (const [id, item] of entries) {
+      const card = document.createElement("div");
+      card.className = "mist";
+      card.innerHTML = '<div class="from"></div><p class="q"></p><p class="a"></p>' +
+        '<button class="ghost">已掌握</button>';
+      one(".from", card).textContent = item.from;
+      one(".q", card).textContent = item.q;
+      one(".a", card).textContent = item.a;
+      one(".ghost", card).addEventListener("click", () => {
+        delete state.wrong[id];
+        save();
+        updateProgress();
+        renderMistakes();
+      });
+      box.append(card);
+    }
+  }
+
+  function renderScore() {
+    const score = one("#score");
+    if (!score) return;
+    const quizzes = all('.quiz[data-day="test"]');
+    score.hidden = !quizzes.length || quizzes.some(quiz => !state.quiz[quiz.dataset.id]);
+    if (score.hidden) return;
+    const correct = quizzes.filter(quiz => state.quiz[quiz.dataset.id] === quiz.dataset.answer).length;
+    score.textContent = "答对 " + correct + " / " + quizzes.length;
+  }
+
+  for (const card of all(".recall")) bindRecall(card);
+  for (const quiz of all(".quiz[data-id][data-answer]")) {
+    const options = all(".opt[data-k]", quiz);
+    const explanation = one(".explain", quiz);
+    const correct = quiz.dataset.answer;
+    const id = quiz.dataset.id;
+    function showAnswer(picked) {
+      for (const option of options) {
+        option.disabled = true;
+        option.classList.toggle("right", option.dataset.k === correct);
+        option.classList.toggle("wrong", option.dataset.k === picked && picked !== correct);
+      }
+      if (explanation) explanation.hidden = false;
+    }
+    if (state.quiz[id]) showAnswer(state.quiz[id]);
+    for (const option of options) option.addEventListener("click", () => {
+      const picked = option.dataset.k;
+      state.quiz[id] = picked;
+      showAnswer(picked);
+      if (picked !== correct) {
+        const answer = options.find(el => el.dataset.k === correct)?.textContent || "";
+        const question = one(".q", quiz)?.textContent || "";
+        addWrong(id, quiz.dataset.day, "小题", question, explanation?.textContent.trim() || answer);
+      }
+      save();
+      updateProgress();
+      renderScore();
+    });
+  }
+  renderScore();
+
+  for (const field of all("textarea[data-note]")) {
+    const id = field.dataset.note;
+    field.value = state.notes[id] ?? field.value;
+    const message = all("[data-saved]").find(el => el.dataset.saved === id);
+    field.addEventListener("input", () => {
+      state.notes[id] = field.value;
+      const stored = save();
+      if (message) message.textContent = stored ? "已保存在这台设备上" : "此浏览器无法保存到本机";
+    });
+  }
+
+  for (const button of all(".copy[data-prompt]")) {
+    button.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(button.dataset.prompt);
+        toast("已复制");
+      } catch {
+        window.prompt("复制下面这段", button.dataset.prompt);
+      }
+    });
+  }
+
+  for (const source of all("a.src[data-t]")) {
+    if (!source.dataset.t) continue;
+    source.textContent = "视频 · " + (source.dataset.label || "课程") + " · " + source.dataset.t;
+    source.title = "打开后拖到 " + source.dataset.t;
+  }
+
+  for (const term of all(".term[data-def]")) {
+    const host = term.closest("li,p") || term;
+    let note;
+    term.setAttribute("aria-expanded", "false");
+    term.addEventListener("click", () => {
+      if (note) {
+        note.remove();
+        note = null;
+        term.setAttribute("aria-expanded", "false");
+      } else {
+        note = document.createElement(host.tagName === "LI" ? "li" : "div");
+        note.className = "term-note";
+        note.textContent = term.textContent + "：" + term.dataset.def;
+        host.insertAdjacentElement("afterend", note);
+        term.setAttribute("aria-expanded", "true");
+      }
+    });
+  }
+
+  for (const button of all(".finish[data-day]")) {
+    button.addEventListener("click", () => {
+      const day = button.dataset.day;
+      if (!days.includes(day)) return;
+      if (state.done[day]) {
+        show(nextPane());
+        return;
+      }
+      state.done[day] = Date.now();
+      save();
+      updateProgress();
+      toast(days.every(id => state.done[id]) ? "本章正文学完了" : dayLabel(day) + "完成");
+    });
+  }
+
+  for (const [index, tab] of tabs.entries()) {
+    const id = tab.dataset.go;
+    const pane = panes.get(id);
+    tab.id = "tab-" + id;
+    pane.id ||= "pane-" + id;
+    pane.setAttribute("role", "tabpanel");
+    pane.setAttribute("aria-labelledby", tab.id);
+    tab.setAttribute("aria-controls", pane.id);
+    tab.addEventListener("click", () => show(id));
+    tab.addEventListener("keydown", event => {
+      const target = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      tabs[target].focus();
+      show(tabs[target].dataset.go);
+    });
+  }
+  start?.addEventListener("click", () => show(nextPane()));
+  tabsStrip.addEventListener("scroll", updateOverflowHint, {passive: true});
+  window.addEventListener("resize", updateOverflowHint);
+  updateProgress();
+  const initial = location.hash.slice(1);
+  show(panes.has(initial) ? initial : panes.has("home") ? "home" : days[0]);
+})();
+</script>
+</body>
+</html>

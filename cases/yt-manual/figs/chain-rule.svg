@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" font-family="system-ui,-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif">
+  <rect width="680" height="280" fill="#ffffff" rx="8"/>
+  <text x="340" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#18201d">链式法则：微调权重如何一路影响单样本代价 C₀</text>
+  <text x="340" y="50" text-anchor="middle" font-size="12" fill="#64706b">每层 1 个神经元的极简网络：z^(L) = w^(L)a^(L-1) + b^(L)，a^(L) = σ(z^(L))，C₀ = (a^(L) − y)²</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#146c5a"/>
+    </marker>
+  </defs>
+
+  <!-- Nodes -->
+  <rect x="34" y="92" width="110" height="72" rx="8" fill="#f0eee6" stroke="#d9ddd6"/>
+  <text x="89" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#18201d">输入与参数</text>
+  <text x="89" y="138" text-anchor="middle" font-size="12" fill="#64706b">w^(L), b^(L), a^(L-1)</text>
+
+  <line x1="148" y1="128" x2="206" y2="128" stroke="#146c5a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="177" y="114" text-anchor="middle" font-size="11" fill="#146c5a" font-weight="700">∂z / ∂w = a^(L-1)</text>
+
+  <rect x="212" y="92" width="110" height="72" rx="8" fill="#dff1ea" stroke="#146c5a"/>
+  <text x="267" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#146c5a">z^(L)</text>
+  <text x="267" y="144" text-anchor="middle" font-size="11" fill="#18201d">加权和 + 偏置</text>
+
+  <line x1="326" y1="128" x2="384" y2="128" stroke="#146c5a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="355" y="114" text-anchor="middle" font-size="11" fill="#146c5a" font-weight="700">∂a / ∂z = σ'(z)</text>
+
+  <rect x="390" y="92" width="110" height="72" rx="8" fill="#dff1ea" stroke="#146c5a"/>
+  <text x="445" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#146c5a">a^(L)</text>
+  <text x="445" y="144" text-anchor="middle" font-size="11" fill="#18201d">输出激活值</text>
+
+  <line x1="504" y1="128" x2="554" y2="128" stroke="#146c5a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="529" y="114" text-anchor="middle" font-size="11" fill="#146c5a" font-weight="700">2(a^(L)−y)</text>
+
+  <rect x="560" y="92" width="90" height="72" rx="8" fill="#f8eadc" stroke="#9b5d27"/>
+  <text x="605" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#9b5d27">C₀</text>
+  <text x="605" y="144" text-anchor="middle" font-size="11" fill="#18201d">单样本代价</text>
+
+  <!-- Summary formula -->
+  <rect x="34" y="192" width="616" height="62" rx="8" fill="#f0eee6"/>
+  <text x="342" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#18201d">三段比值相乘：∂C₀ / ∂w^(L) = (∂z^(L) / ∂w^(L)) · (∂a^(L) / ∂z^(L)) · (∂C₀ / ∂a^(L))</text>
+  <text x="342" y="238" text-anchor="middle" font-size="12" fill="#64706b">求对偏置 b^(L) 导数只需把第一项换成 1；求对前层 a^(L-1) 导数只需把第一项换成 w^(L)（多层多神经元时需把各条路径相加）</text>
+</svg>

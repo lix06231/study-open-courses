@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="360" height="280" fill="#fff"/>
+  <ellipse cx="160" cy="145" rx="150" ry="125" fill="#f0eee6" stroke="#18201d" stroke-width="2"/>
+  <text x="40" y="70" font-size="16" font-weight="700" fill="#18201d">AI</text>
+  <ellipse cx="170" cy="135" rx="100" ry="85" fill="#dff1ea" stroke="#146c5a" stroke-width="2"/>
+  <text x="105" y="85" font-size="14" font-weight="700" fill="#146c5a">机器学习</text>
+  <ellipse cx="180" cy="150" rx="52" ry="40" fill="#bfe1d4" stroke="#146c5a" stroke-width="2"/>
+  <text x="180" y="146" font-size="13" text-anchor="middle" fill="#0d4a3d">深度学习</text>
+  <text x="180" y="164" font-size="13" text-anchor="middle" fill="#0d4a3d">神经网络</text>
+  <ellipse cx="275" cy="160" rx="78" ry="62" fill="#f8eadc" fill-opacity="0.55" stroke="#9b5d27" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="300" y="215" font-size="14" font-weight="700" text-anchor="middle" fill="#9b5d27">数据科学</text>
+  <text x="95" y="245" font-size="12" text-anchor="middle" fill="#64706b">其他工具</text>
+</svg>

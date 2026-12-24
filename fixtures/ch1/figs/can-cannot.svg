@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" font-family="system-ui,-apple-system,'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect width="680" height="360" fill="#ffffff"/>
+<text x="340" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#18201d">机器学习什么时候容易成功，什么时候容易失败</text>
+<rect x="24" y="54" width="306" height="286" rx="10" fill="#dff1ea" stroke="#146c5a"/>
+<rect x="350" y="54" width="306" height="286" rx="10" fill="#f7e3df" stroke="#a63d32"/>
+<text x="177" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#146c5a">容易成功</text>
+<text x="503" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#a63d32">容易失败</text>
+<g font-size="14" fill="#18201d">
+<text x="44" y="122">✓ 概念简单：人一秒左右就能判断</text>
+<text x="44" y="152">✓ 数据多：A 和 B 都有大量样本</text>
+<text x="370" y="122">✗ 要从很少的数据里学复杂的概念</text>
+<text x="370" y="152">✗ 遇到和训练时不一样的新数据</text>
+<text x="370" y="182">✗ 事情本身很随机，过去不能预示未来</text>
+</g>
+<line x1="44" y1="208" x2="310" y2="208" stroke="#9fcfbf"/>
+<line x1="370" y1="208" x2="636" y2="208" stroke="#e0b3ab"/>
+<text x="44" y="234" font-size="12" fill="#64706b">课上的例子</text>
+<text x="370" y="234" font-size="12" fill="#64706b">课上的例子</text>
+<g font-size="14" fill="#18201d">
+<text x="44" y="262">· 自动驾驶看出周围的车</text>
+<text x="44" y="288">· 看一眼手机有没有划痕</text>
+<text x="44" y="314">· 从胸部 X 光片判断肺炎</text>
+<text x="370" y="262">· 看懂行人对车做的手势</text>
+<text x="370" y="288">· 只读教材、看十几张图学诊断</text>
+<text x="370" y="314">· 只凭历史价格预测股价</text>
+</g>
+</svg>

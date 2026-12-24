@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4a5568"/>
+    </marker>
+    <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ebf4ff"/><stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+  <rect width="680" height="420" fill="#ffffff" rx="8"/>
+  <text x="340" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#1a1a2e">监督学习：A → B 映射</text>
+  <text x="340" y="52" text-anchor="middle" font-size="12" fill="#666">"The most commonly used type of machine learning learns A to B mappings" — 吴恩达</text>
+
+  <!-- Row 1: Email → Spam -->
+  <rect x="40" y="78" width="180" height="50" rx="6" fill="url(#boxGrad)" stroke="#a0aec0" stroke-width="1"/>
+  <text x="130" y="100" text-anchor="middle" font-size="13" font-weight="600" fill="#2d3748">A: 邮件内容</text>
+  <text x="130" y="118" text-anchor="middle" font-size="11" fill="#718096">"恭喜中奖...""</text>
+  <line x1="230" y1="103" x2="280" y2="103" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="290" y="78" width="180" height="50" rx="6" fill="#c6f6d5" stroke="#38a169" stroke-width="1"/>
+  <text x="380" y="100" text-anchor="middle" font-size="13" font-weight="600" fill="#22543d">B: 是否垃圾邮件</text>
+  <text x="380" y="118" text-anchor="middle" font-size="11" fill="#276749">0 或 1</text>
+  <text x="520" y="107" font-size="11" fill="#718096">→ 垃圾邮件过滤</text>
+
+  <!-- Row 2: Audio → Text -->
+  <rect x="40" y="148" width="180" height="50" rx="6" fill="url(#boxGrad)" stroke="#a0aec0" stroke-width="1"/>
+  <text x="130" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#2d3748">A: 音频片段</text>
+  <text x="130" y="188" text-anchor="middle" font-size="11" fill="#718096">波形数据</text>
+  <line x1="230" y1="173" x2="280" y2="173" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="290" y="148" width="180" height="50" rx="6" fill="#c6f6d5" stroke="#38a169" stroke-width="1"/>
+  <text x="380" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#22543d">B: 文字转录</text>
+  <text x="380" y="188" text-anchor="middle" font-size="11" fill="#276749">"今天天气很好"</text>
+  <text x="520" y="177" font-size="11" fill="#718096">→ 语音识别</text>
+
+  <!-- Row 3: English → Chinese -->
+  <rect x="40" y="218" width="180" height="50" rx="6" fill="url(#boxGrad)" stroke="#a0aec0" stroke-width="1"/>
+  <text x="130" y="240" text-anchor="middle" font-size="13" font-weight="600" fill="#2d3748">A: 英文文本</text>
+  <text x="130" y="258" text-anchor="middle" font-size="11" fill="#718096">"Hello world"</text>
+  <line x1="230" y1="243" x2="280" y2="243" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="290" y="218" width="180" height="50" rx="6" fill="#c6f6d5" stroke="#38a169" stroke-width="1"/>
+  <text x="380" y="240" text-anchor="middle" font-size="13" font-weight="600" fill="#22543d">B: 中文翻译</text>
+  <text x="380" y="258" text-anchor="middle" font-size="11" fill="#276749">"你好世界"</text>
+  <text x="520" y="247" font-size="11" fill="#718096">→ 机器翻译</text>
+
+  <!-- Row 4: Image → Defects -->
+  <rect x="40" y="288" width="180" height="50" rx="6" fill="url(#boxGrad)" stroke="#a0aec0" stroke-width="1"/>
+  <text x="130" y="310" text-anchor="middle" font-size="13" font-weight="600" fill="#2d3748">A: 产品照片</text>
+  <text x="130" y="328" text-anchor="middle" font-size="11" fill="#718096">产线上的手机</text>
+  <line x1="230" y1="313" x2="280" y2="313" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="290" y="288" width="180" height="50" rx="6" fill="#c6f6d5" stroke="#38a169" stroke-width="1"/>
+  <text x="380" y="310" text-anchor="middle" font-size="13" font-weight="600" fill="#22543d">B: 缺陷检测</text>
+  <text x="380" y="328" text-anchor="middle" font-size="11" fill="#276749">划痕/凹痕/完好</text>
+  <text x="520" y="317" font-size="11" fill="#718096">→ 制造质检</text>
+
+  <!-- Key insight -->
+  <rect x="40" y="360" width="600" height="42" rx="6" fill="#fefcbf" stroke="#d69e2e" stroke-width="1"/>
+  <text x="340" y="382" text-anchor="middle" font-size="13" font-weight="600" fill="#744210">核心洞察：A 和 B 由你定义 — 同样的数据可以有不同的 A→B 组合，取决于业务问题</text>
+  <text x="340" y="396" text-anchor="middle" font-size="11" fill="#975a16">需要：足够多成对的 (A, B) 样本</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" font-family="system-ui,-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif">
+  <rect width="680" height="310" fill="#ffffff" rx="8"/>
+  <text x="340" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#18201d">提高一个神经元激活值的三条途径（单个训练样本“2”）</text>
+  <text x="340" y="50" text-anchor="middle" font-size="12" fill="#64706b">目标：让“2”的激活值变大，其余输出神经元变小；改变不了上一层激活值，只能记下愿望往回推</text>
+
+  <rect x="28" y="74" width="194" height="176" rx="8" fill="#dff1ea" stroke="#146c5a"/>
+  <text x="125" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#146c5a">1. 调大偏置 b</text>
+  <text x="125" y="134" text-anchor="middle" font-size="12" fill="#18201d">直接给加权和加上</text>
+  <text x="125" y="154" text-anchor="middle" font-size="12" fill="#18201d">一个更大的偏置，</text>
+  <text x="125" y="174" text-anchor="middle" font-size="12" fill="#18201d">让该神经元更容易激活</text>
+  <text x="125" y="222" text-anchor="middle" font-size="11" fill="#146c5a" font-weight="700">可直接修改的参数</text>
+
+  <rect x="243" y="74" width="194" height="176" rx="8" fill="#dff1ea" stroke="#146c5a"/>
+  <text x="340" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#146c5a">2. 调大权重 w</text>
+  <text x="340" y="134" text-anchor="middle" font-size="12" fill="#18201d">与上一层越亮的神经元</text>
+  <text x="340" y="154" text-anchor="middle" font-size="12" fill="#18201d">相连的权重，调大它</text>
+  <text x="340" y="174" text-anchor="middle" font-size="12" fill="#18201d">对激活值影响最大</text>
+  <text x="340" y="200" text-anchor="middle" font-size="11" fill="#64706b">（类比：同时激活的连接加强）</text>
+  <text x="340" y="222" text-anchor="middle" font-size="11" fill="#146c5a" font-weight="700">可直接修改的参数</text>
+
+  <rect x="458" y="74" width="194" height="176" rx="8" fill="#f8eadc" stroke="#9b5d27"/>
+  <text x="555" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#9b5d27">3. 改上一层激活值</text>
+  <text x="555" y="134" text-anchor="middle" font-size="12" fill="#18201d">正权重相连的希望变亮，</text>
+  <text x="555" y="154" text-anchor="middle" font-size="12" fill="#18201d">负权重相连的希望变暗，</text>
+  <text x="555" y="174" text-anchor="middle" font-size="12" fill="#18201d">幅度与对应权重大小成正比</text>
+  <text x="555" y="222" text-anchor="middle" font-size="11" fill="#9b5d27" font-weight="700">不能直接改 → 记下愿望传给前一层</text>
+
+  <rect x="28" y="264" width="624" height="32" rx="6" fill="#f0eee6"/>
+  <text x="340" y="285" text-anchor="middle" font-size="12" fill="#18201d">把所有输出神经元对上一层的愿望相加，再递归往回推，最后对训练样本（或 mini-batch）求平均</text>
+</svg>
